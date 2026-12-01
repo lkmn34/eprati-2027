@@ -1,0 +1,329 @@
+# EPRATİ 2027: DEVİR VE TALİMAT DOSYASI
+
+> Bu dosya, eprati.com'un "2027 versiyonu" için yapılan tüm işi başka bir Claude hesabına/oturumuna eksiksiz devretmek için hazırlandı.
+> Hazırlanma tarihi: 1 Aralık 2026 · Son commit: depoda `git log -1` ile görülebilir.
+> Yeni oturumda **önce bu dosyanın tamamını oku**, sonra çalışmaya başla.
+
+---
+
+## 0. Yeni Claude oturumuna yapıştırılacak ilk mesaj
+
+```
+Eprati Plastik'in (eprati.com) 2027 sürümü web sitesini birlikte geliştiriyoruz. Önceki oturumdan
+devraldığın iş GitHub'da lkmn34/eprati-2027 deposunda (yayın: https://lkmn34.github.io/eprati-2027/).
+Depo kökündeki DEVIR.md dosyasını baştan sona oku; tüm kararlar, yapı, bekleyen işler ve çalışma
+kuralları orada. Depoya erişemiyorsan sana eklediğim eprati-2027.zip dosyasını aç, aynı içerik.
+Türkçe konuş. Önce durumu kısaca özetle, sonra benden gelen yeni isteğe geç.
+```
+
+Yeni hesapta GitHub bağlı değilse: claude.ai, Ayarlar, Bağlayıcılar, GitHub ile bağla. Claude GitHub App'in `lkmn34/eprati-2027` deposuna erişimi olmalı. Bağlantı yoksa zip dosyası yeterli; değişiklikler zip üzerinden yapılır, sonra kullanıcı GitHub'a yükler.
+
+---
+
+## 1. Proje özeti
+
+- **Firma:** Eprati Plastik ve Ambalaj San. Tic. A.Ş. Poşet ve ambalaj üreticisi, Beylikdüzü OSB, İstanbul. 2000'de kuruldu, 2027'de **27 yıl**.
+- **Amaç:** eprati.com'un içeriği aynı kalacak ama arayüzü tamamen yeni olacak (2027 sürümü). Müşteri sitede yukarıdan aşağı yönlendirilip **doğru ürünü bulmalı ve teklif istemeli**.
+- **Öne çıkan hedefler:**
+  1. Ürün bulmak kolay olmalı.
+  2. Formlar sade olmalı.
+  3. İlk kez gelen müşteri için "Nasıl bir poşet istiyorsunuz?" asistanı olmalı.
+  4. Müşteri poşetinin üzerinde kendi logosunu ve yazısını görebilmeli (canlı mockup).
+- **Stil:** "Ferah ve sürdürülebilir" ana çizgi (B), biraz da endüstriyel (A). Kurumsal ama samimi. THY'ye de mahalle halıcısına da hitap etmeli.
+- **Kurumsal renkler:** lacivert `#2B3787` ve yeşil `#33AA47`; ikisi de vektör logodan alındı.
+- **Platform planı:** Şu an GitHub Pages'te statik bir prototip var. **Son hâli gerçek WordPress sitesine** taşınacak; canlı site şu an WordPress + Elementor. SEO ve teknik temizlik en sona bırakıldı.
+- **Kullanıcı:** Lokman (footer'da "Powered by Lokman"). GitHub kullanıcı adı `lkmn34`, Drive hesabı `lkmnata34@gmail.com`.
+
+---
+
+## 2. Linkler
+
+| Ne | Link |
+|---|---|
+| **Prototip (canlı)** | https://lkmn34.github.io/eprati-2027/ |
+| **GitHub deposu** | https://github.com/lkmn34/eprati-2027 (dal: `main`, Pages kaynağı `main` / kök klasör) |
+| Mevcut canlı site | https://eprati.com |
+| E-ticaret mağazası (kargo poşeti) | https://www.eldora.com.tr/ |
+| Alibaba mağazası | https://epratiplastic.trustpass.alibaba.com |
+| Fabrika videosu (YouTube, ID `Y5AYxRgwYEs`) | https://www.youtube.com/watch?v=Y5AYxRgwYEs |
+| YouTube kanalı | https://www.youtube.com/channel/UC_Hg5Dj8rEe2AiyAkmrdrwg |
+| Instagram | https://www.instagram.com/epratiplastikofficial/ |
+| Facebook | https://www.facebook.com/epratiplastikofficial/ |
+| Ürün kataloğu PDF (2022) | https://eprati.com/wp-content/uploads/2022/12/EPRATİ-PLASTİK-ÜRÜN-KATALOĞU-2022.pdf |
+| Referans logoları (Google Drive) | https://drive.google.com/drive/folders/1yuUT_LV9BB5xePVGycbvazRkcVsfSjeB |
+| İlk brif belgesi (claude.ai artifact) | https://claude.ai/artifact/1rsmJU29q3hd6uUoCkQf5L |
+
+---
+
+## 3. Firma bilgileri (sitede kullanılanlar)
+
+- **Unvan:** Eprati Plastik ve Ambalaj San. Tic. A.Ş. (footer: "© 2027 EPRATİ PLASTİK ve AMBALAJ SAN. TİC. A.Ş. | Powered by Lokman")
+- **Adres:** Beylikdüzü OSB Mah. Mermerciler Sanayi Sitesi 8. Cadde No:10/5, 34209 Beylikdüzü / İstanbul
+- **Telefon:** 0212 651 66 69 · 0212 651 17 99
+- **WhatsApp:** 0535 718 35 98 (`https://wa.me/905357183598`)
+- **E-posta:** satis@eprati.com
+- **Gıda tescil / kayıt no:** TR-34-K-282635 (2025)
+- **İhracat yapılan 16 ülke** (kullanıcı onayladı): ABD, Birleşik Krallık, İsveç, Fransa, Almanya, Polonya, Macaristan, Romanya, Bulgaristan, Sırbistan, Gürcistan, Azerbaycan, Irak, Libya, Moğolistan, Kırgızistan
+- **Güven şeridi:** 2000 kuruluş · 27 yıl · Gıdaya uygun · 16 ülke
+- **Harita linkleri:** Google Maps arama ve yol tarifi, Yandex (sorgu: `Eprati Plastik Beylikdüzü OSB Mermerciler Sanayi Sitesi 8. Cadde No:10/5 Beylikdüzü İstanbul`)
+
+---
+
+## 4. Tasarım sistemi
+
+- **Renkler** (`tools/parts/site.css` içinde `:root`):
+  - `--navy:#2B3787`, `--ink:#191B45`, `--mut:#4D5170`, `--line:#DDE1EA`
+  - `--green:#24803A` (metin için koyulaştırılmış yeşil), `--leaf:#33AA47` (marka yeşili), `--lg:#E8F3E3`, `--sel:#EEF7F0`
+  - `--dark:#1B1D5C`, `--dark2:#272A78`, `--bg:#F7F9F6`, `--onDark:#CDD0EC`
+- **Yazı tipleri:** başlıklarda Plus Jakarta Sans (600/700/800), metinde Inter (400/500/600); ikisi de Google Fonts. Asistandaki baskı editöründe ayrıca Montserrat ve diğer Google Fonts seçenekleri var.
+- **Logolar:** `logo.svg`, `logo-beyaz.svg`, `favicon.svg`. Hepsi kullanıcının gönderdiği vektör PDF'ten (`tools/kaynak/Eprati_Vektor_Logo.pdf`) üretildi.
+- **Biçim dili:**
+  - Yuvarlak köşeler (14–26 px), ince çerçeveler, açık gri-yeşil zemin.
+  - Lacivert birincil buton, yeşil "dönüşüm" butonu (Teklif gönder, WhatsApp).
+  - Yer tutucular sarı ve kesik çizgili `.ph` etiketi ya da çizgili `.phimg` kutusu. Bunlar "gerçek bilgi veya fotoğraf gelecek" anlamına gelir.
+- **Erişilebilirlik:** Dokunma alanı en az ~40 px. Odak halkası var. `prefers-reduced-motion` destekleniyor. Mobil kırılımlar 980 / 760 / 640 / 360 px.
+
+---
+
+## 5. Teknik yapı
+
+Statik, çok sayfalı bir site. Bütün sayfalar Python ile **tek bir üretim betiğinden** üretiliyor. Elle HTML düzenlenmez.
+
+```
+eprati-2027/
+├─ DEVIR.md                ← bu dosya
+├─ README.md
+├─ index.html, 404.html, sitemap.xml, robots.txt, og-image.png   ← ÜRETİLİR
+├─ logo.svg, logo-beyaz.svg, favicon.svg
+├─ assets/
+│  ├─ site.css, app.js     ← ÜRETİLİR (tools/parts'tan kopyalanır, app.js'e referans listesi gömülür)
+│  ├─ ihracat-haritasi.svg ← tools/kaynak/harita/gen.mjs ile üretildi (noktalı dünya haritası)
+│  ├─ mockup/atlet.png, elgecme.png, kulplu.png   ← maket motorunun maskeleri
+│  ├─ isler/atlet-sari.webp, kulplu-kirmizi.webp, elgecme-beyaz.webp   ← iş örnekleri
+│  └─ refs/*.webp (80 logo) + turkish-support-services.png
+├─ poset-asistani/, urunler/..., hakkimizda/, sertifikalarimiz/, referanslar/, sss/,
+│  iletisim/, kvkk/, musteri-aydinlatma-metni/, veri-sorumlusuna-basvuru-formu/,
+│  ticari-ileti-acik-riza-metni/, cerez-politikasi/          ← ÜRETİLİR (her biri index.html)
+└─ tools/
+   ├─ build.py             ← ANA ÜRETİCİ: python3 tools/build.py
+   ├─ pages.py             ← kurumsal ve yasal sayfaların içerikleri (HAKKIMIZDA, sertifika_html, ILETISIM, KVKK…)
+   ├─ parts/
+   │  ├─ home.html         ← ana sayfa gövdesi
+   │  ├─ asistan.html      ← Poşet Asistanı gövdesi
+   │  ├─ urun.html         ← ürün sayfası şablonu ({{P_*}} yer tutucuları)
+   │  ├─ kategori.html     ← kategori sayfası şablonu
+   │  ├─ footer.html
+   │  ├─ site.css          ← TÜM stiller (~1000 satır)
+   │  ├─ app.js            ← TÜM JS (~680 satır)
+   │  ├─ products.json     ← 4 kategori + 24 ürün verisi
+   │  └─ refs.json         ← referans logoları: genel / kuru / hali grupları
+   ├─ kaynak/              ← orijinal girdiler ve yardımcı betikler (siteye yüklenmez)
+   │  ├─ Eprati_Vektor_Logo.pdf
+   │  ├─ mockup/ (orijinal poşet fotoğrafları + mockup-temizle.py, OpenCV inpaint)
+   │  ├─ harita/ (gen.mjs + package.json: d3-geo, topojson-client, world-atlas)
+   │  └─ logolar/ (logo-isle.py: kırp, boyutla, WebP'ye çevir; drive-dosya-isim.txt: Drive dosya adı ile marka adı eşleşmesi)
+   └─ test/
+      ├─ smoke.py          ← ana sayfa, asistan ve ürün; mobil + masaüstü; taşma ve JS hatası kontrolü
+      └─ tum-sayfalar.py   ← 13 sayfa; taşma, küçük dokunma alanı, JS hatası; ekran görüntüsü alır
+```
+
+### Çalışma döngüsü
+```bash
+python3 tools/build.py                      # tüm sayfaları üretir, ?v= önbellek sürümünü günceller
+python3 -m http.server 8765 &               # yerel önizleme: http://localhost:8765/
+pip install playwright && playwright install chromium   # ilk kez
+python3 tools/test/smoke.py                 # hızlı kontrol
+python3 tools/test/tum-sayfalar.py          # tüm sayfalar
+git add -A && git commit -m "…" && git push origin main  # 1–2 dk sonra Pages'te yayında
+```
+
+### `build.py` hakkında bilinmesi gerekenler
+- `BASE = 'https://lkmn34.github.io/eprati-2027/'`. Alan adı değişince yalnızca burası güncellenir; canonical, sitemap ve JSON-LD buradan beslenir.
+- `PAGES` listesi:
+  - ana sayfa, asistan, 24 ürün, 4 kategori
+  - `SP` listesi: `pages.py` içeriğiyle üretilen 11 kurumsal/yasal sayfa ve `/urunler/`
+- `header()`: logo, arama (`#gq`), "Teklif Al", "Menü" butonu ve niyete göre menü (`#xmenu`). Menüde 5 niyet var:
+  1. Poşetimi bulmak istiyorum
+  2. Teklif almak istiyorum (içinde Eldora kartı var)
+  3. Tasarımımı görmek istiyorum
+  4. Sizi tanımak istiyorum
+  5. Size ulaşmak istiyorum (konum kartıyla)
+- Göreli yollar `{{R}}` ile, ana sayfa linki `{{HOME}}` ile yazılır. Üretimden sonra hiçbir `index.html` içinde `{{` kalmamalı.
+- `prod_fill()`:
+  - Kargo poşeti sayfasına Eldora kutusu ekler.
+  - Kuru temizleme ve halı poşeti sayfalarına `{{P_CLIENTS}}` yerine müşteri logosu bloğu koyar (`pages.clients_html`).
+- `app.js` içindeki `__REFS__` metni, üretim sırasında `refs.json` dosyasındaki `genel` listesiyle değiştirilir (ana sayfadaki kayan logo şeridi).
+- `window.EPR_P` her sayfaya ürün listesini gömer (arama ve asistan için).
+- JSON-LD (Organization, Product, BreadcrumbList), `sitemap.xml`, `robots.txt` ve `404.html` otomatik üretilir.
+
+### Tarayıcı uyumu
+Chrome, Safari (eski iOS dahil), Firefox, mobil. Eski Safari için `?.` ve `inset` kullanılmadı. `-webkit-` önekleri var.
+
+---
+
+## 6. Sayfalar ve özellikler
+
+### Ana sayfa (`tools/parts/home.html`), bölüm sırası
+1. **Hero:** arama, asistan kartı ve güven şeridi.
+2. **Sektörler.**
+3. **Teklif nasıl alınır:** dönen canvas maketi ve 3 adım.
+4. **Ürünler:** 4 kategori ve küçük bir katalog PDF linki. Kullanıcı büyük katalog bandını beğenmedi, küçük link kaldı.
+5. **Kurumsal:** arka planda sessiz YouTube videosu.
+6. **İhracat:** noktalı dünya haritası (16 ülke, üzerine gelince ülke adı çıkar) ve Alibaba kartı.
+7. **İşler:** örnek iş kaydırıcısı (ŞOK, İpek, Turkish Support Services) ve iki sıra kayan referans logoları.
+8. **SSS.**
+9. **İletişim çağrısı.**
+
+### Poşet Asistanı (`/poset-asistani/`)
+- **Görünen 5 adım:** Sektör, Poşet tipi, Boyut, Tasarım, İletişim. Teknik olarak `ORDER=[0,2,3,4,5,6,7]`; adım 6 e-posta kodu, adım 7 bitiş ekranı.
+- **Boyut adımı iki ekran** (kullanıcı istedi):
+  - Önce boyut seçilir. "Orta" gibi bir seçimden sonra kendiliğinden **"Poşete ne koyacaksınız?"** ekranına geçer.
+  - O ekranın üstünde "Boyut: X · Değiştir" şeridi var. Seçim yapılmadan buton "Bu adımı atla →" yazar.
+- **Tasarım adımı:**
+  - Gerçek poşet fotoğrafı üzerinde canlı maket var. Varsayılanlar: atlet beyaz ve baskısız; kulplu beyaz poşet, siyah kulp; el geçmeli beyaz.
+  - Poşet rengi ve kulp rengi seçilebilir. Renk ipuçları WCAG kontrastıyla hesaplanır; PAIR/PAIRTXT/CLASH tabloları var.
+  - Logo yüklenebilir. Beyaz veya tek renk arka plan otomatik kaldırılır (`prepLogo`).
+  - Logosuz da olur: firma adı büyük ve ortada, slogan, telefon/web ve adres (2 satır) altta.
+  - Her öğenin kendi yazı tipi (Google Fonts), boyutu ve rengi var; sürükleyerek yeri değiştirilebilir. Gelişmiş ayarlar katlanır.
+  - Güvenli baskı alanı gösterilip gizlenebilir. Alanlar kullanıcının çizdiği gibi, oransal `SAFE={atlet:[.174,.437,.835,.904], elgecme:[.109,.283,.908,.913], kulplu:[.093,.387,.915,.889]}`.
+  - Baskı tarafı: tek yüz / çift aynı / çift ayrı (ön ve arka ayrı tasarlanır).
+  - Yerleşim iki geçişli: öğeler ölçülür, çakışmalar boşlukla çözülür, sonra alana sığdırılır. Yazılar üst üste binmez.
+- **İletişim adımı:**
+  - Üyelik yok. **E-postaya doğrulama kodu gider.** Kullanıcının bunu önceden bildiği açıkça yazıyor.
+  - GitHub Pages'te e-posta gönderilemediği için **demo kod ekranda gösteriliyor.** Gerçek gönderim WordPress'te yapılacak.
+- **Sektör önerileri:**
+  - Fırın ve pastane: Ekmek Poşeti, El Geçmeli Poşet, Rulo Manav Poşeti, Kulplu Poşet.
+  - E-ticaret seçilince Eldora kutusu çıkar.
+- Asistan **fiyat vermez** (kullanıcı kararı).
+
+### Maket motoru
+- `assets/mockup/*.png` kanalları:
+  - R = gölge × 127,5
+  - G = gövde maskesi
+  - B = kulp maskesi
+  - A = saydamlık
+- Renk piksel piksel değiştirilir; baskı katmanı gölgeyle harmanlanır.
+- Maskeler `tools/kaynak/mockup/mockup-temizle.py` ile üretildi. Orijinal fotoğraflardaki baskılar OpenCV inpaint ve doku yamasıyla silindi.
+
+### Ürün sayfaları (24 adet) — `tools/parts/products.json`
+| Kategori | Ürünler |
+|---|---|
+| Mağaza (`magaza-ambalajlari`) | atlet-poset (6 ölçü, maket var), el-gecmeli-poset (5, maket var), kulplu-poset (6, maket var), kargo-poseti (+Eldora) |
+| Gıda (`gida-ambalajlari`) | rulo-manav-poseti, bakliyat-poseti, plast-kagit, koli-kasa-poseti, ekmek-poseti, dondurma-buz-poseti |
+| Tekstil ve Temizlik (`tekstil-ve-temizlik-ambalajlari`) | kuru-temizleme-poseti (5 ölçü, 8 müşteri logosu), hali-poseti (3, 25 müşteri logosu), opp-cpp-torba, opp-cpp-bantli-torba, opp-film-bobin, jelatin, tasima-torbasi |
+| Endüstriyel (`endustriyel-ambalajlar`) | torba, bantli-torba, bardak-poseti, fermuarli-kilitli-torba, kilitli-torba, oto-lastik-poseti, film-bobin |
+
+- URL yapısı canlı siteyle aynı: `/urunler/<kategori>/<ürün>/`.
+- Galeri sekmeleri: Önizleme, Ölçü görseli, Renk skalası, İş örnekleri (karusel).
+- "Bu poşeti tasarla →" butonu, önizleme uyarısı, ölçü tablosu, 3 adımlı teklif formu ve ilgili ürünler.
+- İçerikler canlı siteden alındı. **Atlet 2–5 numara ölçüleri hâlâ `[ÖLÇÜ]`** olarak duruyor.
+
+### Kurumsal ve yasal sayfalar (`tools/pages.py`)
+- `/hakkimizda/`: hikâye, rakamlar, 5 adımlı üretim süreci (yatay kayar), vizyon, misyon, değerler. Fotoğraf yer tutucuları var.
+- `/sertifikalarimiz/`: öne çıkan Gıda Tescil kartı (kayıt no kopyalanır, bu belgeyle üretilen ürünler listelenir), diğer belgeler listesi, büyük görüntüleyici (oklar ve ESC ile), "kime ne ifade ediyor" bölümü, tedarikçi çağrısı. Belge verisi `CERTS` listesinde. Görsel dosyaları `assets/sertifikalar/` klasörüne konacak (dosya adı 5. alana yazılır).
+- `/referanslar/`: 48 genel logo (8'i yalnızca yazı), örnek işler, çağrı.
+- `/sss/`: 5 konu başlığında 17 soru.
+- `/iletisim/`: iletişim kartları, konu seçmeli demo form, tıklayınca yüklenen Google harita (KVKK uyumlu).
+- `/kvkk/` merkez sayfası, `/musteri-aydinlatma-metni/`, `/veri-sorumlusuna-basvuru-formu/` (demo form ve yazdırma), `/ticari-ileti-acik-riza-metni/`, `/cerez-politikasi/` (çerez tablosu).
+- `/urunler/`: tüm ürünler, sabit grup çipleri, Eldora bandı.
+
+### Genel bileşenler (`app.js`)
+- **Site içi arama:** ürünler, sektörler ve sayfalar. "kargo satın al" yazılınca ilk sonuç Eldora.
+- **Niyete göre menü:** masaüstünde açılır panel; mobilde akordeon, hepsi kapalı açılır.
+- **"Yeni sitemizi beğendiniz mi?" kutusu:** sağ altta, yıldız ve isteğe bağlı yorum, `localStorage`'da saklanır. 2–3 ay sonra kapatılması düşünülüyor.
+- **Teklif Al:** kayan sekme ve panel. 1880 px ve üstü ekranlarda kendiliğinden açılır.
+- **Mobil alt bar:** Ara / WhatsApp / Teklif Al.
+- **Dil seçici:** TR; EN ve DE "yakında".
+- **Demo formlar** (`form[data-demoform]`): zorunlu alan kontrolü yapar ve "alındı" mesajı gösterir. Gerçek gönderim WordPress'te.
+
+---
+
+## 7. Kullanıcının verdiği kararlar ve tercihler (bunlara uy)
+
+1. İçerik aynı, arayüz tamamen yeni. Klasik menü yok; menü "Ne yapmak istiyorsunuz?" diye soran niyete göre bir menü. Linkler gerçek ve tıklanabilir olmalı.
+2. "Havayolundan mahalle halıcısına" cümlesi **kullanılmayacak**.
+3. Yıl **27**. "6 ürün / 7 ürün" sayaçları kaldırıldı. Footer'da © **2027** ve "Powered by Lokman" yazar.
+4. Hero'daki uçan poşetler, iş örneklerindeki bilgi yazıları ve formun altındaki poşet logoları kaldırıldı.
+5. Asistan sade olmalı. **Üyelik yok, e-postaya doğrulama kodu var.** **Fiyat verilmez.**
+6. Maket varsayılanları: atlet beyaz ve baskısız; kulplu beyaz poşet, siyah kulp; el geçmeli beyaz. Baskı renklerine beyaz da eklendi.
+7. Menünün 5. maddesinin adı "**Size ulaşmak istiyorum**". İçinde konum kartı var.
+8. Kargo poşeti satışları **Eldora**'ya yönlendiriliyor.
+9. **Referans logoları:**
+   - Kuru temizleme ve halı yıkama firmalarının logoları **yalnızca** ilgili ürün sayfalarında görünür.
+   - Diğerleri ana sayfada ve Referanslar sayfasında görünür.
+   - Drive'da logosu olmayan referans sitedeki gibi kalır (yazı kartı). Drive'da olan sitedekinin yerini alır.
+   - Drive'daki dosya adı kuralı: `N-1` = halı, `N-2` = kuru temizleme, diğerleri genel.
+10. SEO ve KVKK/çerez teknik temizliği **en son** yapılacak.
+11. Kullanıcı övgü değil, **dürüst ve objektif değerlendirme** istiyor; eleştiriyi kabul ediyor.
+
+---
+
+## 8. Bekleyen işler ve kullanıcıdan beklenen bilgiler
+
+Sitede sarı, kesik çizgili `.ph` kutularıyla işaretliler.
+
+**Kullanıcıdan gelecekler:**
+- [ ] Beyaz, baskısız **ürün fotoğrafları**: diğer ürünler için, özellikle temiz bir kulplu fotoğrafı. Gelince maket motoruna eklenir: `tools/kaynak/mockup/mockup-temizle.py`, `products.json` içindeki `mock` alanı ve `app.js` içindeki `SAFE`.
+- [ ] **Fabrika ve üretim fotoğrafları** (Hakkımızda; ana sayfa #kurumsal bölümü). Canlı sitede fabrika fotoğrafı bulunamadı; Elementor arka planı olabilir, tarayıcıyla bakılması lazım.
+- [ ] **Sertifikalar:** belge görselleri, adları, numaraları, tarihleri ve kuruluşları. 2.–7. belgeler bilinmiyor. "ISO 45001" yalnızca canlı sitedeki dosya adından tahmin edildi; **doğrulanmalı**. Gıda tescilini verenin "T.C. Tarım ve Orman Bakanlığı" olduğu da varsayım.
+- [ ] Atlet poşetin **2–5 numara ölçüleri**.
+- [ ] **Çalışma saatleri**, **MERSİS no**, minimum sipariş ve teslim süresi için genel bir cümle, çerez süreleri.
+- [ ] Canlı sitedeki sayaçlar (m², müşteri sayısı vb.).
+- [ ] Eksik referans logoları: THY, Volvo, ŞOK, Garanti Bankası, Seyidoğlu, Sultanbacı, Çiğköftem, Zırhlı. Şu an yazı kartı olarak duruyorlar.
+- [ ] Google Haritalar işletme profili linki (varsa).
+- [ ] Ek iş örneği fotoğrafları.
+
+**Yapılacak geliştirmeler:**
+- [ ] **İpek Pişmaniye iş örneği görseli yapay zekâyla üretildi.** Gerçek fotoğraf gelince değiştirilmeli; gerçek iş gibi sunulmamalı.
+- [ ] **Yasal metinler** (KVKK, aydınlatma, açık rıza, çerez) canlı siteyle aynı yapıda ama **taslak**; her sayfada sarı not var. Canlı siteden birebir alınamadı. **WordPress'e geçişte resmî metin birebir aktarılmalı.**
+- [ ] **EN/DE sayfaları.**
+- [ ] **WordPress'e geçiş** (aşağıda).
+- [ ] **SEO ve KVKK:** çerez onay paneli (YouTube, Google Fonts, Maps, Analytics, Clarity, Meta Pixel), meta ve şema kontrolü, 301 yönlendirmeleri.
+
+---
+
+## 9. WordPress'e geçiş planı (konuşulan)
+
+- Canlı site WordPress + Elementor. 2027 sürümü **özel bir tema ve eklenti** olarak kurulacak:
+  - Tema: bu HTML/CSS/JS'in parçalanmış hâli.
+  - Eklenti: Poşet Asistanı, teklif talepleri paneli, **gerçek e-posta doğrulama kodu**, geri bildirim kayıtları, form gönderimleri.
+- Kurulumu Claude, kullanıcının bilgisayarından yapabilir (Claude masaüstü uygulaması, Chrome eklentisi).
+- **Kurallar:**
+  - Önce **test sitesi** (staging).
+  - Geri alınamaz adımlardan önce kullanıcıya **sorulur**.
+  - **Şifreleri kullanıcı kendisi girer.**
+- URL'ler canlı siteyle aynı tutuldu (`/urunler/...`, `/hakkimizda/`, `/kvkk/`...). Bu SEO kaybını azaltır.
+
+---
+
+## 10. Çalışma kuralları (önceki oturumdan çıkanlar)
+
+- Her değişiklikten sonra `build.py`'yi çalıştır, sonra **mobil (390 ve 360 px) ve masaüstünde (1366 px)** test et: yatay taşma 0 olmalı, JS hatası olmamalı. Sonra commit at ve push'la. Commit mesajları Türkçe ve açıklayıcı.
+- Yalnızca `tools/parts/`, `tools/pages.py` ve `tools/build.py` düzenlenir. **Üretilen HTML'lere elle dokunulmaz.**
+- CSS sınıf çakışmalarına dikkat et. Örneğin referanslar sayfasındaki `.rworks` ve `.rwork` ana sayfadaki `.works` ile çakıştı ve görselleri kırptı; o yüzden ayrıldılar. `.chips` sınıfı yalnızca `.cform` içinde stilleniyor.
+- Sitedeki Pages sürümü 1–2 dakikada güncellenir. Kullanıcı eski hâli görürse sayfayı yenilemesi yeterli; `?v=` ile önbellek bozuluyor.
+- Kullanıcı telefondan ekran görüntüsüyle geri bildirim veriyor. Görüntüdeki sorunu yerelde yeniden üretip düzelt.
+- Bilinmeyen bilgi **uydurulmaz**; `ph()` yer tutucusuyla işaretlenir.
+
+---
+
+## 11. Önemli dosya ve fonksiyon referansı
+
+| Ne arıyorsun | Nerede |
+|---|---|
+| Menü metinleri ve linkleri | `tools/build.py` → `header()` |
+| Footer | `tools/parts/footer.html` |
+| Ürün verisi | `tools/parts/products.json` |
+| Referans logoları | `tools/parts/refs.json` + `assets/refs/` |
+| Kurumsal ve yasal sayfa metinleri | `tools/pages.py` (`HAKKIMIZDA`, `CERTS`, `ILETISIM`, `MUSTERI`, `CEREZ`, `SSS_GROUPS`…) |
+| Asistan adımları | `app.js` → `drawQ()`, `ORDER`, `KEYS`, `SIZ`, `CON` |
+| Baskı alanları | `app.js` → `SAFE` |
+| Maket ve baskı çizimi | `app.js` → `buildPrint`, `prepLogo` |
+| Sektöre göre öneriler | `app.js` → sektör listesi (`SP`) |
+| Arama indeksi | `app.js` → arama bloğu |
+| Geri bildirim kutusu | `app.js` → feedback bloğu, `.fb` CSS |
+| İhracat haritası | `assets/ihracat-haritasi.svg` (üretici: `tools/kaynak/harita/gen.mjs`) |
+
+---
+
+*Bu dosya depoda (`DEVIR.md`) ve gönderilen zip içinde bulunur. Yeni oturumda iş bittikçe bu dosyayı güncel tut.*

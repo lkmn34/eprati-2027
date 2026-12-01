@@ -1,0 +1,80 @@
+1-2|Bright World Laundry
+2-2|Elit Kuru Temizleme
+3-2|Luxdry Kuru Temizleme
+4-2|D Resort Murat Reis Ayvalık
+5-2|Bluesky Kuru Temizleme
+6-2|Clean Land
+7-2|Avrupa Kuru Temizleme
+11-2|Grand Makel Hotel Topkapı
+1-1|eHalıServisi
+2-1|Ersu Wäscherei
+3-1|Faruk Halı Yıkama
+4-1|Sağlam Temizlik
+5-1|Green Wash Melek Halı Yıkama
+6-1|GAP Halı Yıkama
+7-1|Eytem Halı Yıkama
+8-1|Fabrika Halı Yıkama
+9-1|Akar Halı Yıkama
+10-1|Bahar Halı Yıkama Fabrikası
+11-1|Ayka
+12-1|Anatolia Cleaning Services
+13-1|Swan Halı Yıkama
+14-1|Alagöz
+15-1|7 Kıta Halı Yıkama
+16-1|Sarıcalar Halı Yıkama Fabrikası
+17-1|Uğur Halı Yıkama
+18-1|Teppich Waschanlage Bodensee
+19-1|Vente & Lavage de Tapis
+20-1|Aqua Teppichwäscherei
+21-1|Sahat Al Tayaran Halı Yıkama
+22-1|Akdeniz Halı Temizleme
+23-1|H.Cleaner House Co.
+24-1|Flygande Mattan
+25-1|Rug Salon
+20|Tergan
+34|Tarihi Beykızı
+15|Kamil Şan Pide Lahmacun
+koctas|Koçtaş
+46|Çaşnigir
+45|Carl's Jr.
+48|Ayvazoğlu Unlu Mamulleri
+42|Nefise
+40|Beykızı Restoran
+54|Elif Fırın
+13|Bafra Pidesi
+57|Blanca
+39|BRY Net İnşaat
+60|3Gen Taban
+35|Otantik Fırın
+11|Palamut Group
+4|Şahkonak Restaurant
+38|İyilikder
+59|Bereket Fırın 1969
+10|Kookah
+8|Lubberink Asperges
+33|Mert-er Elektronik
+30|Rabve Vakfı
+55|Fibril
+28|Gönenli Peynircim
+9|İpek Pişmaniye
+44|Brisa
+36|The Ritz-Carlton
+7|Hot Bakery
+53|Özdemirler Unmek
+29|Keban Et
+26|Kisbu Group
+61|Anteplioğlu Örnek
+25|Karef Ekmek Pasta
+1x|Köylü
+58|Bizim Fırın
+6|Ünver Pasta Cafe
+23|Mevlana Market
+22|Onur Fırın
+32|Kuveyt Türk
+2|Niltex
+31|Sütiş
+56|Ekin Fırın
+24|Mevlana Pide
+27|İnci Pastanesi
+21|Tatlıses Çiğ Köfte
+12|Öztürk Bey Baklava
