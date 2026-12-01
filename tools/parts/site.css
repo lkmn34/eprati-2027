@@ -179,7 +179,7 @@ table.sz button{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px s
 .qwrap{display:flex;flex-wrap:wrap;align-items:flex-start}
 .qform{flex:999 1 600px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px;margin:0 28px 24px 0}
 .qside{flex:1 1 300px;min-width:0}
-.fsteps{display:grid;grid-template-columns:1fr 1fr 1fr;grid-gap:8px;margin-bottom:26px;list-style:none;padding:0}
+.fsteps{display:grid;grid-template-columns:1fr 1fr;grid-gap:8px;margin-bottom:26px;list-style:none;padding:0}
 .fsteps li span{display:block;height:6px;border-radius:999px;background:var(--line);margin-bottom:6px}
 .fsteps li{font-size:13px}.fsteps li.done span{background:var(--green)}.fsteps li.cur span{background:#8CC47A}.fsteps li.cur{font-weight:600}
 .popts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-gap:10px}
@@ -572,7 +572,7 @@ img{max-width:100%}
 @media(max-width:760px){.gtabs{flex-wrap:wrap}.gtabs button{flex:1 1 40%}}
 .advbtn{display:block;width:100%;min-height:44px;margin:4px 0;border:1.5px dashed var(--line);border-radius:12px;background:#FBFCFE;font:600 13.5px Inter,sans-serif;color:var(--navy);cursor:pointer}
 .advbtn:hover{border-color:var(--navy)}
-.steps{grid-template-columns:repeat(5,1fr)!important}
+.steps{grid-template-columns:repeat(auto-fit,minmax(0,1fr))!important;grid-auto-flow:column}
 
 /* nasıl teklif alınır */
 .tksec{background:linear-gradient(180deg,#F7F9F6,#EEF3F9)}
@@ -1020,3 +1020,27 @@ body.lbopen{overflow:hidden}
 .logo-tile img{max-width:160px;max-height:70px;opacity:.8}
 @media(max-width:640px){.logo-tile img{max-width:118px;max-height:54px}}
 @media (max-width:640px){.rgrid2{grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:8px}.rgrid2 .rtile{height:76px;padding:8px;border-radius:14px}.rtile img{max-height:52px}}
+/* ---- ürün sayfası: üstte ölçü seçimi (1 Aralık 2026) ---- */
+.usize{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px 12px;margin:0 0 16px}
+.usize .ulab{font-weight:600;font-size:14px;margin:0 0 10px}.usize .ulab b{color:var(--navy)}
+.szchips{display:flex;flex-wrap:wrap;margin:0 -6px -6px 0}
+.szchips button{min-height:40px;padding:0 14px;margin:0 6px 6px 0;border-radius:999px;border:2px solid var(--line);background:#FBFCFA;font:600 14px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.szchips button:hover{border-color:#B9C0D4}.szchips button.on{border-color:var(--green);background:var(--sel);color:#1C6A30}
+.udims{margin-top:12px}.udims .f3{display:grid;grid-template-columns:1fr 1fr 1fr;grid-gap:10px}.udims .f3.two{grid-template-columns:1fr 1fr}
+.udims .fld input{min-height:44px}.uhint{font-size:13px;margin:8px 0 0}
+.olcucv{display:block;width:auto;height:auto;max-width:100%;max-height:430px}
+.fsize{background:var(--bg);border-radius:12px;padding:10px 14px;font-size:14px;margin:0 0 18px}.fsize a{font-weight:600;margin-left:6px}
+@media(max-width:640px){.udims .f3{grid-template-columns:1fr 1fr 1fr}.udims .f3 .fld{font-size:13px}.olcucv{max-height:330px}}
+/* ---- asistan: ürün kartları, ölçü taslağı, taslak/önizleme ---- */
+.opts.prods{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.opt.icon.prod{min-height:136px;font-size:15px;line-height:1.3}.opt.icon.prod svg{margin-bottom:10px}
+.dims .f3.two{grid-template-columns:1fr 1fr}
+.dims .adim{flex:0 0 220px;display:flex;justify-content:center}.dims .adim canvas{display:block;width:220px;height:220px}
+#dimhint.bad{color:#B3261E;font-weight:600}
+.pv.taslak canvas{filter:none}
+.msum{list-style:none;margin:14px 0 0;padding:0;border:1px solid var(--line);border-radius:14px;background:#fff}
+.msum li{display:flex;justify-content:space-between;padding:10px 14px;font-size:14px;border-top:1px solid var(--line)}.msum li:first-child{border-top:0}
+.msum li span{color:var(--mut)}.msum li b{font-weight:600;text-align:right}
+@media(max-width:640px){.opts.prods{grid-template-columns:1fr 1fr}.opt.icon.prod{min-height:118px;font-size:14px}.dims .adim{flex:1 1 100%}.dims .adim canvas{width:200px;height:200px}}
+.pv.taslak .pvnote{display:none}
+.pvwrap.solo{grid-template-columns:minmax(0,1fr);max-width:600px}

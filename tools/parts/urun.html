@@ -18,7 +18,7 @@
             <button type="button" class="chipb" id="logoclr" hidden>Logoyu kaldır</button>
           </div>
         </div>
-        <div class="gp" data-gp="olcu" hidden><div id="olcu" style="width:100%;max-width:440px"></div></div>
+        <div class="gp" data-gp="olcu" hidden><canvas id="olcucv" class="olcucv" role="img" aria-label="{{P_NAME}} ölçü çizimi"></canvas></div>
         <div class="gp" data-gp="renk" hidden><div class="rgrid" id="rgrid"></div></div>
         <div class="gp" data-gp="is" hidden><div class="car" id="ucar"></div></div>
       </div>
@@ -33,6 +33,11 @@
       <h1 style="font-size:46px;margin:10px 0 14px">{{P_NAME}}</h1>
       <p class="muted" style="font-size:17px;margin:0 0 14px">{{P_DESC}}</p>
       {{P_FEATS}}
+      <div class="usize" id="usize">
+        <p class="ulab">Ölçü: <b id="usizelab"></b></p>
+        <div class="szchips" id="szchips" role="group" aria-label="Ölçü seçimi"></div>
+        <div class="udims" id="udims" hidden></div>
+      </div>
       <div id="ucolors">
       <p style="font-weight:600;font-size:14px;margin:0 0 10px">Poşet rengi: <span class="muted" id="cname"></span></p>
       <div class="pcolors" id="dots"></div>
@@ -62,7 +67,7 @@
     <div class="qwrap">
       <div class="qform">
         <h2 style="font-size:28px;margin-bottom:6px">Bu üründen teklif alın</h2>
-        <p class="muted" style="margin:0 0 22px">3 kısa adım. Bilmediğiniz alanı boş bırakabilirsiniz, birlikte tamamlarız.</p>
+        <p class="muted" style="margin:0 0 22px">2 kısa adım. Bilmediğiniz alanı boş bırakabilirsiniz, birlikte tamamlarız.</p>
         <ol class="fsteps" id="fsteps"></ol>
         <div id="fbody"></div>
       </div>

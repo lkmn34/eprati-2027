@@ -18,6 +18,30 @@ def part(n): return open(os.path.join(P, n), encoding='utf-8').read()
 PD = json.load(open(os.path.join(P, 'products.json'), encoding='utf-8'))
 CATS, PRODS = PD['cats'], PD['products']
 def purl(p): return f"urunler/{p['cat']}/{p['id']}/"
+# --- ölçü / çizim bilgisi (ürün sayfası ve asistan ortak kullanır) ---
+import re
+KORUKLU = {'atlet-poset', 'kulplu-poset'}            # körük yalnızca atlet ve kulplu poşette
+CIZIMSIZ = {'plast-kagit', 'opp-film-bobin', 'film-bobin'}  # düz poşet taslağı anlamsız olanlar
+UST = {'kargo-poseti': 'bant', 'bantli-torba': 'bant', 'opp-cpp-bantli-torba': 'bant',
+       'kilitli-torba': 'kilit', 'fermuarli-kilitli-torba': 'kilit'}
+def parse_dims(pid, label):
+    """Ölçü metninden [en, körük, boy] çıkarır; emin olunamıyorsa None (uydurma yok)."""
+    t = label.replace(' ', '').replace('x', '×').replace('cm', '')
+    m = re.fullmatch(r'(\d+)\+(\d+)\+\2×(\d+)', t)          # atlet: 20+7+7 × 35
+    if m: return [int(m[1]), int(m[2]), int(m[3])]
+    m = re.fullmatch(r'(\d+)×(\d+)×(\d+)', t)                  # kulplu: en × boy × körük
+    if m and pid in KORUKLU: return [int(m[1]), int(m[3]), int(m[2])]
+    m = re.fullmatch(r'(\d+)×(\d+)\+(\d+)', t)                # kulplu: en × boy + körük
+    if m and pid in KORUKLU: return [int(m[1]), int(m[3]), int(m[2])]
+    m = re.fullmatch(r'(\d+)×(\d+)', t)                         # düz: en × boy
+    if m: return [int(m[1]), 0, int(m[2])]
+    return None
+for _p in PRODS:
+    _p['koruk'] = _p['id'] in KORUKLU
+    _p['draw'] = _p.get('mock') or (None if _p['id'] in CIZIMSIZ else 'duz')
+    _p['ust'] = UST.get(_p['id'])
+    _p['std'] = [[r[1], (r[3] if len(r) > 3 and r[3] else parse_dims(_p['id'], r[1]))] for r in _p.get('sizes', [])]
+    _p['std'] = [r for r in _p['std'] if r[1]]
 NOTICE = '<div class="pnote" role="note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span><b>Bu bir önizlemedir.</b> Görseller temsilidir; nihai tasarım, renk tonları ve baskı yerleşimi sipariş aşamasında tasarım ekibimizle birlikte netleştirilir.</span></div>'
 
 ORG = {
@@ -108,13 +132,13 @@ def prod_fill(html, p, R):
   tags += [('Özel ölçü', '#E6EAF7', '#2B3787'), ('Baskılı yapılabilir', '#F3EFE6', '#6A4B12')]
   facts = p.get('facts') or [['Ölçü', 'Standart ve özel ölçü'], ['Baskı', 'Baskısız · 1–3 renk · CMYK']] + ([['Gıda belgesi', 'TR-34-K-282635']] if p.get('food') else []) + [['Kullanım', p['use'].replace(' için', '')]]
   rel = [q for q in PRODS if q['cat'] == p['cat'] and q['id'] != p['id']]
-  data = {k: p.get(k) for k in ('id', 'name', 'mock', 'icon', 'sizes', 'works')}
+  data = {k: p.get(k) for k in ('id', 'name', 'mock', 'icon', 'sizes', 'works', 'koruk', 'draw', 'ust', 'std')}
   rep = {
     '{{P_CATK}}': p['cat'], '{{P_NAME}}': esc(p['name']), '{{P_CAT}}': esc(cat['name']), '{{P_CATSHORT}}': esc(cat['short']), '{{P_DESC}}': esc(p['desc']),
     '{{P_TAGS}}': ''.join(f'<span class="tag" style="background:{bg};color:{fg}">{t}</span>' for t, bg, fg in tags),
     '{{P_FACTS}}': ''.join(f'<div><span>{esc(k)}</span><b>{esc(v)}</b></div>' for k, v in facts),
     '{{P_FEATS}}': ('<ul class="feats">' + ''.join(f'<li>{esc(x)}</li>' for x in p.get('feats', [])) + '</ul>') if p.get('feats') else '',
-    '{{P_SIZEFMT}}': 'Ölçü formatı: en + körük + körük × boy (cm). Bir ölçü seçin, teklif formuna aktarılsın.' if p['id']=='atlet-poset' else 'Ölçüler cm cinsindendir. Bir ölçü seçin, teklif formuna aktarılsın.',
+    '{{P_SIZEFMT}}': {'atlet-poset': 'Ölçü formatı: en + körük + körük × boy (cm). Seçtiğiniz ölçü sayfanın üstündeki önizlemeye ve teklife aktarılır.', 'kulplu-poset': 'Ölçü formatı: en × boy × dip körüğü (cm). Seçtiğiniz ölçü sayfanın üstündeki önizlemeye ve teklife aktarılır.'}.get(p['id'], 'Ölçüler cm cinsindendir. Seçtiğiniz ölçü sayfanın üstündeki önizlemeye ve teklife aktarılır.'),
     '{{P_SIZENOTE}}': esc(p.get('sizenote') or 'Standart ölçü listesi katalogdan aktarılacak. Dilediğiniz ölçüyü teklif formuna yazabilirsiniz.'),
     '{{P_RELATED}}': ''.join(f'<a class="card relc" href="{R}{purl(q)}"><span class="relic" data-ic="{q["icon"]}"></span><b>{esc(q["name"])}</b><p class="muted">{esc(q["use"])}</p></a>' for q in rel),
     '{{NOTICE}}': NOTICE,
@@ -134,7 +158,7 @@ ICON_MAIL = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke=
 
 def header(R, H, skip):
   KAT='https://eprati.com/wp-content/uploads/2022/12/EPRAT%C4%B0-PLAST%C4%B0K-%C3%9CR%C3%9CN-KATALO%C4%9EU-2022.pdf'
-  secs=[('market','atlet','Market ve mağaza'),('firin','ekmek','Fırın ve pastane'),('manav','rulo','Manav ve pazar'),('gida','bakliyat','Gıda üreticisi'),('eticaret','kargo','E-ticaret ve kargo'),('kt','aski','Kuru temizleme'),('tekstil','opp','Tekstil ve giyim'),('sanayi','lastik','Sanayi ve otomotiv')]
+  secs=[('market','atlet','Market ve mağaza'),('firin','ekmek','Fırın ve pastane'),('manav','rulo','Manav ve pazar'),('gida','bakliyat','Gıda üreticisi'),('eticaret','kargo','E-ticaret ve kargo'),('kt','aski','Kuru temizleme ve halı'),('tekstil','opp','Tekstil ve giyim'),('sanayi','lastik','Sanayi ve otomotiv')]
   sec_html=''.join(f'<a class="xsec" href="{R}poset-asistani/?sektor={k}"><span class="xic" data-ic="{ic}"></span>{n}</a>' for k,ic,n in secs)
   cat_html=''.join(f'<a class="xcat" href="{R}urunler/{k}/"><b>{esc(c["name"])}</b><span>{sum(1 for q in PRODS if q["cat"]==k)} ürün →</span></a>' for k,c in CATS.items())
   prod_html='<a class="xpall" href="'+R+'urunler/">Tüm ürünler →</a>'+''.join('<div class="xpc"><a class="xpch" href="'+R+'urunler/'+k+'/">'+esc(c['name'])+'</a>'+''.join(f'<a href="{R}{purl(q)}">{esc(q["name"])}</a>' for q in PRODS if q['cat']==k)+'</div>' for k,c in CATS.items())
@@ -223,7 +247,7 @@ def quick(R, show):
   <div class="qalt"><a href="tel:+902126516669">0212 651 66 69</a><a href="https://wa.me/905357183598">WhatsApp</a></div>
 </div><div class="qbg" data-qclose></div>'''
 
-PJS = json.dumps([[q['name'], purl(q), q['cat'], q['icon']] for q in PRODS], ensure_ascii=False)
+PJS = json.dumps([[q['name'], purl(q), q['cat'], q['icon'], q['id'], q['draw'], q['koruk'], q['std'], q['ust']] for q in PRODS], ensure_ascii=False)
 
 def page(p):
   R = p['root']; H = R or './'

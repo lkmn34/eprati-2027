@@ -167,21 +167,21 @@ Chrome, Safari (eski iOS dahil), Firefox, mobil. Eski Safari için `?.` ve `inse
 ### Ana sayfa (`tools/parts/home.html`), bölüm sırası
 1. **Hero:** arama, asistan kartı ve güven şeridi.
 2. **Sektörler.**
-3. **Teklif nasıl alınır:** dönen canvas maketi ve 3 adım.
+3. **Teklif nasıl alınır:** tek, sabit beyaz atlet (dönmez; kullanıcı istedi) ve 3 adım.
 4. **Ürünler:** 4 kategori ve küçük bir katalog PDF linki. Kullanıcı büyük katalog bandını beğenmedi, küçük link kaldı.
 5. **Kurumsal:** arka planda sessiz YouTube videosu.
 6. **İhracat:** noktalı dünya haritası (16 ülke, üzerine gelince ülke adı çıkar) ve Alibaba kartı.
-7. **İşler:** örnek iş kaydırıcısı ve iki sıra kayan referans logoları. Gerçek fotoğraflar kaldırıldı; ŞOK ve Turkish Support Services kartları ürün ikonuyla, diğerleri "Yakında" kartı.
+7. **İşler:** örnek iş kaydırıcısı ve iki sıra kayan referans logoları (hız `mqSpeed()` ile sabit: 45 ve 38 piksel/saniye; eskisi çok hızlıydı). Gerçek fotoğraflar kaldırıldı; ŞOK ve Turkish Support Services kartları ürün ikonuyla, diğerleri "Yakında" kartı.
 8. **SSS.**
 9. **İletişim çağrısı.**
 
 ### Poşet Asistanı (`/poset-asistani/`)
-- **Görünen 5 adım:** Sektör, Poşet tipi, Boyut, Tasarım, İletişim. Teknik olarak `ORDER=[0,2,3,4,5,6,7]`; adım 6 e-posta kodu, adım 7 bitiş ekranı.
-- **Boyut adımı iki ekran** (kullanıcı istedi):
-  - Önce boyut seçilir. "Orta" gibi bir seçimden sonra kendiliğinden **"Poşete ne koyacaksınız?"** ekranına geçer.
-  - O ekranın üstünde "Boyut: X · Değiştir" şeridi var. Seçim yapılmadan buton "Bu adımı atla →" yazar.
-- **Tasarım adımı:**
-  - Ürünün gerçek ölçü ve oranlarıyla çizilmiş illüstrasyon üzerinde canlı maket var (fotoğraf değil). Varsayılanlar: atlet beyaz ve baskısız; kulplu beyaz poşet, siyah kulp; el geçmeli beyaz.
+Akış (1 Aralık 2026, kullanıcı kararı): **önce ölçü, sonra tasarım**. Amaç müşteriyi hızlıca teklife götürmek; "kendi tasarımımı yapabiliyorum" hissi müşteriyi çeker. Tasarım birebir olmak zorunda değil.
+- **Görünen adımlar:** Sektör, Ürün, Ölçü, Tasarım, Önizleme, İletişim (Önizleme yalnız atlet/el geçmeli/kulpluda var; diğerlerinde 5 adım). Teknik sıra `order()`: `[0,2,3,4,8,5,6,7]`; 8 = Önizleme, 6 = e-posta kodu, 7 = bitiş.
+- **Ürün adımı:** Sektöre göre yalnızca ilgili gerçek ürünler (`SECP`, eprati.com kategorilerinden) + "Siz önerin". İlgisiz ürün çıkmaz (ör. tekstilde bobin yok). Kuru temizleme ve halı tek sektör (`kt`); eski `?sektor=hali` linki `kt`'ye gider.
+- **Ölçü adımı:** ürünün standart ölçüleri (`std`) + "Özel ölçü" + "Bilmiyorum". Özel ölçüde En / Boy, **körük yalnız atlet ve kulpluda** (kulpluda "dip körüğü"). Yanında ölçüye göre canlı taslak. Sınırlar: en 5–200, boy 5–300 cm, körük ≤ en. Seçimden sonra kendiliğinden "Poşete ne koyacaksınız?" ekranına geçer (isteğe bağlı, atlanabilir).
+- **Tasarım adımı (taslak):** düz vektör taslak (`drawTaslak`), seçilen ölçünün oranında çizilir (uzun poşet uzun görünür), ölçü okları ve baskı alanı santimetreye göre hesaplanır. Baskı varsayılanı "1–3 renk logo" (editör hemen açık). Çizimi olmayan ürünlerde (plast kağıt, bobinler) taslak yok; tek sütun, sadece logo/tasarım yükleme.
+- **Önizleme adımı (Modelle):** aynı tasarım gölgeli poşet çiziminin (maket motoru) üzerinde "aşağı yukarı" gösterilir. `MODELLE=false` yapılırsa adım tamamen kalkar (kullanıcı ileride kaldırabilir dedi).
   - Poşet rengi ve kulp rengi seçilebilir. Renk ipuçları WCAG kontrastıyla hesaplanır; PAIR/PAIRTXT/CLASH tabloları var.
   - Logo yüklenebilir. Beyaz veya tek renk arka plan otomatik kaldırılır (`prepLogo`).
   - Logosuz da olur: firma adı büyük ve ortada, slogan, telefon/web ve adres (2 satır) altta.
@@ -192,9 +192,8 @@ Chrome, Safari (eski iOS dahil), Firefox, mobil. Eski Safari için `?.` ve `inse
 - **İletişim adımı:**
   - Üyelik yok. **E-postaya doğrulama kodu gider.** Kullanıcının bunu önceden bildiği açıkça yazıyor.
   - GitHub Pages'te e-posta gönderilemediği için **demo kod ekranda gösteriliyor.** Gerçek gönderim WordPress'te yapılacak.
-- **Sektör önerileri:**
-  - Fırın ve pastane: Ekmek Poşeti, El Geçmeli Poşet, Rulo Manav Poşeti, Kulplu Poşet.
-  - E-ticaret seçilince Eldora kutusu çıkar.
+- **Sektör → ürün (`SECP`):** market: atlet, el geçmeli, kulplu · fırın: ekmek, el geçmeli, rulo manav, kulplu · manav: rulo manav, atlet · gıda: bakliyat, plast kağıt, koli-kasa, dondurma-buz · e-ticaret: kargo, bantlı torba (+Eldora kutusu) · kuru temizleme ve halı: kuru temizleme, halı · tekstil: OPP-CPP, OPP-CPP bantlı, jelatin, taşıma torbası · sanayi: torba, bantlı, kilitli, fermuarlı kilitli, oto lastik, bardak, film bobin.
+- **Dış bağlantılar:** `?sektor=..`, `?urun=<id>&en=&koruk=&boy=&renk=&kulp=` (ürün sayfasından; doğrudan Tasarım adımı açılır), eski `?tip=atlet|elgecme|kulplu` hâlâ çalışır.
 - Asistan **fiyat vermez** (kullanıcı kararı).
 
 ### Maket motoru
@@ -215,8 +214,10 @@ Chrome, Safari (eski iOS dahil), Firefox, mobil. Eski Safari için `?.` ve `inse
 | Endüstriyel (`endustriyel-ambalajlar`) | torba, bantli-torba, bardak-poseti, fermuarli-kilitli-torba, kilitli-torba, oto-lastik-poseti, film-bobin |
 
 - URL yapısı canlı siteyle aynı: `/urunler/<kategori>/<ürün>/`.
-- Galeri sekmeleri: Önizleme, Ölçü görseli, Renk skalası, İş örnekleri (karusel).
-- "Bu poşeti tasarla →" butonu, önizleme uyarısı, ölçü tablosu, 3 adımlı teklif formu ve ilgili ürünler.
+- **Ölçü en üstte** (ürün adının altında): standart ölçü çipleri + "Özel ölçü" (En/Boy, körük yalnız atlet ve kulplu). Seçince "Ölçü görseli" sekmesi açılır; bu sekme artık ölçüye göre çizilen taslak (`drawTaslak`). Alttaki standart ölçü tablosundan seçim de üstteki seçimi değiştirir.
+- Galeri sekmeleri: Önizleme (maket), Ölçü görseli (taslak), Renk skalası, İş örnekleri.
+- "Bu poşeti tasarla →" seçilen ölçü ve renkle asistanın Tasarım adımını açar. Teklif formu 2 adım (Renk ve baskı, İletişim); ölçüyü üstten alır.
+- Ölçü verisi `build.py` içinde hesaplanır: `std` (metinden ayrıştırılan [en, körük, boy]; emin olunamayan satır seçilemez), `koruk` (`KORUKLU`), `draw` (maket tipi ya da `duz`; `CIZIMSIZ` hariç), `ust` (`bant` / `kilit` üst detayı). **Varsayım:** kulplu tablosundaki "49 × 28 × 10 cm" en × boy × dip körüğü olarak okundu; kullanıcı doğrulamalı.
 - İçerikler canlı siteden alındı. **Atlet 2–5 numara ölçüleri hâlâ `[ÖLÇÜ]`** olarak duruyor.
 
 ### Kurumsal ve yasal sayfalar (`tools/pages.py`)
@@ -245,7 +246,7 @@ Chrome, Safari (eski iOS dahil), Firefox, mobil. Eski Safari için `?.` ve `inse
 2. "Havayolundan mahalle halıcısına" cümlesi **kullanılmayacak**.
 3. Yıl **27**. "6 ürün / 7 ürün" sayaçları kaldırıldı. Footer'da © **2027** ve "Powered by Lokman" yazar.
 4. Hero'daki uçan poşetler, iş örneklerindeki bilgi yazıları ve formun altındaki poşet logoları kaldırıldı.
-5. Asistan sade olmalı. **Üyelik yok, e-postaya doğrulama kodu var.** **Fiyat verilmez.**
+5. Asistan sade olmalı. **Üyelik yok, e-postaya doğrulama kodu var.** **Fiyat verilmez.** Önce ölçü, sonra tasarım; körük yalnız atlet ve kulpluda; sektörde ilgisiz ürün gösterilmez.
 6. Maket varsayılanları: atlet beyaz ve baskısız; kulplu beyaz poşet, siyah kulp; el geçmeli beyaz. Baskı renklerine beyaz da eklendi.
 7. Menünün 5. maddesinin adı "**Size ulaşmak istiyorum**". İçinde konum kartı var.
 8. Kargo poşeti satışları **Eldora**'ya yönlendiriliyor.
@@ -319,7 +320,8 @@ Sitede sarı, kesik çizgili `.ph` kutularıyla işaretliler.
 | Ürün verisi | `tools/parts/products.json` |
 | Referans logoları | `tools/parts/refs.json` + `assets/refs/` |
 | Kurumsal ve yasal sayfa metinleri | `tools/pages.py` (`HAKKIMIZDA`, `CERTS`, `ILETISIM`, `MUSTERI`, `CEREZ`, `SSS_GROUPS`…) |
-| Asistan adımları | `app.js` → `drawQ()`, `ORDER`, `KEYS`, `SIZ`, `CON` |
+| Asistan adımları | `app.js` → `drawQ()`, `order()`, `canGo()`, `SECP`, `sizeOpts()`, `applySize()`, `CON`, `MODELLE` |
+| Ölçüye göre taslak | `app.js` → `tGeom()` (şekil, cm), `drawTaslak()` (çizim, ölçü okları, baskı alanı) |
 | Baskı alanları | `app.js` → `SAFE` |
 | Maket ve baskı çizimi | `app.js` → `buildPrint`, `prepLogo` |
 | Sektöre göre öneriler | `app.js` → sektör listesi (`SP`) |
