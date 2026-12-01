@@ -62,6 +62,9 @@ function tGeom(tip,w,g,h,ust){
     if(ust==='bant'){u=Math.min(5,h*.15);o.flap=u;o.lines.push([[0,u],[w,u]])}
     if(ust==='kilit'){u=Math.min(3,h*.12);o.zip=u}
     o.pa=[1.5,(u?u+2:2.5),w-1.5,h-2.5]}
+  /* güvenli baskı alanı: kenarlardan ve alttan 5'er cm (küçük poşette orantılı küçülür) */
+  var mx=Math.min(5,T*.15),mb=Math.min(5,h*.12);o.pa[0]=mx;o.pa[2]=T-mx;
+  o.pa[3]=o.top+h-(tip==='kulplu'?Math.max(mb,gb>0?gb+1:0):mb);
   if(o.pa[2]-o.pa[0]<2){o.pa[0]=T*.1;o.pa[2]=T*.9}if(o.pa[3]-o.pa[1]<2){o.pa[1]=o.top+o.Ht*.3;o.pa[3]=o.top+o.Ht*.9}
   return o}
 function tPath(x,cmd,s,ox,oy){x.beginPath();cmd.forEach(function(c){var p=[];for(var i=1;i<c.length;i++)p.push(i%2?ox+c[i]*s:oy+c[i]*s);
