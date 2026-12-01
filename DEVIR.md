@@ -93,13 +93,13 @@ Statik, çok sayfalı bir site. Bütün sayfalar Python ile **tek bir üretim be
 eprati-2027/
 ├─ DEVIR.md                ← bu dosya
 ├─ README.md
-├─ index.html, 404.html, sitemap.xml, robots.txt, og-image.png   ← ÜRETİLİR
+├─ index.html, 404.html, robots.txt, og-image.png   ← ÜRETİLİR (sitemap.xml yalnızca PROTOTIP=False iken)
 ├─ logo.svg, logo-beyaz.svg, favicon.svg
 ├─ assets/
 │  ├─ site.css, app.js     ← ÜRETİLİR (tools/parts'tan kopyalanır, app.js'e referans listesi gömülür)
 │  ├─ ihracat-haritasi.svg ← tools/kaynak/harita/gen.mjs ile üretildi (noktalı dünya haritası)
 │  ├─ mockup/atlet.png, elgecme.png, kulplu.png   ← maket motorunun maskeleri
-│  ├─ isler/atlet-sari.webp, kulplu-kirmizi.webp, elgecme-beyaz.webp   ← iş örnekleri
+│  (isler/ klasörü 1 Aralık 2026'da kaldırıldı: gerçek fotoğraflar şimdilik sitede yok)
 │  └─ refs/*.webp (80 logo) + turkish-support-services.png
 ├─ poset-asistani/, urunler/..., hakkimizda/, sertifikalarimiz/, referanslar/, sss/,
 │  iletisim/, kvkk/, musteri-aydinlatma-metni/, veri-sorumlusuna-basvuru-formu/,
@@ -119,7 +119,7 @@ eprati-2027/
    │  └─ refs.json         ← referans logoları: genel / kuru / hali grupları
    ├─ kaynak/              ← orijinal girdiler ve yardımcı betikler (siteye yüklenmez)
    │  ├─ Eprati_Vektor_Logo.pdf
-   │  ├─ mockup/ (orijinal poşet fotoğrafları + mockup-temizle.py, OpenCV inpaint)
+   │  ├─ mockup/ (mockup-temizle.py, OpenCV inpaint; *-orijinal.png fotoğrafları depodan çıkarıldı, betiği çalıştırmak için geri konmalı)
    │  ├─ harita/ (gen.mjs + package.json: d3-geo, topojson-client, world-atlas)
    │  └─ logolar/ (logo-isle.py: kırp, boyutla, WebP'ye çevir; drive-dosya-isim.txt: Drive dosya adı ile marka adı eşleşmesi)
    └─ test/
@@ -139,6 +139,7 @@ git add -A && git commit -m "…" && git push origin main  # 1–2 dk sonra Page
 
 ### `build.py` hakkında bilinmesi gerekenler
 - `BASE = 'https://lkmn34.github.io/eprati-2027/'`. Alan adı değişince yalnızca burası güncellenir; canonical, sitemap ve JSON-LD buradan beslenir.
+- `PROTOTIP = True`: site arama motorlarına **kapalı** (kullanıcı kararı: Google'da "eprati" aranınca prototip asla çıkmamalı). Tüm sayfalarda `noindex, nofollow, noarchive, nosnippet, noimageindex`; canonical yok; `sitemap.xml` üretilmez; `robots.txt` taramaya izin verir (Google noindex'i görebilsin diye, Disallow eklenmez). Gerçek alan adına geçerken `False` yapılır.
 - `PAGES` listesi:
   - ana sayfa, asistan, 24 ürün, 4 kategori
   - `SP` listesi: `pages.py` içeriğiyle üretilen 11 kurumsal/yasal sayfa ve `/urunler/`
@@ -170,7 +171,7 @@ Chrome, Safari (eski iOS dahil), Firefox, mobil. Eski Safari için `?.` ve `inse
 4. **Ürünler:** 4 kategori ve küçük bir katalog PDF linki. Kullanıcı büyük katalog bandını beğenmedi, küçük link kaldı.
 5. **Kurumsal:** arka planda sessiz YouTube videosu.
 6. **İhracat:** noktalı dünya haritası (16 ülke, üzerine gelince ülke adı çıkar) ve Alibaba kartı.
-7. **İşler:** örnek iş kaydırıcısı (ŞOK, İpek, Turkish Support Services) ve iki sıra kayan referans logoları.
+7. **İşler:** örnek iş kaydırıcısı ve iki sıra kayan referans logoları. Gerçek fotoğraflar kaldırıldı; ŞOK ve Turkish Support Services kartları ürün ikonuyla, diğerleri "Yakında" kartı.
 8. **SSS.**
 9. **İletişim çağrısı.**
 
@@ -255,6 +256,8 @@ Chrome, Safari (eski iOS dahil), Firefox, mobil. Eski Safari için `?.` ve `inse
    - Drive'daki dosya adı kuralı: `N-1` = halı, `N-2` = kuru temizleme, diğerleri genel.
 10. SEO ve KVKK/çerez teknik temizliği **en son** yapılacak.
 11. Kullanıcı övgü değil, **dürüst ve objektif değerlendirme** istiyor; eleştiriyi kabul ediyor.
+12. Prototip Google'da **asla** çıkmamalı (`PROTOTIP=True`, noindex).
+13. **Şimdilik sitede gerçek fotoğraf yok** (1 Aralık 2026 kararı). İş örneği fotoğrafları (`assets/isler/`) ve orijinal poşet fotoğrafları (`tools/kaynak/mockup/*-orijinal.png`) depodan çıkarıldı; ana sayfa, referanslar ve ürün galerilerinde ikon/yer tutucu var. Maket motorunun renk kodlu maskeleri (`assets/mockup/*.png`) ve YouTube fabrika videosu yerinde duruyor. Yeni fotoğraf eklemeden önce kullanıcıya sor.
 
 ---
 
@@ -274,7 +277,7 @@ Sitede sarı, kesik çizgili `.ph` kutularıyla işaretliler.
 - [ ] Ek iş örneği fotoğrafları.
 
 **Yapılacak geliştirmeler:**
-- [ ] **İpek Pişmaniye iş örneği görseli yapay zekâyla üretildi.** Gerçek fotoğraf gelince değiştirilmeli; gerçek iş gibi sunulmamalı.
+- [x] İpek Pişmaniye yapay zekâ görseli kaldırıldı (1 Aralık 2026, tüm gerçek iş fotoğraflarıyla birlikte).
 - [ ] **Yasal metinler** (KVKK, aydınlatma, açık rıza, çerez) canlı siteyle aynı yapıda ama **taslak**; her sayfada sarı not var. Canlı siteden birebir alınamadı. **WordPress'e geçişte resmî metin birebir aktarılmalı.**
 - [ ] **EN/DE sayfaları.**
 - [ ] **WordPress'e geçiş** (aşağıda).

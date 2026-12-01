@@ -8,6 +8,10 @@ import pages as PG
 VER = str(int(time.time()))
 
 BASE = 'https://lkmn34.github.io/eprati-2027/'
+# PROTOTİP: True iken site arama motorlarına KAPALIDIR (noindex, canonical ve sitemap yok).
+# Google'da "eprati" aranınca bu prototip çıkmasın diye. Gerçek alan adına (eprati.com)
+# geçerken False yapılır; o zaman index, canonical, sitemap.xml ve robots.txt Sitemap satırı geri gelir.
+PROTOTIP = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = os.path.join(ROOT, 'tools', 'parts')
 def part(n): return open(os.path.join(P, n), encoding='utf-8').read()
@@ -224,6 +228,8 @@ PJS = json.dumps([[q['name'], purl(q), q['cat'], q['icon']] for q in PRODS], ens
 def page(p):
   R = p['root']; H = R or './'
   canon = BASE + p['url']
+  ROBOTS_META = ('<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">' if PROTOTIP
+                 else f'<link rel="canonical" href="{canon}">\n<meta name="robots" content="index, follow, max-image-preview:large">')
   ld = ''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + '</script>\n' for x in p['ld'])
   main = (p['html'] if p.get('html') else part(p['main'])).replace('{{R}}', R).replace('{{HOME}}', H).replace('{{NOTICE}}', NOTICE)
   if p.get('prod'): main = prod_fill(main, p['prod'], R)
@@ -238,8 +244,7 @@ def page(p):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{p['title']}</title>
 <meta name="description" content="{p['desc']}">
-<link rel="canonical" href="{canon}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+{ROBOTS_META}
 <meta name="theme-color" content="#2B3787">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
@@ -274,7 +279,14 @@ for p in PAGES:
   out = os.path.join(ROOT, p['path']); os.makedirs(os.path.dirname(out) or ROOT, exist_ok=True)
   open(out, 'w', encoding='utf-8').write(page(p))
 today = datetime.date.today().isoformat()
-open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  ''.join(f'  <url><loc>{BASE}{p["url"]}</loc><lastmod>{today}</lastmod></url>\n' for p in PAGES) + '</urlset>\n')
-open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n')
+SMAP = os.path.join(ROOT, 'sitemap.xml')
+if PROTOTIP:
+  # Taramaya izin verilir ki Google sayfalardaki noindex etiketini görüp dizinden çıkarsın.
+  # (robots.txt ile engellenirse Google noindex'i göremez ve adres yine listelenebilir.)
+  if os.path.exists(SMAP): os.remove(SMAP)
+  open(os.path.join(ROOT, 'robots.txt'), 'w').write('# Prototip: tüm sayfalar noindex. Site haritası yok.\nUser-agent: *\nAllow: /\n')
+else:
+  open(SMAP, 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    ''.join(f'  <url><loc>{BASE}{p["url"]}</loc><lastmod>{today}</lastmod></url>\n' for p in PAGES) + '</urlset>\n')
+  open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n')
 print('ok', [p['path'] for p in PAGES])

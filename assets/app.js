@@ -295,29 +295,11 @@ var cc=$('#countries');
 ['mouseout','focusout'].forEach(function(ev){cc.addEventListener(ev,function(e){var b=e.target.closest('[data-p]');if(b)hl(b.getAttribute('data-p'),false)})});
 cc.addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(!b)return;Array.prototype.forEach.call(document.querySelectorAll('.pin.on'),function(x){x.classList.remove('on')});hl(b.getAttribute('data-p'),true)});
 
-/* yaptığımız işler + renk ipuçları */
-var WORKS=[
- {id:'atlet',ad:'Atlet Poşet',mus:'ŞOK Market',info:'Sarı zemin · 2 renk baskı',lab:'Zemin rengi',alt:'ŞOK Market için üretilen sarı zeminli, 2 renk baskılı atlet poşet',
-  v:[['sari','Sarı','#F2CF1D','Sarı zemin üzerinde siyah ve kırmızı baskı uzaktan bile okunur; market poşetinde en dikkat çekici kombinasyonlardan biri.'],
-     ['beyaz','Beyaz','#F6F6F4','Beyaz zemin her baskı rengiyle uyumludur; kırmızı baskı daha da canlı görünür.'],
-     ['yesil','Yeşil','#46A055','Orta tonlu zeminde siyah baskı biraz kaybolabilir; bu zeminde beyaz baskı daha net okunur.'],
-     ['mavi','Mavi','#286EC8','Mavi zeminde siyah yazı zor okunur; beyaz ya da sarı baskı önerilir.']]},
- {id:'kulplu',ad:'Kulplu Poşet',mus:'İpek Pişmaniye',info:'Beyaz zemin · kırmızı kulp · çok renkli baskı',lab:'Kulp rengi',alt:'İpek Pişmaniye için kırmızı kulplu, çizgili baskılı kulplu poşet tasarımı',
-  v:[['kirmizi','Kırmızı','#D51F26','Baskınız kırmızı ise kırmızı kulp tasarımı bütünleştirir; markanız daha güçlü görünür.'],
-     ['lacivert','Lacivert','#2B3787','Kırmızı baskıyla lacivert kulp kontrast yaratır; kurumsal ve klasik bir görünüm verir.'],
-     ['yesil','Yeşil','#33964A','Kırmızı ve yeşil yan yana yorucu durabilir; kulp rengini baskıdaki bir renkle eşlemek daha dengeli olur.'],
-     ['altin','Altın','#BE963C','Logodaki altın çerçeveyle uyumlu; tatlı, şarküteri ve hediyelik ürünlerde şık durur.']]},
- {id:'elgecme',ad:'El Geçmeli Poşet',mus:'Turkish Support Services',info:'Beyaz zemin · 2 renk baskı',lab:'Zemin rengi',alt:'Turkish Support Services için beyaz zeminli, 2 renk baskılı el geçmeli poşet',
-  v:[['beyaz','Beyaz','#F6F6F4','Beyaz zemin logonuzun renklerini olduğu gibi gösterir; kurumsal işlerde en güvenli seçim.'],
-     ['krem','Krem','#F0E4C8','Krem zemin daha sıcak ve doğal bir his verir; siyah baskı rahat okunur.'],
-     ['sari','Sarı','#F4D03F','Sarı zemin dikkat çeker; siyah baskıyla çok iyi okunur, kırmızı da canlı kalır.'],
-     ['yesil','Açık yeşil','#78BE78','Açık yeşil zemin doğa dostu bir izlenim verir; koyu renkli baskıyla en iyi sonucu alırsınız.']]}
-];
-var IMG=R+'assets/isler/';
-$('#works').innerHTML=WORKS.map(function(w){var v0=w.v[0];return '<article class="work sitem">'+
-  '<div class="wimg"><img src="'+IMG+w.id+'-'+v0[0]+'.webp" alt="'+esc(w.alt)+'" loading="lazy" draggable="false"></div>'+
-  '<div class="wbody"><span class="wtag">'+esc(w.ad)+'</span><h3>'+esc(w.mus)+'</h3><p class="muted">'+esc(w.info)+'</p></div></article>'}).join('')+
-  [['kargo','Kargo Poşeti'],['ekmek','Ekmek Poşeti'],['aski','Kuru Temizleme Poşeti']].map(function(x){return '<article class="work sitem soonw"><div class="wimg">'+icon(x[0],72,'#9AA3C4')+'</div><div class="wbody"><span class="wtag" style="background:#EEF1F8;color:#4D5170">'+x[1]+'</span><h3>Yeni iş örneği</h3><p class="muted">Yakında eklenecek</p></div></article>'}).join('');
+/* yaptığımız işler: gerçek fotoğraflar şimdilik kaldırıldı; müşteri adı + ürün ikonu gösterilir */
+var WORKS=[['atlet','Atlet Poşet','ŞOK Market','Sarı zemin · 2 renk baskı'],['elgecme','El Geçmeli Poşet','Turkish Support Services','Beyaz zemin · 2 renk baskı']];
+$('#works').innerHTML=WORKS.map(function(w){return '<article class="work sitem"><div class="wimg">'+icon(w[0],96,'#2B3787')+'</div>'+
+  '<div class="wbody"><span class="wtag">'+esc(w[1])+'</span><h3>'+esc(w[2])+'</h3><p class="muted">'+esc(w[3])+'</p></div></article>'}).join('')+
+  [['kulplu','Kulplu Poşet'],['kargo','Kargo Poşeti'],['ekmek','Ekmek Poşeti'],['aski','Kuru Temizleme Poşeti']].map(function(x){return '<article class="work sitem soonw"><div class="wimg">'+icon(x[0],72,'#9AA3C4')+'</div><div class="wbody"><span class="wtag" style="background:#EEF1F8;color:#4D5170">'+x[1]+'</span><h3>Yeni iş örneği</h3><p class="muted">Yakında eklenecek</p></div></article>'}).join('');
 slider($('#workslider'));
 
 /* fabrika videosu: yakına gelince yükle, masaüstünde, hareket azaltılmamışsa */
