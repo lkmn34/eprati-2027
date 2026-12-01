@@ -334,3 +334,4 @@ Sitede sarı, kesik çizgili `.ph` kutularıyla işaretliler.
 *Bu dosya depoda (`DEVIR.md`) ve gönderilen zip içinde bulunur. Yeni oturumda iş bittikçe bu dosyayı güncel tut.*
 
 14. **Atlet maketi (Önizleme adımı) 1 Aralık 2026'dan itibaren ŞOK poşeti şeklinde** (`assets/mockup/atlet.png`, `atlet-foto-maket.py ... 0.25`). Gölge haritası kırışıklığı %75 azaltılmış; fotoğraf, logo ve yazı sitede yok. El geçmeli ve kulplu maketler çizim olarak kaldı.
+15. **"Poşette gör / Önizleme" adımı kaldırıldı** (1 Aralık 2026, kullanıcı kararı): `MODELLE=false` (app.js). Adımlar 5: Sektör, Ürün, Ölçü, Tasarım, İletişim. Müşterinin son tasarımı İletişim adımında sağ paneldeki taslak görselinde görünür. Geri getirmek için `MODELLE=true`; ŞOK maketi (madde 14) kodda hazır duruyor.
