@@ -98,7 +98,7 @@ eprati-2027/
 ├─ assets/
 │  ├─ site.css, app.js     ← ÜRETİLİR (tools/parts'tan kopyalanır, app.js'e referans listesi gömülür)
 │  ├─ ihracat-haritasi.svg ← tools/kaynak/harita/gen.mjs ile üretildi (noktalı dünya haritası)
-│  ├─ mockup/atlet.png, elgecme.png, kulplu.png   ← maket motorunun maskeleri
+│  ├─ mockup/atlet.png, elgecme.png, kulplu.png   ← maket motorunun ÇİZİM görselleri (fotoğraf değil; cizim-uret.py üretir)
 │  (isler/ klasörü 1 Aralık 2026'da kaldırıldı: gerçek fotoğraflar şimdilik sitede yok)
 │  └─ refs/*.webp (80 logo) + turkish-support-services.png
 ├─ poset-asistani/, urunler/..., hakkimizda/, sertifikalarimiz/, referanslar/, sss/,
@@ -119,7 +119,7 @@ eprati-2027/
    │  └─ refs.json         ← referans logoları: genel / kuru / hali grupları
    ├─ kaynak/              ← orijinal girdiler ve yardımcı betikler (siteye yüklenmez)
    │  ├─ Eprati_Vektor_Logo.pdf
-   │  ├─ mockup/ (mockup-temizle.py, OpenCV inpaint; *-orijinal.png fotoğrafları depodan çıkarıldı, betiği çalıştırmak için geri konmalı)
+   │  ├─ mockup/ (cizim-uret.py: GÜNCEL maket üretici, vektör çizim → kanal PNG; mockup-temizle.py: eski fotoğraf betiği, artık kullanılmıyor)
    │  ├─ harita/ (gen.mjs + package.json: d3-geo, topojson-client, world-atlas)
    │  └─ logolar/ (logo-isle.py: kırp, boyutla, WebP'ye çevir; drive-dosya-isim.txt: Drive dosya adı ile marka adı eşleşmesi)
    └─ test/
@@ -181,7 +181,7 @@ Chrome, Safari (eski iOS dahil), Firefox, mobil. Eski Safari için `?.` ve `inse
   - Önce boyut seçilir. "Orta" gibi bir seçimden sonra kendiliğinden **"Poşete ne koyacaksınız?"** ekranına geçer.
   - O ekranın üstünde "Boyut: X · Değiştir" şeridi var. Seçim yapılmadan buton "Bu adımı atla →" yazar.
 - **Tasarım adımı:**
-  - Gerçek poşet fotoğrafı üzerinde canlı maket var. Varsayılanlar: atlet beyaz ve baskısız; kulplu beyaz poşet, siyah kulp; el geçmeli beyaz.
+  - Ürünün gerçek ölçü ve oranlarıyla çizilmiş illüstrasyon üzerinde canlı maket var (fotoğraf değil). Varsayılanlar: atlet beyaz ve baskısız; kulplu beyaz poşet, siyah kulp; el geçmeli beyaz.
   - Poşet rengi ve kulp rengi seçilebilir. Renk ipuçları WCAG kontrastıyla hesaplanır; PAIR/PAIRTXT/CLASH tabloları var.
   - Logo yüklenebilir. Beyaz veya tek renk arka plan otomatik kaldırılır (`prepLogo`).
   - Logosuz da olur: firma adı büyük ve ortada, slogan, telefon/web ve adres (2 satır) altta.
@@ -204,7 +204,7 @@ Chrome, Safari (eski iOS dahil), Firefox, mobil. Eski Safari için `?.` ve `inse
   - B = kulp maskesi
   - A = saydamlık
 - Renk piksel piksel değiştirilir; baskı katmanı gölgeyle harmanlanır.
-- Maskeler `tools/kaynak/mockup/mockup-temizle.py` ile üretildi. Orijinal fotoğraflardaki baskılar OpenCV inpaint ve doku yamasıyla silindi.
+- Görseller `tools/kaynak/mockup/cizim-uret.py` ile üretilir (1 Aralık 2026): SVG yollarıyla elle çizilmiş poşet (gerçek ürün fotoğraflarından ölçülen oranlar), `rsvg-convert` ile çizilip kanal düzenine çevrilir. Tuval boyutları eski fotoğraf maketleriyle aynı (atlet 413×620, elgecme 524×620, kulplu 620×476), bu yüzden `SAFE`, `MOCK` ve `FACE` değişmedi. Yeni ürün çizimi eklemek için bu betiğe bir `build(...)` bloğu eklenir, `products.json` içine `mock`, `app.js` içine `MOCK`/`SAFE`/`FACE` girdileri yazılır.
 
 ### Ürün sayfaları (24 adet) — `tools/parts/products.json`
 | Kategori | Ürünler |
@@ -257,7 +257,7 @@ Chrome, Safari (eski iOS dahil), Firefox, mobil. Eski Safari için `?.` ve `inse
 10. SEO ve KVKK/çerez teknik temizliği **en son** yapılacak.
 11. Kullanıcı övgü değil, **dürüst ve objektif değerlendirme** istiyor; eleştiriyi kabul ediyor.
 12. Prototip Google'da **asla** çıkmamalı (`PROTOTIP=True`, noindex).
-13. **Şimdilik sitede gerçek fotoğraf yok** (1 Aralık 2026 kararı). İş örneği fotoğrafları (`assets/isler/`) ve orijinal poşet fotoğrafları (`tools/kaynak/mockup/*-orijinal.png`) depodan çıkarıldı; ana sayfa, referanslar ve ürün galerilerinde ikon/yer tutucu var. Maket motorunun renk kodlu maskeleri (`assets/mockup/*.png`) ve YouTube fabrika videosu yerinde duruyor. Yeni fotoğraf eklemeden önce kullanıcıya sor.
+13. **Şimdilik sitede gerçek fotoğraf yok** (1 Aralık 2026 kararı). İş örneği fotoğrafları (`assets/isler/`) ve orijinal poşet fotoğrafları (`tools/kaynak/mockup/*-orijinal.png`) depodan çıkarıldı; ana sayfa, referanslar ve ürün galerilerinde ikon/yer tutucu var. Asistandaki poşet görselleri artık **çizim** (`cizim-uret.py`); diğer ürünler de çizimle eklenecek. YouTube fabrika videosu yerinde duruyor. Yeni fotoğraf eklemeden önce kullanıcıya sor.
 
 ---
 
@@ -266,7 +266,7 @@ Chrome, Safari (eski iOS dahil), Firefox, mobil. Eski Safari için `?.` ve `inse
 Sitede sarı, kesik çizgili `.ph` kutularıyla işaretliler.
 
 **Kullanıcıdan gelecekler:**
-- [ ] Beyaz, baskısız **ürün fotoğrafları**: diğer ürünler için, özellikle temiz bir kulplu fotoğrafı. Gelince maket motoruna eklenir: `tools/kaynak/mockup/mockup-temizle.py`, `products.json` içindeki `mock` alanı ve `app.js` içindeki `SAFE`.
+- [ ] Diğer ürünlerin **çizimleri** (kullanıcı kararı: fotoğraf değil, gerçek ürüne sadık çizim). `tools/kaynak/mockup/cizim-uret.py` içine eklenir; `products.json` `mock` alanı ve `app.js` `MOCK`/`SAFE`/`FACE`.
 - [ ] **Fabrika ve üretim fotoğrafları** (Hakkımızda; ana sayfa #kurumsal bölümü). Canlı sitede fabrika fotoğrafı bulunamadı; Elementor arka planı olabilir, tarayıcıyla bakılması lazım.
 - [ ] **Sertifikalar:** belge görselleri, adları, numaraları, tarihleri ve kuruluşları. 2.–7. belgeler bilinmiyor. "ISO 45001" yalnızca canlı sitedeki dosya adından tahmin edildi; **doğrulanmalı**. Gıda tescilini verenin "T.C. Tarım ve Orman Bakanlığı" olduğu da varsayım.
 - [ ] Atlet poşetin **2–5 numara ölçüleri**.
