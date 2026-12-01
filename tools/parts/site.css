@@ -578,9 +578,8 @@ img{max-width:100%}
 .tksec{background:linear-gradient(180deg,#F7F9F6,#EEF3F9)}
 .tkgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-gap:56px;align-items:center}
 .tkvis{position:relative;height:440px;border-radius:28px;background:radial-gradient(circle at 50% 42%,#F7F8FB 0%,#DCE2EE 82%);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
-#tkcv{max-width:78%;max-height:360px;width:auto;height:auto;opacity:0;transform:translateY(8px) scale(.98);transition:opacity .35s,transform .35s;filter:drop-shadow(0 16px 20px rgba(25,27,69,.18))}
-#tkcv.in{opacity:1;transform:none}
-.tkchip{position:absolute;left:16px;bottom:16px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:600 13px Inter,sans-serif}
+#tkcv{width:auto;height:auto;max-width:80%;max-height:340px;margin-bottom:34px;filter:drop-shadow(0 12px 16px rgba(25,27,69,.14))}
+.tkchip{position:absolute;left:16px;top:16px;transition:opacity .25s;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:600 13px Inter,sans-serif}
 .tksteps{list-style:none;margin:8px 0 24px;padding:0}
 .tksteps li{display:flex;margin-bottom:16px}.tksteps li>span{flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font:700 15px Inter,sans-serif;display:flex;align-items:center;justify-content:center;margin-right:14px}
 .tksteps b{display:block;font-size:17px}.tksteps p{margin:3px 0 0;color:var(--mut);font-size:15px}
@@ -1044,3 +1043,9 @@ body.lbopen{overflow:hidden}
 @media(max-width:640px){.opts.prods{grid-template-columns:1fr 1fr}.opt.icon.prod{min-height:118px;font-size:14px}.dims .adim{flex:1 1 100%}.dims .adim canvas{width:200px;height:200px}}
 .pv.taslak .pvnote{display:none}
 .pvwrap.solo{grid-template-columns:minmax(0,1fr);max-width:600px}
+
+.tkpal{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 12px}
+.tkpal i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(25,27,69,.2);transition:box-shadow .2s,transform .2s}
+.tkpal i.on{box-shadow:0 0 0 3px #fff,0 0 0 5px #2B3787;transform:scale(1.08)}
+.tkcur{position:absolute;left:0;top:0;pointer-events:none;transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .3s;opacity:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.tkcur.show{opacity:1}.tkcur.press{filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
