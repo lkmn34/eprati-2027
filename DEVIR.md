@@ -119,7 +119,7 @@ eprati-2027/
    │  └─ refs.json         ← referans logoları: genel / kuru / hali grupları
    ├─ kaynak/              ← orijinal girdiler ve yardımcı betikler (siteye yüklenmez)
    │  ├─ Eprati_Vektor_Logo.pdf
-   │  ├─ mockup/ (cizim-uret.py: GÜNCEL maket üretici, vektör çizim → kanal PNG; mockup-temizle.py: eski fotoğraf betiği, artık kullanılmıyor)
+   │  ├─ mockup/ (cizim-uret.py: GÜNCEL maket üretici, vektör çizim → kanal PNG; mockup-temizle.py: eski fotoğraf betiği, artık kullanılmıyor; atlet-foto-maket.py: ŞOK poşeti fotoğrafından yalnızca atlet maketinin gölge kanalını üretir, logo silinir, kırışıklık azaltılır — orijinal fotoğraf depoda yok, yedeği kullanıcıdan istenir)
    │  ├─ harita/ (gen.mjs + package.json: d3-geo, topojson-client, world-atlas)
    │  └─ logolar/ (logo-isle.py: kırp, boyutla, WebP'ye çevir; drive-dosya-isim.txt: Drive dosya adı ile marka adı eşleşmesi)
    └─ test/
@@ -332,3 +332,5 @@ Sitede sarı, kesik çizgili `.ph` kutularıyla işaretliler.
 ---
 
 *Bu dosya depoda (`DEVIR.md`) ve gönderilen zip içinde bulunur. Yeni oturumda iş bittikçe bu dosyayı güncel tut.*
+
+14. **Atlet maketi (Önizleme adımı) 1 Aralık 2026'dan itibaren ŞOK poşeti şeklinde** (`assets/mockup/atlet.png`, `atlet-foto-maket.py ... 0.25`). Gölge haritası kırışıklığı %75 azaltılmış; fotoğraf, logo ve yazı sitede yok. El geçmeli ve kulplu maketler çizim olarak kaldı.
