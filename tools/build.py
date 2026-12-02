@@ -145,7 +145,8 @@ def hali_fill(html, R):
   cards = ''.join(f'<button type="button" class="hcard" data-hp="{k}" aria-pressed="false">'
                   + (f'<img src="{R}assets/urun/{img}" alt="" width="64" height="64">' if img else '<span class="hcimg" aria-hidden="true">Aa</span>')
                   + f'<b>{t}</b><span>{d}</span></button>' for k, t, d, img in HALI_TYPES)
-  blk = f'''<div class="htypes"><p class="ulab">Baskı türü: <b id="hptype"></b></p><div class="hcards" role="group" aria-label="Baskı türü">{cards}</div>
+  blk = f'''<div class="htypes"><p class="ulab">Malzeme: <b id="hmtype"></b></p><div class="hcards hm2" role="group" aria-label="Malzeme"><button type="button" class="hcard" data-hm="seffaf" aria-pressed="false"><span class="hmsw seffaf" aria-hidden="true"></span><b>Şeffaf · LDPE</b><span>Tamamen şeffaf, içini gösterir</span></button><button type="button" class="hcard" data-hm="buzlu" aria-pressed="false"><span class="hmsw buzlu" aria-hidden="true"></span><b>Buzlu · MDPE</b><span>Hafif mat, buzlu görünüm</span></button></div></div>
+      <div class="htypes"><p class="ulab">Baskı türü: <b id="hptype"></b></p><div class="hcards" role="group" aria-label="Baskı türü">{cards}</div>
       <p class="hnote">Üç türde de ölçü ve teknik özellikler aynıdır.</p></div>
       <div class="usize" id="usize">'''
   html = html.replace('<div class="usize" id="usize">', blk, 1)
