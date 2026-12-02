@@ -175,14 +175,13 @@ def hali_fill(html, R):
       <p class="muted" style="font-size:13px;margin:12px 0 0">{{{{P_SIZENOTE}}}}</p>
     </div>
   </section>
-  <section class="dara" id="dara"><div class="wrap darain">
+  <section class="dara" id="dara"><div class="wrap darain dara1">
     <div class="daratx">
       <span class="eyebrow" style="color:#8CC47A">NET AĞIRLIK</span>
       <h2>Bobin darası düşülür, yalnızca poşete ödersiniz.</h2>
       <p>Halı poşeti, karton bir bobinin (masura) üzerine sarılır. Bu bobin poşet değildir. Biz ruloyu tartar, bobin darasını düşer ve yalnızca poşetin net ağırlığını faturalarız.</p>
       <ol class="darast"><li><b>Rulo tartılır</b><span>Brüt ağırlık: poşet ve bobin birlikte</span></li><li><b>Bobin darası düşülür</b><span>İçteki karton bobinin ağırlığı çıkarılır</span></li><li><b>Net ağırlık faturalanır</b><span>Ödediğiniz her kilo poşettir</span></li></ol>
     </div>
-    <div class="daravis" aria-hidden="true">{DARA_SVG}</div>
   </div></section>'''
   html = html[:a] + sec + html[b:]
   return html.replace('{{P_SIZENOTE}}', '')
@@ -262,6 +261,7 @@ def header(R, H, skip):
 {gs_html}
   <div class="hact">
 {sb_html}
+    <a class="hbtn hprod" href="{R}urunler/">Ürünler</a>
     <a class="btn hquote" href="{R}poset-asistani/">Teklif Al</a>
     <button type="button" class="hbtn hmenu" id="xbtn" aria-label="Menü" aria-expanded="false" aria-controls="xmenu"><span class="hm-l" aria-hidden="true"><i></i><i></i></span><span class="hm-t">Menü</span></button>
   </div>
@@ -271,19 +271,18 @@ def header(R, H, skip):
   <div class="xbody wrap">
     <p class="xq">Ne yapmak istiyorsunuz?</p>
     <div class="xlist">
-      <section class="xi on" data-xi="0"><button type="button" class="xh" aria-expanded="true"><span class="xn">01</span>Poşetimi bulmak istiyorum<span class="xar">→</span></button>
-        <div class="xp"><p class="xpl">Sektörünüzü seçin, size uygun poşeti birlikte bulalım</p><div class="xsecs">{sec_html}</div>
-          <p class="xpl" style="margin-top:22px">ya da poşet tipine göre</p><div class="xcats">{cat_html}</div></div></section>
+      <section class="xi on" data-xi="0"><button type="button" class="xh" aria-expanded="true"><span class="xn">01</span>Ürünlere göz atın<span class="xar">→</span></button>
+        <div class="xp"><p class="xpl">Sektörünüze göre</p><div class="xsecs">{sec_html}</div>
+          <p class="xpl" style="margin-top:22px">Kategoriye göre</p><div class="xcats">{cat_html}</div>
+          <div class="xprods" style="margin-top:22px">{prod_html}</div></div></section>
       <section class="xi" data-xi="1"><button type="button" class="xh" aria-expanded="false"><span class="xn">02</span>Teklif almak istiyorum<span class="xar">→</span></button>
         <div class="xp"><div class="xcards">
-          <a class="xcard pri" href="{R}poset-asistani/"><b>Poşet Asistanı</b><span>Poşetinizi seçin, rengini ve yazınızı görün, teklif isteyin. Yaklaşık 1 dakika.</span><i>Başlat →</i></a>
+          <a class="xcard pri" href="{R}poset-asistani/"><b>Poşet Asistanı</b><span>Ürününüzü seçin, tanıyın, tasarlayın ve teklif isteyin.</span><i>Başlat →</i></a>
           <a class="xcard" href="https://wa.me/905357183598"><b>WhatsApp'tan yazın</b><span>Bir fotoğraf ya da kısa bir mesaj yeterli; satış ekibimiz dönsün.</span><i>0535 718 35 98 →</i></a>
           <a class="xcard" href="https://www.eldora.com.tr/" target="_blank" rel="noopener"><b>Hazır kargo poşeti</b><span>Standart ölçülerde baskısız kargo poşetini Eldora mağazamızdan hemen satın alın.</span><i>Eldora'ya git ↗</i></a>
           <a class="xcard" href="tel:+902126516669"><b>Bizi arayın</b><span>Hafta içi satış ekibimizle doğrudan görüşün.</span><i>0212 651 66 69 →</i></a>
         </div></div></section>
-      <section class="xi" data-xi="2"><button type="button" class="xh" aria-expanded="false"><span class="xn">03</span>Ürünlere göz atmak istiyorum<span class="xar">→</span></button>
-        <div class="xp"><div class="xprods">{prod_html}</div></div></section>
-      <section class="xi" data-xi="3"><button type="button" class="xh" aria-expanded="false"><span class="xn">04</span>Eprati'yi tanımak istiyorum<span class="xar">→</span></button>
+      <section class="xi" data-xi="2"><button type="button" class="xh" aria-expanded="false"><span class="xn">03</span>Eprati'yi tanımak istiyorum<span class="xar">→</span></button>
         <div class="xp"><div class="xlinks">
           <a href="{R}hakkimizda/">Hakkımızda<span>2000'den beri entegre poşet ve ambalaj üretimi</span></a>
           <a href="{H}#kurumsal">Fabrikamız<span>Hammaddeden bitmiş ürüne tek çatı altında</span></a>
@@ -292,7 +291,7 @@ def header(R, H, skip):
           <a href="{H}#ihracat">İhracat<span>Avrupa'dan Amerika'ya</span></a>
           <a href="{R}sss/">Sıkça sorulan sorular<span>Ölçü, baskı, gıda uygunluğu</span></a>
         </div></div></section>
-      <section class="xi" data-xi="4"><button type="button" class="xh" aria-expanded="false"><span class="xn">05</span>Size ulaşmak istiyorum<span class="xar">→</span></button>
+      <section class="xi" data-xi="3"><button type="button" class="xh" aria-expanded="false"><span class="xn">04</span>Size ulaşmak istiyorum<span class="xar">→</span></button>
         <div class="xp"><div class="xcontact">
           <a href="tel:+902126516669"><small>Telefon</small>0212 651 66 69<br>0212 651 17 99</a>
           <a href="https://wa.me/905357183598"><small>WhatsApp</small>0535 718 35 98</a>
@@ -329,7 +328,7 @@ def quick(R, show):
   <div class="qalt"><a href="tel:+902126516669">0212 651 66 69</a><a href="https://wa.me/905357183598">WhatsApp</a></div>
 </div><div class="qbg" data-qclose></div>'''
 
-PJS = json.dumps([[q['name'], purl(q), q['cat'], q['icon'], q['id'], q['draw'], q['koruk'], q['std'], q['ust'], q.get('halitab'), re.split(r'(?<=[.!?])\s', q['desc'], 1)[0]] for q in PRODS], ensure_ascii=False)
+PJS = json.dumps([[q['name'], purl(q), q['cat'], q['icon'], q['id'], q['draw'], q['koruk'], q['std'], q['ust'], q.get('halitab'), re.split(r'(?<=[.!?])\s', q['desc'], 1)[0], {'d': q['desc'], 'f': q.get('feats', []), 'x': q.get('facts', []), 'z': [[r[1], r[2]] for r in q.get('sizes', []) if '[' not in r[1]], 'n': q.get('sizenote', ''), 'q': [list(x) for x in q.get('faq', [])][:5], 'img': 'assets/urun/hali-baskisiz.webp' if q['id'] == 'hali-poseti' else ''}] for q in PRODS], ensure_ascii=False)
 
 def page(p):
   R = p['root']; H = R or './'
