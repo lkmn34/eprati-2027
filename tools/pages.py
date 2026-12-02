@@ -341,7 +341,7 @@ SSS_GROUPS = [
  ('Ürün ve ölçü', [
   ('Hangi poşetleri üretiyorsunuz?', 'Mağaza, gıda, tekstil-temizlik ve endüstriyel olmak üzere dört grupta 24 ürün üretiyoruz: atlet, el geçmeli, kulplu ve kargo poşetinden ekmek, bakliyat, halı ve kuru temizleme poşetine, kilitli torbadan film bobine kadar. <a href="{{R}}urunler/">Tüm ürünler →</a>'),
   ('Standart dışı ölçü yapıyor musunuz?', 'Evet. Standart ölçülerin yanında özel en, boy, körük ve kalınlıkta üretim yapıyoruz. Ölçüyü teklif formuna yazmanız yeterli.'),
-  ('Atlet poşet ölçüleri nelerdir?', '20+7+7 × 35 cm ile 30+10+10 × 60 cm arasında altı standart ölçümüz var. Özel ölçü de üretilir.'),
+  ('Atlet poşet ölçüleri nelerdir?', 'Mini Boy (21+7+7 × 35 cm) ile Ultra Mega Boy (60+20+20 × 93 cm) arasında 14 standart ölçümüz var. Özel ölçü de üretilir.'),
   ('Halı poşeti nasıl satılıyor?', 'Halı poşetleri ortalama 30 kg ağırlığında sonsuz rulo olarak sunulur.'),
   ('Hangi ürün bana uygun, emin değilim.', '<a href="{{R}}poset-asistani/">Poşet Asistanı</a> sektörünüze göre en çok tercih edilen poşetleri önerir; isterseniz bir fotoğraf gönderin, ekibimiz yardımcı olsun.')]),
  ('Baskı ve tasarım', [

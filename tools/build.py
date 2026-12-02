@@ -59,7 +59,7 @@ ORG = {
 FAQ = [
   ("Ürünleriniz gıdaya uygun mu?", "Evet. Gıda ambalajlarımız TR-34-K-282635 kayıt numaralı belgeyle üretilir."),
   ("Standart dışı ölçü ve baskı yapıyor musunuz?", "Evet. Özel ölçü ve kalınlıkta üretim yapıyor, logo veya tasarımınızı fotoğraf baskı dahil tüm renklerde basabiliyoruz."),
-  ("Atlet poşet ölçüleri nelerdir?", "20+7+7 x 35 cm ile 30+10+10 x 60 cm arasında altı standart ölçümüz var. Özel ölçü de üretilir."),
+  ("Atlet poşet ölçüleri nelerdir?", "Mini Boy (21+7+7 × 35 cm) ile Ultra Mega Boy (60+20+20 × 93 cm) arasında 14 standart ölçümüz var. Özel ölçü de üretilir."),
   ("Halı poşeti nasıl satılıyor?", "Halı poşetleri ortalama 30 kg ağırlığında sonsuz rulo olarak sunulur."),
   ("Sipariş süreci nasıl işliyor?", "İhtiyaç ve ölçüyü belirliyor, tasarım ve baskı talebinizi alıyor, ardından üretim ve teslimatı planlıyoruz."),
 ]

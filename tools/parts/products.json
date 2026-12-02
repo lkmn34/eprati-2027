@@ -34,7 +34,7 @@
    "facts": [
     [
      "Standart ölçü",
-     "6 seçenek + özel ölçü"
+     "14 seçenek + özel ölçü"
     ],
     [
      "Baskı",
@@ -52,50 +52,146 @@
    "sizes": [
     [
      "1",
-     "20+7+7 × 35 cm",
-     "Küçük alışveriş, eczane",
+     "21+7+7 × 35 cm",
+     "Mini Boy",
      [
-      20,
+      21,
       7,
       35
      ]
     ],
     [
      "2",
-     "[ÖLÇÜ]",
-     "[KULLANIM]",
-     null
+     "24+8+8 × 45 cm",
+     "Küçük Boy",
+     [
+      24,
+      8,
+      45
+     ]
     ],
     [
      "3",
-     "[ÖLÇÜ]",
-     "[KULLANIM]",
-     null
+     "27+9+9 × 50 cm",
+     "Orta Boy",
+     [
+      27,
+      9,
+      50
+     ]
     ],
     [
      "4",
-     "[ÖLÇÜ]",
-     "[KULLANIM]",
-     null
-    ],
-    [
-     "5",
-     "[ÖLÇÜ]",
-     "[KULLANIM]",
-     null
-    ],
-    [
-     "6",
      "30+10+10 × 60 cm",
-     "Battal, toplu alışveriş",
+     "Büyük Boy",
      [
       30,
       10,
       60
      ]
+    ],
+    [
+     "5",
+     "33+11+11 × 65 cm",
+     "Süper Büyük Boy",
+     [
+      33,
+      11,
+      65
+     ]
+    ],
+    [
+     "6",
+     "36+12+12 × 65 cm",
+     "Battal Boy",
+     [
+      36,
+      12,
+      65
+     ]
+    ],
+    [
+     "7",
+     "39+13+13 × 68 cm",
+     "Süper Battal Boy",
+     [
+      39,
+      13,
+      68
+     ]
+    ],
+    [
+     "8",
+     "42+14+14 × 68 cm",
+     "Mega Battal Boy",
+     [
+      42,
+      14,
+      68
+     ]
+    ],
+    [
+     "9",
+     "45+15+15 × 75 cm",
+     "Jumbo Boy",
+     [
+      45,
+      15,
+      75
+     ]
+    ],
+    [
+     "10",
+     "48+16+16 × 75 cm",
+     "Süper Jumbo Boy",
+     [
+      48,
+      16,
+      75
+     ]
+    ],
+    [
+     "11",
+     "51+17+17 × 85 cm",
+     "Mega Jumbo Boy",
+     [
+      51,
+      17,
+      85
+     ]
+    ],
+    [
+     "12",
+     "54+18+18 × 93 cm",
+     "Mega Boy",
+     [
+      54,
+      18,
+      93
+     ]
+    ],
+    [
+     "13",
+     "57+19+19 × 93 cm",
+     "Süper Mega Boy",
+     [
+      57,
+      19,
+      93
+     ]
+    ],
+    [
+     "14",
+     "60+20+20 × 93 cm",
+     "Ultra Mega Boy",
+     [
+      60,
+      20,
+      93
+     ]
     ]
    ],
-   "sizenote": "2–5 numaralı ölçüler ve kullanım notları mevcut SSS içeriğinden aktarılacak.",
+   "sizenote": "Ölçüler en + yan körükler × boy olarak verilmiştir. Standart dışı ölçüler de üretilebilir.",
    "works": [],
    "feats": []
   },
