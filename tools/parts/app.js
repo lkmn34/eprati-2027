@@ -440,7 +440,7 @@ var SECP={market:['atlet-poset','el-gecmeli-poset','kulplu-poset'],firin:['atlet
   eticaret:['kargo-poseti','bantli-torba'],kuru:['kuru-temizleme-poseti'],hali:['hali-poseti'],
   sanayi:['torba','bantli-torba','kilitli-torba','fermuarli-kilitli-torba','oto-lastik-poseti','bardak-poseti','film-bobin']};
 var SECOZ=['market','firin','sanayi']; /* "Siz önerin" seçeneği yalnızca bu sektörlerde */
-function prodOf(e){return e?{name:e[0],url:e[1],cat:e[2],icon:e[3],id:e[4],draw:e[5],koruk:!!e[6],std:e[7]||[],ust:e[8],ht:e[9]||null}:null}
+function prodOf(e){return e?{name:e[0],url:e[1],cat:e[2],icon:e[3],id:e[4],draw:e[5],koruk:!!e[6],std:e[7]||[],ust:e[8],ht:e[9]||null,kisa:e[10]||''}:null}
 function prodById(id){for(var i=0;i<EP.length;i++)if(EP[i][4]===id)return prodOf(EP[i]);return null}
 function prodByName(n){for(var i=0;i<EP.length;i++)if(EP[i][0]===n)return prodOf(EP[i]);return null}
 var MODELLE=false; /* false yapılırsa "Önizleme" (poşet üzerinde gör) adımı tamamen kalkar */
@@ -448,19 +448,34 @@ var DEFD={atlet:[30,10,60],elgecme:[35,0,45],kulplu:[49,10,28],duz:[30,0,40]};
 var SIZ=[['kucuk','Küçük','Eczane, butik, tek ürün'],['orta','Orta','Günlük alışveriş'],['buyuk','Büyük','Battal, toplu taşıma'],['ozel','Özel ölçü','Ölçüyü ben gireceğim'],['bilmiyorum','Bilmiyorum','Siz önerin']];
 var PRI_H=[['yok','Baskısız','Stoktan, hemen teslim'],['std','Standart baskılı','Hazır uyarı baskılı'],['logo','Özel baskılı','Logonuz ve firma bilginiz']];
 function haliPrev(){var f=A.print==='std'?'hali-standart.webp':A.print==='logo'?'':'hali-baskisiz.webp';return '<div class="hprev">'+(f?'<img src="'+R+'assets/urun/'+f+'" alt="'+(A.print==='std'?'Standart baskılı':'Baskısız')+' halı poşeti rulosu" width="160" height="160">':'<span class="hcimg" aria-hidden="true">Aa</span>')+'<div><b>'+(A.print==='std'?'Standart baskılı':A.print==='logo'?'Özel baskılı':'Baskısız')+' rulo</b><span>'+(A.print==='logo'?'Logonuzu aşağıdan yükleyin; baskı yerleşimini ekibimiz sizinle birlikte hazırlar.':'Fotoğraf temsilidir; üç türde de ölçü ve teknik özellikler aynıdır.')+'</span></div></div>'}
+/* ürüne özel asistan profilleri */
+var CONP=['atlet-poset','el-gecmeli-poset','kulplu-poset'];
+var LONG='Pardesü, kaban gibi uzun giysiler';
+var PROF={'kuru-temizleme-poseti':{
+  sizeH:'Ölçü seçin',
+  sizeP:'Ceket, gömlek ve bluz için genelde 60 × 90 cm tercih edilir; pardesü ve kaban için daha uzun ölçüler kullanılır. Makine rulosu sonsuz rulodur, makinede istediğiniz uzunlukta kesilir.',
+  hint:{'60 cm makine rulosu':'Sonsuz rulo · makinede istediğiniz uzunlukta kesilir','60 × 90 cm':'Ceket, gömlek, bluz · en çok tercih edilen','60 × 120 cm':LONG,'60 × 150 cm':LONG,'60 × 180 cm':LONG},
+  colors:[['Şeffaf','#E3EBF3'],['Beyaz','#F6F6F4']],
+  pri:[['yok','Baskısız','Stoktan, hızlı teslim'],['logo','Baskılı','Logonuz ve iletişim bilgileriniz']],
+  extra:function(){return [['Sunum',/makine/.test(sizeLabel())?'Makine rulosu (sonsuz)':A.size&&A.size!=='bilmiyorum'?'Çek-kopar (perforeli, askı delikli)':'—']]}}};
+function prof(){return PROF[A.prod]||null}
+function skipCon(){return !!(A.prod&&A.prod!=='oneri'&&CONP.indexOf(A.prod)<0)}
+function bodyList(){var p=prof();return p&&p.colors?p.colors:BODY}
+function bodyHex(){var c=find(bodyList(),A.color)||find(BODY,A.color)||BODY[0];return c[1]}
 function isHali(){var p=curProd();return !!(p&&p.ht)}
-function pri(){return isHali()?PRI_H:PRI}
+function pri(){var p=prof();return isHali()?PRI_H:p&&p.pri?p.pri:PRI}
 var PRI=[['yok','Baskısız','En hızlı ve ekonomik'],['logo','1–3 renk logo','Logonuz ve iletişim bilgileriniz'],['foto','Çok renkli / fotoğraf','CMYK, tam renkli tasarım']];
 function hasModel(){return MODELLE&&!!mockId()}
 function order(){return [0,2,3,4].concat(hasModel()?[8]:[]).concat([5,6,7])}
 function nxt(s){var o=order(),i=o.indexOf(s);return o[Math.min(o.length-1,i+1)]}function prv(s){var o=order(),i=o.indexOf(s);return o[Math.max(0,i-1)]}
 function curProd(){return (A.prod&&A.prod!=='oneri'?prodById(A.prod):null)||prodByName(recommend())}
 function dimsOkA(){var p=curProd();if(p&&p.ht)return A.w>=10&&A.w<=200;return A.w>=5&&A.w<=200&&A.h>=5&&A.h<=300&&(!(p&&p.koruk)||(A.g>=0&&A.g<=A.w))}
-function sizeOpts(){var p=curProd(),o=(p?p.std:[]).map(function(r,i){return p.ht&&p.ht[i]?['s'+i,p.ht[i][2],r[0]+' genişlik · 1 kg ≈ '+p.ht[i][1]+' m']:['s'+i,r[0],'Standart ölçü']});if(p&&p.ht)return o.concat([['bilmiyorum','Bilmiyorum','Siz önerin']]);return o.concat([['ozel','Özel ölçü','Ölçüyü ben yazacağım'],['bilmiyorum','Bilmiyorum','Siz önerin']])}
+function sizeOpts(){var p=curProd(),o=(p?p.std:[]).map(function(r,i){return p.ht&&p.ht[i]?['s'+i,p.ht[i][2],r[0]+' genişlik · 1 kg ≈ '+p.ht[i][1]+' m']:['s'+i,r[0],(prof()&&prof().hint&&prof().hint[r[0]])||'Standart ölçü']});if(A.prod==='kuru-temizleme-poseti')o.unshift(['makine','60 cm makine rulosu',prof().hint['60 cm makine rulosu']]);if(p&&p.ht)return o.concat([['bilmiyorum','Bilmiyorum','Siz önerin']]);return o.concat([['ozel','Özel ölçü','Ölçüyü ben yazacağım'],['bilmiyorum','Bilmiyorum','Siz önerin']])}
 function applySize(){var p=curProd();if(!p)return;var k=p.koruk;
+  if(A.size==='makine'){A.w=60;A.g=0;A.h=90;return}
   if(/^s\d+$/.test(A.size||'')){var r=p.std[+A.size.slice(1)];if(r){A.w=r[1][0];A.g=k?r[1][1]:0;A.h=r[1][2]}}
   else if(A.size==='bilmiyorum'||(A.size==='ozel'&&!A._dimsSet)){var d=p.std.length?p.std[Math.floor(p.std.length/2)][1]:(DEFD[p.draw]||DEFD.duz);A.w=d[0];A.g=k?d[1]:0;A.h=d[2];if(A.size==='ozel')A._dimsSet=1}}
-function sizeLabel(){var p=curProd();if(!A.size)return '—';if(/^s\d+$/.test(A.size)&&p&&p.std[+A.size.slice(1)])return p.std[+A.size.slice(1)][0];if(A.size==='bilmiyorum')return 'Siz önerin';if(p&&p.ht)return A.w+' cm (ara ölçü)';return dimsLabel(p?p.draw||'duz':'duz',A.w,A.g,A.h)}
+function sizeLabel(){var p=curProd();if(!A.size)return '—';if(/^s\d+$/.test(A.size)&&p&&p.std[+A.size.slice(1)])return p.std[+A.size.slice(1)][0];if(A.size==='bilmiyorum')return 'Siz önerin';if(A.size==='makine')return '60 cm makine rulosu';if(p&&p.ht)return A.w+' cm (ara ölçü)';return dimsLabel(p?p.draw||'duz':'duz',A.w,A.g,A.h)}
 function canGo(s){if(s===0)return !!A.sector;if(s===2)return !!A.prod;if(s===3)return !!A.size&&(A.size!=='ozel'||dimsOkA());if(s===4)return !!A.print;return true}
 function opts(arr,key,icon){return '<div class="opts">'+arr.map(function(o){var on=A[key]===o[0];return '<button type="button" class="opt'+(icon?' icon':'')+(on?' on':'')+'" aria-pressed="'+on+'" data-k="'+key+'" data-v="'+o[0]+'">'+(icon?'<svg width="64" height="72" viewBox="0 0 64 72" fill="none" stroke="#24803A" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="'+o[2]+'"/></svg>'+o[1]:o[1]+'<small>'+o[2]+'</small>')+'</button>'}).join('')+'</div>'}
 function recommend(){
@@ -492,7 +507,7 @@ function setFace(f){A.LG[A.face]=A.logoImg;A.face=f;if(!A.F[f]){A.F[f]=JSON.pars
 var SIDES=[['tek','Tek yüz','Sadece ön yüze baskı'],['ayni','Çift yüz · aynı','İki yüze aynı baskı'],['ayri','Çift yüz · ayrı','Ön ve arka farklı tasarım']];
 var ELN=[['firma','Firma adı','ör. Yıldız Market','FİRMA ADI'],['slogan','Slogan','ör. Her zaman taze','Sloganınız'],['iletisim','Telefon / web','ör. 0212 000 00 00 · www.firma.com','0212 000 00 00 · www.firmaniz.com'],['adres','Adres','ör. Cumhuriyet Mah. Ekin Sk. No:5 Esenyurt / İstanbul','Adresiniz, İlçe / İl']];
 var SZR={logo:[2,14],firma:[1.5,9],slogan:[.6,4],iletisim:[.5,3],adres:[.5,2.5]};
-function elInk(k){var e=A.els[k];if(e.col!=='Otomatik')return find(AINKS,e.col)[1];var bg=find(BODY,A.color)[1];return ['#2B3787','#1E1E1E','#FFFFFF'].sort(function(a,b){return cr(bg,b)-cr(bg,a)})[0]}
+function elInk(k){var e=A.els[k];if(e.col!=='Otomatik')return find(AINKS,e.col)[1];var bg=bodyHex();return ['#2B3787','#1E1E1E','#FFFFFF'].sort(function(a,b){return cr(bg,b)-cr(bg,a)})[0]}
 function anyText(){return ELN.some(function(n){return A.els[n[0]].text})}
 /* baskı katmanını oluştur: tuval + öğe kutuları */
 function buildPrint(ar,CW,CH){var c=document.createElement('canvas');c.width=CW;c.height=CH;var x=c.getContext('2d'),boxes={},cx=(ar.x0+ar.x1)/2,aw=ar.x1-ar.x0,ah=ar.y1-ar.y0,ph=!anyText()&&!A.logoImg,items=[];
@@ -535,19 +550,19 @@ function drawOverlay(x,pr,CW){var ar=pr.ar;x.save();x.setLineDash([10,8]);x.line
 /* view: 'taslak' (düz vektör, ölçüye göre) | 'model' (gölgeli poşet çizimi) */
 function renderAst(cv,overlay,view){var p=curProd();if(!cv||!p)return;view=view||(A.step===8?'model':'taslak');
   if(view==='taslak'){if(!p.draw)return;cv._tok=(cv._tok||0)+1;
-    var r=drawTaslak(cv,{tip:p.draw,w:A.w,g:A.g,h:A.h,ust:p.ust,body:find(BODY,A.color)[1],handle:find(HANDLE,A.kulp)[1],dims:overlay,size:overlay?[900,900]:[600,600],
+    var r=drawTaslak(cv,{tip:p.draw,w:A.w,g:A.g,h:A.h,ust:p.ust,body:bodyHex(),handle:find(HANDLE,A.kulp)[1],dims:overlay,size:overlay?[900,900]:[600,600],
       print:printing()?function(ar,CW,CH){return buildPrint(ar,CW,CH)}:null});
     cv._pr=r.pr||null;if(overlay&&r.pr&&A.showArea!==false)drawOverlay(cv.getContext('2d'),r.pr,cv.width);return}
   var mid=mockId();if(!mid)return;var tok=(cv._tok||0)+1;cv._tok=tok;
   loadMock(mid,function(M){if(cv._tok!==tok)return;if(cv.width!==M.w||cv.height!==M.h){cv.width=M.w;cv.height=M.h}
-    var x=cv.getContext('2d'),img=x.createImageData(M.w,M.h),o=img.data;o.set(baseData(mid,M,find(BODY,A.color)[1],find(HANDLE,A.kulp)[1]));
+    var x=cv.getContext('2d'),img=x.createImageData(M.w,M.h),o=img.data;o.set(baseData(mid,M,bodyHex(),find(HANDLE,A.kulp)[1]));
     var pr=printing()?buildPrint(printArea(mid,M),M.w,M.h):null;
     if(pr){var ar=pr.ar,L=pr.c.getContext('2d').getImageData(0,0,M.w,M.h).data,d=M.d,X0=Math.max(0,ar.x0-4|0),X1=Math.min(M.w,ar.x1+4|0),Y0=Math.max(0,ar.y0-4|0),Y1=Math.min(M.h,ar.y1+4|0);
       for(var y=Y0;y<Y1;y++)for(var xx=X0;xx<X1;xx++){var i=(y*M.w+xx)*4,la=L[i+3];if(!la||!d[i+3]||d[i+1]<128)continue;la/=255;var s=d[i]/127.5,sb=s<1?s:1,hl=(s-1)/.6;hl=hl<0?0:hl>1?1:hl;
         for(var c=0;c<3;c++){var v=(L[i+c]/255*sb)*(1-hl)+hl;o[i+c]=o[i+c]*(1-la)+v*255*la}}}
     cv._pr=null;x.putImageData(img,0,0)})}
 function redrawAst(){if(A._raf)return;A._raf=requestAnimationFrame(function(){A._raf=0;renderAst($('#pvc'),true);renderAst($('#spc'),false)})}
-function redrawSize(){var c=$('#adimc');if(c){var p=curProd();if(p&&p.draw&&dimsOkA())drawTaslak(c,{tip:p.draw,w:A.w,g:A.g,h:A.h,ust:p.ust,body:find(BODY,A.color)[1],handle:find(HANDLE,A.kulp)[1],dims:true,size:[700,700]})}}
+function redrawSize(){var c=$('#adimc');if(c){var p=curProd();if(p&&p.draw&&dimsOkA())drawTaslak(c,{tip:p.draw,w:A.w,g:A.g,h:A.h,ust:p.ust,body:bodyHex(),handle:find(HANDLE,A.kulp)[1],dims:true,size:[700,700]})}}
 function bindCanvas(){var cv=$('#pvc');if(!cv||cv._bound)return;cv._bound=1;var drag=null;
   function pt(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}
   cv.addEventListener('pointerdown',function(e){var pr=cv._pr;if(!pr)return;var p=pt(e),hit=null,ha=1e12;Object.keys(pr.boxes).forEach(function(k){var b=pr.boxes[k];if(p[0]>=b.x-10&&p[0]<=b.x+b.w+10&&p[1]>=b.y-8&&p[1]<=b.y+b.h+8){var ar2=k===A.sel?-1:b.w*b.h;if(ar2<ha){ha=ar2;hit=k}}});
@@ -566,9 +581,9 @@ function elCard(k,label,ph,isLogo){var e=A.els[k],on=A.sel===k,r=SZR[k];
 function drawSide(){
   var sec=find(SEC,A.sector);
   $('#rec').textContent=recommend();var mr=$('#mrec');if(mr)mr.innerHTML='<span>Önerimiz</span><b>'+esc(recommend())+'</b><a href="#oneri">Özet ↓</a>';
-  $('#why').textContent=sec?sec[1]+' işletmelerinin en çok tercih ettiği çözümlerden biri. Seçimlerinize göre ölçü, kalınlık ve baskıyı birlikte netleştiririz.':'Sektörünüzü seçtiğinizde size en uygun poşeti burada göstereceğiz.';
+  var cpw=A.prod&&A.prod!=='oneri'?prodById(A.prod):null;$('#why').textContent=cpw&&cpw.kisa?cpw.kisa+' Seçimlerinize göre ölçü, kalınlık ve baskıyı birlikte netleştiririz.':sec?sec[1]+' işletmelerinin en çok tercih ettiği çözümlerden biri. Seçimlerinize göre ölçü, kalınlık ve baskıyı birlikte netleştiririz.':'Sektörünüzü seçtiğinizde size en uygun poşeti burada göstereceğiz.';
   function lab(arr,k){var f=find(arr,A[k]);return f?f[1]:'—'}
-  var rows=[['Sektör',sec?sec[1]:'—'],['Ürün',A.prod?recommend():'—'],['Ölçü',sizeLabel()]].concat(isHali()?[['Malzeme',lab(MATS,'mat')]]:[['İçerik',lab(CON,'content')],['Poşet rengi',A.color]]).concat(mockId()==='kulplu'?[['Kulp rengi',A.kulp]]:[]).concat([['Baskı',lab(pri(),'print')]]).concat(isHali()?[['Satış','Net kg, bobin darası düşülür']]:[]).concat((A.print==='logo'||A.print==='foto')&&!isHali()?[['Baskı tarafı',find(SIDES,A.side)[1]]]:[]);
+  var rows=[['Sektör',sec?sec[1]:'—'],['Ürün',A.prod?recommend():'—'],['Ölçü',sizeLabel()]].concat(prof()&&prof().extra?prof().extra():[]).concat(isHali()?[['Malzeme',lab(MATS,'mat')]]:(skipCon()?[]:[['İçerik',lab(CON,'content')]]).concat([['Poşet rengi',A.color]])).concat(mockId()==='kulplu'?[['Kulp rengi',A.kulp]]:[]).concat([['Baskı',lab(pri(),'print')||'—']]).concat(isHali()?[['Satış','Net kg, bobin darası düşülür']]:[]).concat((A.print==='logo'||A.print==='foto')&&!isHali()?[['Baskı tarafı',find(SIDES,A.side)[1]]]:[]);
   var sp=$('#sprev'),cp=curProd(),okp=!!(cp&&cp.draw&&A.size&&A.step>=3&&A.step!==4&&A.step!==8);if(sp){sp.hidden=!okp;if(okp)renderAst($('#spc'),false,hasModel()?'model':'taslak')}
   $('#summary').innerHTML=rows.map(function(r){return '<li><span>'+r[0]+'</span><b style="font-weight:600;text-align:right">'+esc(r[1])+'</b></li>'}).join('');
   var n=[];
@@ -588,10 +603,10 @@ function drawTip(){var el=$('#ctip');if(!el)return;if(isHali()){el.hidden=true;r
     rec.forEach(function(k){if(k!==A.kulp)btns.push(['data-kulp',k,k+' kulp'])});
     if(A.logoCol){var lk=nearestOf(HANDLE,A.logoCol)[0];if(lk!==A.kulp){t+=' Logonuzun ana rengi '+lk.toLocaleLowerCase('tr')+' tonunda; kulbu bu renkte seçmek tasarımı bütünleştirir.';btns.unshift(['data-kulp',lk,lk+' kulp (logonuzun rengi)'])}}
   }else{
-    var dark=hexL(find(BODY,A.color)[1])<.25;
-    var bad=(A.print==='logo'||A.print==='foto')?ELN.map(function(n){return n[0]}).filter(function(k){return A.els[k].col!=='Otomatik'&&cr(find(BODY,A.color)[1],elInk(k))<2.2}):[];if(bad.length){var bi=AINKS.slice(1).sort(function(a,b){return cr(find(BODY,A.color)[1],b[1])-cr(find(BODY,A.color)[1],a[1])})[0];t=A.color+' poşet üzerinde '+bad.map(function(k){return find(ELN,k)[1].toLocaleLowerCase('tr')}).join(', ')+' rengi zor okunur. '+bi[0]+' öneririz.';btns.push(['data-elcol',bad[0]+'|'+bi[0],bi[0]+' renk'])}
+    var dark=hexL(bodyHex())<.25;
+    var bad=(A.print==='logo'||A.print==='foto')?ELN.map(function(n){return n[0]}).filter(function(k){return A.els[k].col!=='Otomatik'&&cr(bodyHex(),elInk(k))<2.2}):[];if(bad.length){var bi=AINKS.slice(1).sort(function(a,b){return cr(bodyHex(),b[1])-cr(bodyHex(),a[1])})[0];t=A.color+' poşet üzerinde '+bad.map(function(k){return find(ELN,k)[1].toLocaleLowerCase('tr')}).join(', ')+' rengi zor okunur. '+bi[0]+' öneririz.';btns.push(['data-elcol',bad[0]+'|'+bi[0],bi[0]+' renk'])}
     else t=dark?A.color+' poşette beyaz ya da açık renkli baskı en iyi okunur.':A.color+' poşette koyu renkli baskı uzaktan net okunur.';
-    if(A.logoCol&&cr(find(BODY,A.color)[1],A.logoCol)<2){t='Logonuzun ana rengi bu zemine çok yakın, logonuz kaybolabilir. Daha zıt bir poşet rengi deneyin.';var alt=BODY.slice().sort(function(a,b){return cr(b[1],A.logoCol)-cr(a[1],A.logoCol)});btns.push(['data-body',alt[0][0],alt[0][0]+' poşet']);if(alt[1][0]!=='Siyah')btns.push(['data-body',alt[1][0],alt[1][0]+' poşet'])}
+    if(A.logoCol&&cr(bodyHex(),A.logoCol)<2){t='Logonuzun ana rengi bu zemine çok yakın, logonuz kaybolabilir. Daha zıt bir poşet rengi deneyin.';var alt=BODY.slice().sort(function(a,b){return cr(b[1],A.logoCol)-cr(a[1],A.logoCol)});btns.push(['data-body',alt[0][0],alt[0][0]+' poşet']);if(alt[1][0]!=='Siyah')btns.push(['data-body',alt[1][0],alt[1][0]+' poşet'])}
   }
   el.innerHTML='<p><span aria-hidden="true">💡</span>'+esc(t)+'</p>'+(btns.length?'<div class="ctb">'+btns.slice(0,3).map(function(b){return '<button type="button" '+b[0]+'="'+b[1]+'">'+esc(b[2])+' uygula</button>'}).join('')+'</div>':'');
 }
@@ -600,7 +615,8 @@ function drawSteps(){
   $('#steps').innerHTML=L5.map(function(l,i){return '<li class="'+(i<v?'done':i===v?'cur':'')+'"><span></span>'+(i+1)+'. '+l+'</li>'}).join('');
 }
 function dimHint(){var el=$('#dimhint');if(!el)return;if(isHali()){el.textContent=dimsOkA()?'Boy, halının uzunluğuna göre kesilir.':'Genişlik 10–200 cm arasında olmalı.';return}var cp=curProd();el.textContent=dimsOkA()?(cp&&cp.koruk?(cp.draw==='kulplu'?'Dip körüğü, poşetin tabanındaki katlamadır.':'Körük, poşetin yanlarındaki kıvrımdır. Ölçü "en + körük + körük × boy" diye yazılır.'):'Ölçüyü santimetre olarak yazın.'):'En 5–200 cm, boy 5–300 cm arasında olmalı'+(cp&&cp.koruk?'; körük enden büyük olamaz':'')+'.';el.className='muted full'+(dimsOkA()?'':' bad')}
-function drawQ(){
+function normA(){if(A.step===4&&!A.print&&!isHali())A.print='logo';if(!find(bodyList(),A.color))A.color='Beyaz';if(A.print&&!find(pri(),A.print))A.print=null;if(skipCon())A.content=null}
+function drawQ(){normA();
   var s=A.step,h='';
   if(s===0)h='<h2 class="qh">Merhaba! Hangi işle uğraşıyorsunuz?</h2><p class="muted" style="margin:0 0 24px">Sektörünüzü seçin, size en çok kullanılan poşetlerden başlayalım.</p>'+opts(SEC,'sector');
   if(s===1)h='';
@@ -610,14 +626,14 @@ function drawQ(){
       ids.map(function(id){var p=prodById(id);if(!p)return '';var on=A.prod===id;return '<button type="button" class="opt icon prod'+(on?' on':'')+'" aria-pressed="'+on+'" data-k="prod" data-v="'+id+'">'+(IC[p.icon]?icon(p.icon,54,'#24803A'):'')+esc(p.name)+'</button>'}).join('')+
       (SECOZ.indexOf(A.sector)>=0||!SECP[A.sector]?'<button type="button" class="opt icon prod'+(A.prod==='oneri'?' on':'')+'" aria-pressed="'+(A.prod==='oneri')+'" data-k="prod" data-v="oneri"><svg width="54" height="54" viewBox="0 0 64 72" fill="none" stroke="#24803A" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M26 22a6 6 0 1 1 8 6c-2 1-2 3-2 6M32 42v2"/></svg>Siz önerin</button>':'')+'</div>';}
   if(s===3&&A.s3==='content'){h='<button type="button" class="s3sum" data-s3="size"><span>Ölçü</span><b>'+esc(sizeLabel())+'</b><i>Değiştir</i></button><h2 class="qh">Poşete ne koyacaksınız?</h2><p class="muted" style="margin:0 0 24px">İsteğe bağlı. Kalınlığı doğru belirlememize yardımcı olur; emin değilseniz atlayabilirsiniz.</p>'+opts(CON,'content')}
-  else if(s===3){var cp=curProd();h=cp&&cp.ht?'<h2 class="qh">Ne paketleyeceksiniz?</h2><p class="muted" style="margin:0 0 24px">Ölçüyü bilmenize gerek yok. Halı türünü seçin, uygun genişliği biz önerelim. Ölçünüzü biliyorsanız kendiniz de yazabilirsiniz.</p>'+opts(sizeOpts(),'size'):'<h2 class="qh">Ölçüsü ne olsun?</h2><p class="muted" style="margin:0 0 24px">'+(cp&&cp.std.length?'Standart ölçülerimizden birini seçin ya da kendi ölçünüzü yazın. ':'Ölçünüzü yazın; bilmiyorsanız biz önerelim. ')+'Tasarımınız bu ölçüye göre şekillenir.</p>'+opts(sizeOpts(),'size');
+  else if(s===3){var cp=curProd();h=cp&&cp.ht?'<h2 class="qh">Ne paketleyeceksiniz?</h2><p class="muted" style="margin:0 0 24px">Ölçüyü bilmenize gerek yok. Halı türünü seçin, uygun genişliği biz önerelim. Ölçünüzü biliyorsanız kendiniz de yazabilirsiniz.</p>'+opts(sizeOpts(),'size'):(prof()&&prof().sizeH?'<h2 class="qh">'+prof().sizeH+'</h2><p class="muted" style="margin:0 0 24px">'+prof().sizeP+'</p>'+opts(sizeOpts(),'size'):'<h2 class="qh">Ölçüsü ne olsun?</h2><p class="muted" style="margin:0 0 24px">'+(cp&&cp.std.length?'Standart ölçülerimizden birini seçin ya da kendi ölçünüzü yazın. ':'Ölçünüzü yazın; bilmiyorsanız biz önerelim. ')+'Tasarımınız bu ölçüye göre şekillenir.</p>'+opts(sizeOpts(),'size'));
     if(A.size==='ozel'&&cp&&cp.ht){h+='<div class="dims"><div class="f3 two"><label class="fld">Genişlik (cm)<input type="number" inputmode="numeric" min="10" max="200" data-dim="w" value="'+A.w+'"></label><p class="muted full" id="dimhint" style="font-size:13px;margin:0">Boy, halının uzunluğuna göre kesilir.</p></div></div>'}
     else if(A.size==='ozel'){var kk=cp&&cp.koruk;h+='<div class="dims"><div class="f3'+(kk?'':' two')+'"><label class="fld">En (cm)<input type="number" inputmode="numeric" min="5" max="200" data-dim="w" value="'+A.w+'"></label>'+(kk?'<label class="fld">'+(cp.draw==='kulplu'?'Dip körüğü':'Körük')+' (cm)<input type="number" inputmode="numeric" min="0" data-dim="g" value="'+A.g+'"></label>':'')+'<label class="fld">Boy (cm)<input type="number" inputmode="numeric" min="5" max="300" data-dim="h" value="'+A.h+'"></label><p class="muted full" id="dimhint" style="font-size:13px;margin:0"></p></div>'+(cp&&cp.draw?'<div class="adim"><canvas id="adimc" role="img" aria-label="Ölçü çizimi"></canvas></div>':'')+'</div>';}}
   if(s===4){var cpp=curProd(),mid=cpp&&cpp.draw,kul=mockId()==='kulplu';
     var sw=function(pal,cur,attr){return '<div class="pcolors">'+pal.map(function(c){return '<button type="button" '+attr+'="'+c[0]+'" class="'+(cur===c[0]?'on':'')+'" aria-pressed="'+(cur===c[0])+'" aria-label="'+c[0]+'" title="'+c[0]+'" style="background:'+c[1]+'"></button>'}).join('')+'</div>'};
-    h='<h2 class="qh">'+(isHali()?'Baskı türünü seçin':'Tasarımınızı yapın')+'</h2><p class="muted" style="margin:0 0 20px">'+(isHali()?'Baskısız ve standart baskılı ruloları stoktan veririz. Özel baskıda logonuzu yükleyin, yerleşimi ekibimiz sizinle birlikte hazırlar.':mid?'Taslak, seçtiğiniz <b>'+esc(sizeLabel())+'</b> ölçüsüne göre çizildi. Firma adınızı yazın ya da logonuzu yükleyin'+(hasModel()?'; sonraki adımda poşet üzerinde nasıl duracağını göreceksiniz.':'.'):'Bu üründe baskı tasarımını ekibimiz sizinle birlikte hazırlar. Renk ve baskı tercihinizi seçin, logonuzu yükleyin.')+'</p>'+
+    h='<h2 class="qh">'+(isHali()?'Baskı türünü seçin':'Tasarımınızı yapın')+'</h2><p class="muted" style="margin:0 0 20px">'+(isHali()?'Baskısız ve standart baskılı ruloları stoktan veririz. Özel baskıda logonuzu yükleyin, yerleşimi ekibimiz sizinle birlikte hazırlar.':mid?''+(A.size==='makine'?'Taslak, 60 cm genişlikte örnek bir kesimle (90 cm boy) çizildi; makine rulosunda boy, makinede kestiğiniz uzunluktur. ':'Taslak, seçtiğiniz <b>'+esc(sizeLabel())+'</b> ölçüsüne göre çizildi. ')+'Firma adınızı yazın ya da logonuzu yükleyin'+(hasModel()?'; sonraki adımda poşet üzerinde nasıl duracağını göreceksiniz.':'.'):'Bu üründe baskı tasarımını ekibimiz sizinle birlikte hazırlar. Renk ve baskı tercihinizi seçin, logonuzu yükleyin.')+'</p>'+
       '<div class="pvwrap'+(mid?'':' solo')+'">'+(mid?'<div class="pv taslak"><canvas id="pvc" role="img" aria-label="Poşet tasarım taslağı"></canvas><span class="pvnote">Taslak · ölçüye göre</span>'+((A.print==='logo'||A.print==='foto')?'<button type="button" class="areabtn" id="areabtn">'+(A.showArea===false?'Baskı alanını göster':'Baskı alanını gizle')+'</button>'+(A.side==='ayri'?'<span class="facelab">'+(A.face==='on'?'Ön yüz':'Arka yüz')+'</span>':''):'')+'</div>':'')+
-      '<div class="pvctl">'+(isHali()?haliPrev()+'<p class="dlab">Malzeme</p>'+opts(MATS,'mat'):NOTICE+'<p class="dlab">Poşet rengi <span>· '+A.color+'</span></p>'+sw(BODY,A.color,'data-body'))+
+      '<div class="pvctl">'+(isHali()?haliPrev()+'<p class="dlab">Malzeme</p>'+opts(MATS,'mat'):NOTICE+'<p class="dlab">Poşet rengi <span>· '+A.color+'</span></p>'+sw(bodyList(),A.color,'data-body'))+
       (kul?'<p class="dlab">Kulp rengi <span>· '+A.kulp+'</span></p>'+sw(HANDLE,A.kulp,'data-kulp'):'')+
       '<div class="ctip" id="ctip"></div>'+
       '<p class="dlab" style="margin-top:18px">'+(isHali()?'Baskı türü':'Baskı')+'</p>'+opts(pri(),'print')+(isHali()?'<p class="muted" style="font-size:13px;margin:8px 0 0">Üç türde de ölçü ve teknik özellikler aynıdır.</p>':'')+
@@ -664,7 +680,7 @@ qp.addEventListener('click',function(e){
   if(t.hasAttribute('data-k')){var k=t.getAttribute('data-k'),v=t.getAttribute('data-v');
     if(k==='prod'&&A.prod!==v){A.size=null;A._dimsSet=0}if(k==='sector'&&A.sector!==v){A.prod=null;A.size=null;A._dimsSet=0}
     A[k]=v;if(k==='size')applySize();drawQ();
-    if(A.step===3&&k==='size'&&A.size!=='ozel'){setTimeout(function(){if(A.step===3&&A.s3!=='content'){if(isHali())A.step=nxt(A.step);else A.s3='content';drawQ();s3top()}},280)}
+    if(A.step===3&&k==='size'&&A.size!=='ozel'){setTimeout(function(){if(A.step===3&&A.s3!=='content'){if(skipCon())A.step=nxt(A.step);else A.s3='content';drawQ();s3top()}},280)}
     if(A.step===3&&k==='content'){setTimeout(function(){if(A.step===3&&A.s3==='content'){A.step=nxt(A.step);if(A.step===4&&!A.print&&!isHali())A.print='logo';drawQ();s3top()}},280)}
     if((A.step===0&&k==='sector')||(A.step===2&&k==='prod')){var cur=A.step;setTimeout(function(){if(A.step===cur){A.step=nxt(A.step);if(cur===0&&SECP[A.sector]&&SECP[A.sector].length===1){A.prod=SECP[A.sector][0];A.step=nxt(A.step)}if(A.step===3)A.s3='size';drawQ();s3top()}},280)}
     return}
@@ -686,9 +702,9 @@ qp.addEventListener('click',function(e){
   if(t.hasAttribute('data-elcol')){var kv=t.getAttribute('data-elcol').split('|');A.els[kv[0]].col=kv[1];A.sel=kv[0];if(t.closest('.ctb')){drawQ();return}Array.prototype.forEach.call(t.parentNode.children,function(b){b.classList.toggle('on',b===t)});redrawAst();drawTip();return}
   if(t.hasAttribute('data-unit')){A.unit=t.getAttribute('data-unit');Array.prototype.forEach.call(qp.querySelectorAll('[data-unit]'),function(b){b.className=b===t?'on':''});return}
   var n=t.getAttribute('data-nav');
-  if(n==='back'){if(A.step===3&&A.s3==='content'){A.s3='size';drawQ();s3top();return}A.step=prv(A.step);if(A.step===3)A.s3=isHali()?'size':'content';drawQ();s3top()}
+  if(n==='back'){if(A.step===3&&A.s3==='content'){A.s3='size';drawQ();s3top();return}A.step=prv(A.step);if(A.step===3)A.s3=skipCon()?'size':'content';drawQ();s3top()}
   if(n==='next'){if(A.step===5){if(!A.name.trim()||A.phone.trim().length<7||!EMRE.test(A.email||'')||!A.kvkk){A.tried=true;drawQ();return}A.au.code='';A.au.err='';A.au.demo=String(Math.floor(100000+Math.random()*900000));A.step=6;drawQ();return}
-    if(A.step===3&&A.s3!=='content'&&!isHali()){if(canGo(3)){A.s3='content';drawQ();s3top()}return}
+    if(A.step===3&&A.s3!=='content'&&!skipCon()){if(canGo(3)){A.s3='content';drawQ();s3top()}return}
     if(canGo(A.step)){A.step=nxt(A.step);if(A.step===4&&!A.print&&!isHali())A.print='logo';drawQ();s3top()}}
 });
 qp.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('[data-elsel]');if(!h)return;var k=h.getAttribute('data-elsel');if(A.sel!==k){A.sel=k;syncCards();redrawAst()}});

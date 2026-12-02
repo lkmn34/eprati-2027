@@ -319,7 +319,7 @@ def quick(R, show):
   <div class="qalt"><a href="tel:+902126516669">0212 651 66 69</a><a href="https://wa.me/905357183598">WhatsApp</a></div>
 </div><div class="qbg" data-qclose></div>'''
 
-PJS = json.dumps([[q['name'], purl(q), q['cat'], q['icon'], q['id'], q['draw'], q['koruk'], q['std'], q['ust'], q.get('halitab')] for q in PRODS], ensure_ascii=False)
+PJS = json.dumps([[q['name'], purl(q), q['cat'], q['icon'], q['id'], q['draw'], q['koruk'], q['std'], q['ust'], q.get('halitab'), re.split(r'(?<=[.!?])\s', q['desc'], 1)[0]] for q in PRODS], ensure_ascii=False)
 
 def page(p):
   R = p['root']; H = R or './'
