@@ -21,7 +21,7 @@ def purl(p): return f"urunler/{p['cat']}/{p['id']}/"
 # --- ölçü / çizim bilgisi (ürün sayfası ve asistan ortak kullanır) ---
 import re
 KORUKLU = {'atlet-poset', 'kulplu-poset'}            # körük yalnızca atlet ve kulplu poşette
-CIZIMSIZ = {'plast-kagit', 'opp-film-bobin', 'film-bobin'}  # düz poşet taslağı anlamsız olanlar
+CIZIMSIZ = {'plast-kagit', 'opp-film-bobin', 'film-bobin', 'hali-poseti'}  # düz poşet taslağı anlamsız olanlar
 UST = {'kargo-poseti': 'bant', 'bantli-torba': 'bant', 'opp-cpp-bantli-torba': 'bant',
        'kilitli-torba': 'kilit', 'fermuarli-kilitli-torba': 'kilit'}
 def parse_dims(pid, label):
@@ -88,7 +88,8 @@ for p in PRODS:
     desc=(p['desc'][:150] + ' Özel ölçü ve baskı için teklif alın.')[:300],
     ld=[crumbs([("Ana sayfa", ""), ("Ürünler", "urunler/"), (cat['name'], "#urunler"), (p['name'], purl(p))]),
         {"@context": "https://schema.org", "@type": "Product", "name": p['name'], "category": cat['name'], "description": p['desc'],
-         "brand": {"@type": "Brand", "name": "Eprati"}, "manufacturer": {"@id": BASE + "#org"}, "image": BASE + "og-image.png", "url": BASE + purl(p)}]))
+         "brand": {"@type": "Brand", "name": "Eprati"}, "manufacturer": {"@id": BASE + "#org"}, "image": BASE + "og-image.png", "url": BASE + purl(p)}]
+       + ([{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p['faq']]}] if p.get('faq') else [])))
 
 CATDESC={'magaza-ambalajlari':'Marketten butiğe, eczaneden e-ticarete: mağazanızın adını her müşterinizle birlikte dışarı taşıyan poşetler.',
  'gida-ambalajlari':'Gıdaya uygun hammaddeden, TR-34-K-282635 kayıt numaralı belgeyle üretilen ekmek, manav, bakliyat ve buz poşetleri.',
@@ -99,6 +100,10 @@ for k,c in CATS.items():
     title=f"{c['name']} | Eprati Plastik", desc=CATDESC[k],
     ld=[crumbs([("Ana sayfa", ""), ("Ürünler", "urunler/"), (c['name'], f'urunler/{k}/')])]))
 
+
+for _p in PRODS:
+  if _p.get('faq'):
+    PG.SSS_GROUPS.append((_p['name'], [(q, a + f' <a href="{{{{R}}}}{purl(_p)}">{_p["name"]} sayfası →</a>') for q, a in _p['faq']]))
 
 SP = [
   ('hakkimizda/', 'Hakkımızda', PG.HAKKIMIZDA, 'Hakkımızda | Eprati Plastik — 2000\'den Beri Poşet Üretimi', 'Eprati Plastik 2000 yılından beri Beylikdüzü OSB\'deki fabrikasında poşet ve ambalaj üretiyor. Hikâyemiz, üretim sürecimiz, vizyonumuz ve misyonumuz.', []),
@@ -125,14 +130,76 @@ def cat_fill(html, k, R):
   other=''.join(f'<a href="{R}urunler/{kk}/">{esc(cc["name"])}</a>' for kk,cc in CATS.items() if kk!=k)
   return html.replace('{{C_NAME}}',esc(c['name'])).replace('{{C_DESC}}',esc(CATDESC[k])).replace('{{C_CARDS}}',cards).replace('{{C_OTHER}}',other).replace('{{C_BG}}',c['bg'])
 
+def faq_html(p):
+  qs = ''.join(f'<details class="qa"><summary>{esc(q)}<span aria-hidden="true"></span></summary><div>{esc(a)}</div></details>' for q, a in p['faq'])
+  return f'''<section class="wrap pfaq" id="sss" style="padding-bottom:56px"><div class="pfaqin">
+    <div><span class="eyebrow">SIKÇA SORULAN SORULAR</span><h2 style="font-size:30px;margin:6px 0 10px">{esc(p['name'])} hakkında</h2>
+    <p class="muted" style="margin:0">Cevabını bulamadığınız soruyu WhatsApp'tan sorabilirsiniz.</p></div>
+    <div class="doc">{qs}</div></div></section>'''
+
+HALI_TYPES = [('yok', 'Baskısız', 'Stoktan, hemen teslim', 'hali-baskisiz.webp'),
+              ('std', 'Standart baskılı', 'Hazır uyarı baskılı', 'hali-standart.webp'),
+              ('ozel', 'Özel baskılı', 'Logonuz ve firma bilginiz', None)]
+
+def hali_fill(html, R):
+  cards = ''.join(f'<button type="button" class="hcard" data-hp="{k}" aria-pressed="false">'
+                  + (f'<img src="{R}assets/urun/{img}" alt="" width="64" height="64">' if img else '<span class="hcimg" aria-hidden="true">Aa</span>')
+                  + f'<b>{t}</b><span>{d}</span></button>' for k, t, d, img in HALI_TYPES)
+  blk = f'''<div class="htypes"><p class="ulab">Baskı türü: <b id="hptype"></b></p><div class="hcards" role="group" aria-label="Baskı türü">{cards}</div>
+      <p class="hnote">Üç türde de ölçü ve teknik özellikler aynıdır.</p></div>
+      <div class="usize" id="usize">'''
+  html = html.replace('<div class="usize" id="usize">', blk, 1)
+  a = html.find('<section id="olcusec"'); b = html.find('</section>', a) + len('</section>')
+  sec = f'''<section id="olcusec" class="hsec">
+    <div class="wrap" style="padding-top:56px;padding-bottom:56px">
+      <span class="eyebrow">ÖLÇÜ SEÇİCİ</span>
+      <h2 style="font-size:30px;margin:6px 0 8px">Halınıza göre ölçü seçin</h2>
+      <p class="muted" style="margin:0 0 26px;max-width:60ch">Ne paketleyeceğinizi seçin; uygun poşet genişliğini ve 1 kg'da kaç metre çıktığını görün.</p>
+      <div class="hpick">
+        <div><p class="ulab" style="margin-bottom:10px">Ne paketleyeceksiniz?</p><div class="huse" id="huse" role="group" aria-label="Kullanım"></div></div>
+        <div class="hres" id="hres" aria-live="polite"></div>
+      </div>
+      <h3 style="font-size:20px;margin:44px 0 6px">Tüm ölçüler</h3>
+      <p class="muted" style="font-size:14px;margin:0 0 14px">Çubuk, 1 kg poşetten çıkan yaklaşık metreyi gösterir. Satıra dokunarak ölçüyü seçebilirsiniz.</p>
+      <div style="overflow-x:auto"><table class="sz htab"><thead><tr><th>Genişlik</th><th>1 kg'da çıkan</th><th>Kullanım</th></tr></thead><tbody id="htab"></tbody></table></div>
+      <p class="muted" style="font-size:13px;margin:12px 0 0">{{{{P_SIZENOTE}}}}</p>
+    </div>
+  </section>
+  <section class="dara" id="dara"><div class="wrap darain">
+    <div class="daratx">
+      <span class="eyebrow" style="color:#8CC47A">NET AĞIRLIK</span>
+      <h2>Bobin darası düşülür, yalnızca poşete ödersiniz.</h2>
+      <p>Halı poşeti, karton bir bobinin (masura) üzerine sarılır. Bu bobin poşet değildir. Biz ruloyu tartar, bobin darasını düşer ve yalnızca poşetin net ağırlığını faturalarız.</p>
+      <ol class="darast"><li><b>Rulo tartılır</b><span>Brüt ağırlık: poşet ve bobin birlikte</span></li><li><b>Bobin darası düşülür</b><span>İçteki karton bobinin ağırlığı çıkarılır</span></li><li><b>Net ağırlık faturalanır</b><span>Ödediğiniz her kilo poşettir</span></li></ol>
+    </div>
+    <div class="daravis" aria-hidden="true">{DARA_SVG}</div>
+  </div></section>'''
+  html = html[:a] + sec + html[b:]
+  return html.replace('{{P_SIZENOTE}}', '')
+
+DARA_SVG = '''<svg viewBox="0 0 520 400" class="dsvg"><defs>
+<linearGradient id="dfilm" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F4F7FB"/><stop offset=".45" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D9E0EA"/></linearGradient>
+<linearGradient id="dcore" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#C89B63"/><stop offset=".5" stop-color="#B07D45"/><stop offset="1" stop-color="#8C5F30"/></linearGradient></defs>
+<rect x="60" y="300" width="300" height="26" rx="8" fill="#3A3F6E"/><rect x="40" y="322" width="340" height="16" rx="6" fill="#2A2E57"/>
+<rect x="150" y="334" width="120" height="44" rx="8" fill="#141735"/>
+<g class="dread"><text class="dr1" x="210" y="363" text-anchor="middle">BRÜT</text><text class="dr2" x="210" y="363" text-anchor="middle">NET</text></g>
+<g class="dcore"><rect x="96" y="222" width="262" height="26" rx="6" fill="url(#dcore)"/><ellipse cx="358" cy="235" rx="7" ry="13" fill="#6B4A26"/></g>
+<g class="droll"><rect x="80" y="170" width="260" height="130" rx="10" fill="url(#dfilm)" stroke="#C9D2DE"/>
+<ellipse cx="340" cy="235" rx="30" ry="65" fill="#EEF2F7" stroke="#C9D2DE"/>
+<ellipse cx="340" cy="235" rx="12" ry="26" fill="#6B4A26"/>
+<path d="M90 190h240M90 215h240M90 255h240M90 280h240" stroke="#E2E8F0" stroke-width="2"/></g>
+<g class="dlab"><rect x="356" y="84" width="156" height="92" rx="10" fill="#fff"/><text x="372" y="112">BRÜT</text><text x="372" y="136" class="m">− DARA (bobin)</text><line x1="372" y1="148" x2="496" y2="148" stroke="#1B1E3F" stroke-width="1.5"/><text x="372" y="166" class="g">= NET</text></g>
+</svg>'''
+
 def prod_fill(html, p, R):
   cat = CATS[p['cat']]
   tags = []
   if p.get('food'): tags.append(('Gıdaya uygun', '#E8F3E3', '#1C6A30'))
   tags += [('Özel ölçü', '#E6EAF7', '#2B3787'), ('Baskılı yapılabilir', '#F3EFE6', '#6A4B12')]
+  if p['id'] == 'hali-poseti': tags.append(('Net ağırlık', '#E8F3E3', '#1C6A30'))
   facts = p.get('facts') or [['Ölçü', 'Standart ve özel ölçü'], ['Baskı', 'Baskısız · 1–3 renk · CMYK']] + ([['Gıda belgesi', 'TR-34-K-282635']] if p.get('food') else []) + [['Kullanım', p['use'].replace(' için', '')]]
   rel = [q for q in PRODS if q['cat'] == p['cat'] and q['id'] != p['id']]
-  data = {k: p.get(k) for k in ('id', 'name', 'mock', 'icon', 'sizes', 'works', 'koruk', 'draw', 'ust', 'std')}
+  data = {k: p.get(k) for k in ('id', 'name', 'mock', 'icon', 'sizes', 'works', 'koruk', 'draw', 'ust', 'std', 'halitab')}
   rep = {
     '{{P_CATK}}': p['cat'], '{{P_NAME}}': esc(p['name']), '{{P_CAT}}': esc(cat['name']), '{{P_CATSHORT}}': esc(cat['short']), '{{P_DESC}}': esc(p['desc']),
     '{{P_TAGS}}': ''.join(f'<span class="tag" style="background:{bg};color:{fg}">{t}</span>' for t, bg, fg in tags),
@@ -143,7 +210,9 @@ def prod_fill(html, p, R):
     '{{P_RELATED}}': ''.join(f'<a class="card relc" href="{R}{purl(q)}"><span class="relic" data-ic="{q["icon"]}"></span><b>{esc(q["name"])}</b><p class="muted">{esc(q["use"])}</p></a>' for q in rel),
     '{{NOTICE}}': NOTICE,
   }
+  rep['{{P_FAQ}}'] = faq_html(p) if p.get('faq') else ''
   for k, v in rep.items(): html = html.replace(k, v)
+  if p['id'] == 'hali-poseti': html = hali_fill(html, R)
   cl = {'kuru-temizleme-poseti': ('kuru', 'Kuru temizlemeciler ve oteller'), 'hali-poseti': ('hali', 'Halı yıkama firmaları')}.get(p['id'])
   html = html.replace('{{P_CLIENTS}}', PG.clients_html(*cl).replace('{{R}}', R) if cl else '')
   if p['id'] == 'kargo-poseti':

@@ -442,7 +442,7 @@
    "cat": "tekstil-ve-temizlik-ambalajlari",
    "name": "Halı Poşeti",
    "icon": "hali",
-   "desc": "Halı üretim fabrikaları, satış mağazaları ve halı yıkama tesislerinde depolama ve sevkiyat sırasında halıları korur. Sonsuz rulo halinde üretilir ve halının boyuna göre kesilerek kullanılır; bu da maliyet avantajı sağlar.",
+   "desc": "Halı yıkama tesisleri, halı fabrikaları ve mağazalarda halıları depolama ve sevkiyat sırasında korur. Sonsuz rulo halinde üretilir, halının boyuna göre kesilerek kullanılır; böylece fire azalır, maliyet düşer.",
    "use": "Halı fabrikası, mağaza ve yıkama tesisleri için",
    "facts": [
     [
@@ -450,44 +450,243 @@
      "Sonsuz rulo"
     ],
     [
-     "Ağırlık",
-     "Ortalama 30 kg"
+     "Rulo",
+     "Ortalama 30 kg net"
     ],
     [
-     "Baskı",
-     "Baskısız · baskılı"
+     "Satış",
+     "Bobin darası düşülür"
     ],
     [
      "Kullanım",
-     "Halı ve kilim"
+     "Halı, kilim, perde, yorgan"
     ]
    ],
    "feats": [
-    "Sonsuz rulo (bobin), halı boyuna göre kesilir",
-    "Kesimli, perforeli, baskılı veya standart baskılı",
-    "Ortalama 30 kg'lık rulolar"
+    "Sonsuz rulo (bobin), halının boyuna göre kesilir",
+    "Baskısız, standart baskılı veya size özel baskılı",
+    "Bobin darası düşülür, net ağırlıkla satılır"
    ],
    "sizes": [
     [
      "1",
-     "20 – 35 cm",
-     "20, 25, 30, 35 cm genişlik",
-     null
+     "20 cm",
+     "Tekli stor perde",
+     [
+      20,
+      0,
+      0
+     ]
     ],
     [
      "2",
-     "38 – 45 cm",
-     "38, 40, 42, 45 cm genişlik",
-     null
+     "25 cm",
+     "Çiftli stor perde (zebra)",
+     [
+      25,
+      0,
+      0
+     ]
     ],
     [
      "3",
-     "50 – 70 cm",
-     "50, 55, 60, 65, 70 cm genişlik",
-     null
+     "30 cm",
+     "Standart 1,5 m² yolluklar",
+     [
+      30,
+      0,
+      0
+     ]
+    ],
+    [
+     "4",
+     "35 cm",
+     "Standart 4 m² halılar",
+     [
+      35,
+      0,
+      0
+     ]
+    ],
+    [
+     "5",
+     "40 cm",
+     "Standart 6 m² halılar",
+     [
+      40,
+      0,
+      0
+     ]
+    ],
+    [
+     "6",
+     "45 cm",
+     "Kalın 6 m² halılar (shaggy)",
+     [
+      45,
+      0,
+      0
+     ]
+    ],
+    [
+     "7",
+     "50 cm",
+     "Standart 3 adet 1,5 m² yolluk",
+     [
+      50,
+      0,
+      0
+     ]
+    ],
+    [
+     "8",
+     "55 cm",
+     "1 adet 4 m² halı, 2 adet 1,5 metre yolluk",
+     [
+      55,
+      0,
+      0
+     ]
+    ],
+    [
+     "9",
+     "60 cm",
+     "2 adet 6 m² halı",
+     [
+      60,
+      0,
+      0
+     ]
+    ],
+    [
+     "10",
+     "65 cm",
+     "8 m² yolluklar",
+     [
+      65,
+      0,
+      0
+     ]
+    ],
+    [
+     "11",
+     "70 cm",
+     "12 m² yolluklar ve çiftli yün yorgan",
+     [
+      70,
+      0,
+      0
+     ]
     ]
    ],
-   "sizenote": "Standart olarak ortalama 30 kg'lık sonsuz rulolar halinde sunulur. Özel ölçü ve kalınlıkta üretim yapılabilir; minimum sipariş miktarı ölçü, baskı ve üretim türüne göre değişir."
+   "sizenote": "1 kg'da çıkan metre yaklaşıktır ve poşet kalınlığına göre değişir. Rulolar genellikle ortalama 30 kg olarak hazırlanır. Ara ölçü ve özel kalınlıkta üretim yapılabilir; minimum sipariş miktarı ölçü, baskı ve üretim türüne göre değişir.",
+   "halitab": [
+    [
+     20,
+     180,
+     "Tekli stor perde"
+    ],
+    [
+     25,
+     140,
+     "Çiftli stor perde (zebra)"
+    ],
+    [
+     30,
+     120,
+     "Standart 1,5 m² yolluklar"
+    ],
+    [
+     35,
+     100,
+     "Standart 4 m² halılar"
+    ],
+    [
+     40,
+     90,
+     "Standart 6 m² halılar"
+    ],
+    [
+     45,
+     80,
+     "Kalın 6 m² halılar (shaggy)"
+    ],
+    [
+     50,
+     70,
+     "Standart 3 adet 1,5 m² yolluk"
+    ],
+    [
+     55,
+     65,
+     "1 adet 4 m² halı, 2 adet 1,5 metre yolluk"
+    ],
+    [
+     60,
+     60,
+     "2 adet 6 m² halı"
+    ],
+    [
+     65,
+     55,
+     "8 m² yolluklar"
+    ],
+    [
+     70,
+     50,
+     "12 m² yolluklar ve çiftli yün yorgan"
+    ]
+   ],
+   "faq": [
+    [
+     "Halı poşeti ne işe yarar?",
+     "Yıkanmış halının müşteriye temiz ve güvenli şekilde ulaşmasını sağlar. Halıyı toz, nem ve kirden korur, taşımayı kolaylaştırır. Fabrika ve mağazalarda depolama ile sevkiyatta da kullanılır."
+    ],
+    [
+     "Standart ölçüler nelerdir?",
+     "20 cm'den 70 cm'ye kadar 5 cm aralıklarla 11 standart genişlik üretiyoruz. Hangi genişliğin hangi halıya uygun olduğunu yukarıdaki ölçü seçicide görebilirsiniz. Ara ölçü de üretilebilir."
+    ],
+    [
+     "Hangi ölçüyü seçmeliyim?",
+     "Paketleyeceğiniz ürüne bakın: tekli stor perdeye 20 cm, standart 6 m² halıya 40 cm, kalın (shaggy) 6 m² halıya 45 cm uygundur. Emin değilseniz halının ölçüsünü yazın, biz önerelim."
+    ],
+    [
+     "Bobin darası fiyata dahil mi?",
+     "Hayır. Rulonun içindeki karton bobin (masura) kiloya dahil edilmez. Ruloyu tartar, bobin darasını düşer ve yalnızca poşetin net ağırlığını faturalarız. Böylece ödediğiniz her kilo poşettir."
+    ],
+    [
+     "Baskısız, standart baskılı ve özel baskılı arasındaki fark nedir?",
+     "Üçünün ölçü ve teknik özellikleri aynıdır. Baskısız stoktan verilir. Standart baskılı, üzerinde hazır uyarı ve bilgilendirme baskısı olan halı poşetidir. Özel baskılıda firma adınız, logonuz ve iletişim bilgileriniz basılır."
+    ],
+    [
+     "Halı poşetleri nasıl sunulur?",
+     "Genellikle ortalama 30 kg'lık sonsuz rulolar halinde sunulur. Halının boyuna göre kesildiği için gereksiz fire olmaz. Kesimli ve perforeli (koparmalı) üretim de yapılır."
+    ],
+    [
+     "1 kg'da kaç metre poşet çıkar?",
+     "Genişliğe göre değişir: 20 cm'de yaklaşık 180 metre, 40 cm'de 90 metre, 70 cm'de 50 metre çıkar. Değerler yaklaşıktır ve poşet kalınlığına göre değişir."
+    ],
+    [
+     "Hangi malzemeden üretilir?",
+     "Dayanıklı plastik filmden üretilir. Kalınlık, kullanım ihtiyacınıza göre belirlenir."
+    ],
+    [
+     "Özel ölçü veya kalınlıkta üretim yapıyor musunuz?",
+     "Evet. Standart genişlikler dışındaki ara ölçüleri ve istediğiniz kalınlığı üretebiliyoruz."
+    ],
+    [
+     "Poşetler perforeli veya kesimli olabilir mi?",
+     "Evet. Rulo halinde, perforeli (kolay koparılan) ya da tek tek kesilmiş olarak üretilebilir."
+    ],
+    [
+     "Minimum sipariş miktarı nedir?",
+     "Ölçü, baskı ve üretim türüne göre değişir. İhtiyacınızı yazın, size uygun miktarı birlikte belirleyelim."
+    ],
+    [
+     "Nasıl sipariş verebilirim?",
+     "Bu sayfadaki teklif formunu doldurabilir, Poşet Asistanı'nı kullanabilir, WhatsApp'tan yazabilir ya da satis@eprati.com adresine e-posta gönderebilirsiniz."
+    ]
+   ]
   },
   {
    "id": "opp-cpp-torba",
