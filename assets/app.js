@@ -834,11 +834,12 @@ function drawRoll(cv){
   var L=190,Rr=530,T=130,B=600,rx=(Rr-L)/2,ry=30,cx=(L+Rr)/2;
   x.save();x.fillStyle='rgba(25,27,69,.14)';x.beginPath();x.ellipse(cx,B+14,rx+30,22,0,0,Math.PI*2);x.fill();x.restore();
   function body(){x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.ellipse(cx,B,rx,ry,0,Math.PI,0,true);x.lineTo(Rr,T);x.ellipse(cx,T,rx,ry,0,0,Math.PI,false);x.closePath()}
-  var bz=U.mat==='buzlu',g=x.createLinearGradient(L,0,Rr,0);if(bz){g.addColorStop(0,'#D5DCE6');g.addColorStop(.18,'#F3F6FA');g.addColorStop(.42,'#FFFFFF');g.addColorStop(.75,'#EEF2F7');g.addColorStop(1,'#CDD5E0')}else{g.addColorStop(0,'rgba(170,190,215,.55)');g.addColorStop(.2,'rgba(235,243,252,.35)');g.addColorStop(.42,'rgba(255,255,255,.6)');g.addColorStop(.75,'rgba(225,236,248,.3)');g.addColorStop(1,'rgba(160,180,205,.55)')}
+  var bz=U.mat==='buzlu',g=x.createLinearGradient(L,0,Rr,0);if(bz){g.addColorStop(0,'#D9DDE3');g.addColorStop(.3,'#EBEEF1');g.addColorStop(.55,'#EEF0F3');g.addColorStop(1,'#D6DAE0')}else{g.addColorStop(0,'#E4EBF3');g.addColorStop(.18,'#FAFCFE');g.addColorStop(.42,'#FFFFFF');g.addColorStop(.6,'#F4F8FC');g.addColorStop(.75,'#FDFEFF');g.addColorStop(1,'#DEE6EF')}
   body();x.fillStyle=g;x.fill();
   x.save();body();x.clip();
-  if(!bz){x.save();var cg=x.createLinearGradient(cx-46,0,cx+46,0);cg.addColorStop(0,'#8C5F30');cg.addColorStop(.35,'#C89B63');cg.addColorStop(.6,'#B98A52');cg.addColorStop(1,'#7A5228');x.globalAlpha=.75;x.fillStyle=cg;x.fillRect(cx-46,T,92,B-T);x.globalAlpha=.4;x.fillStyle='#EEF3F9';x.fillRect(cx-46,T,92,B-T);x.restore()}
-  x.globalAlpha=bz?.5:.8;x.strokeStyle=bz?'#E1E7EF':'rgba(255,255,255,.9)';x.lineWidth=2;for(var i=0;i<9;i++){var yy=T+40+i*52;x.beginPath();x.ellipse(cx,yy,rx,ry*.35,0,0,Math.PI,false);x.stroke()}x.globalAlpha=1;
+  
+  x.globalAlpha=bz?.5:.35;x.strokeStyle=bz?'#E1E7EF':'#E6ECF3';x.lineWidth=2;for(var i=0;i<9;i++){var yy=T+40+i*52;x.beginPath();x.ellipse(cx,yy,rx,ry*.35,0,0,Math.PI,false);x.stroke()}x.globalAlpha=1;
+  if(!bz){var hl=x.createLinearGradient(L,0,Rr,0);hl.addColorStop(.24,'rgba(255,255,255,0)');hl.addColorStop(.3,'rgba(255,255,255,.95)');hl.addColorStop(.36,'rgba(255,255,255,0)');hl.addColorStop(.7,'rgba(255,255,255,0)');hl.addColorStop(.74,'rgba(255,255,255,.8)');hl.addColorStop(.78,'rgba(255,255,255,0)');x.fillStyle=hl;x.fillRect(L,T,Rr-L,B-T)}
   var ly=uLayer();if(ly){var im=ly[0].c,iw=im.width,ih=im.height,mw=230,sc=Math.min(mw/iw,150/ih),dw=iw*sc,dh=ih*sc;
     x.globalAlpha=.92;x.drawImage(im,cx-dw/2,330-dh/2,dw,dh);x.globalAlpha=1}
   var e=x.createLinearGradient(L,0,Rr,0);e.addColorStop(0,'rgba(205,213,224,.75)');e.addColorStop(.16,'rgba(255,255,255,0)');e.addColorStop(.84,'rgba(255,255,255,0)');e.addColorStop(1,'rgba(205,213,224,.75)');x.fillStyle=e;x.fillRect(L,T-ry,Rr-L,B-T+2*ry);
@@ -857,18 +858,10 @@ function drawHaliSize(){
   $('#usizelab').textContent=uLabel();drawHaliSec();
 }
 function drawHaliSec(){
-  var hu=$('#huse'),hr=$('#hres'),tb=$('#htab');if(!hu)return;
-  hu.className='szchips';
-  hu.innerHTML=HT.map(function(r,i){var on=U.std===i;return '<button type="button" data-hu="'+i+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+esc(r[2])+'</button>'}).join('');
-  var r=U.std>=0?HT[U.std]:null,w=r?r[0]:U.w,pc=Math.max(4,Math.min(100,w/70*100));
-  var ticks='';for(var t=0;t<=70;t+=10)ticks+='<span style="left:'+(t/70*100)+'%">'+t+'</span>';
-  hr.innerHTML=(r?'<span class="eyebrow">ÖNERİLEN GENİŞLİK</span><div class="hbig"><b>'+r[0]+' cm</b><span><b>≈ '+r[1]+' m</b> 1 kg poşetten çıkan yaklaşık uzunluk</span></div><p class="huse1">'+esc(r[2])+'</p>'
-      :'<span class="eyebrow">ARA ÖLÇÜ</span><div class="hbig"><b>'+w+' cm</b><span>Standart dışı genişlik; metre bilgisini size ayrıca bildiririz.</span></div>')
-    +'<div class="hrule" aria-hidden="true"><div class="hband" style="width:'+pc+'%"></div><div class="hticks">'+ticks+'</div></div>'
-    +'<p class="muted" style="font-size:13px;margin:26px 0 16px">Ölçü, rulonun genişliğidir (cm). Boy, halının uzunluğuna göre kesilir.</p>'
-    +'<a class="btn" href="#teklif">Bu ölçüyle teklif al</a>';
-  var mx=HT[0][1];
-  tb.innerHTML=HT.map(function(r,i){var on=U.std===i;return '<tr data-ht="'+i+'" class="'+(on?'on':'')+'"><td><button type="button" data-ht="'+i+'" aria-pressed="'+on+'">'+r[0]+' cm</button></td><td><span class="hbar"><i style="width:'+(r[1]/mx*100)+'%"></i></span><span class="hm">'+r[1]+' m</span><small class="hus">'+esc(r[2])+'</small></td><td class="muted">'+esc(r[2])+'</td></tr>'}).join('');
+  var g=$('#hgrid'),hr=$('#hres');if(!g)return;
+  g.innerHTML=HT.map(function(r,i){var on=U.std===i;return '<button type="button" class="hcell'+(on?' on':'')+'" data-hu="'+i+'" aria-pressed="'+on+'"><b>'+r[0]+' cm</b><span>'+esc(r[2])+'</span><small>1 kg ≈ '+r[1]+' m</small></button>'}).join('');
+  var r=U.std>=0?HT[U.std]:null;
+  hr.innerHTML='<div><span class="muted">Seçiminiz</span><b>'+(r?r[0]+' cm · '+esc(r[2]):U.w+' cm (ara ölçü)')+'</b></div><a class="btn" href="#teklif">Bu ölçüyle teklif al</a>';
 }
 function drawHali(){
   var t=find(PP,U.print)?U.print:'yok';U.print=t;

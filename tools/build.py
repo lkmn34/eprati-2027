@@ -155,14 +155,9 @@ def hali_fill(html, R):
     <div class="wrap" style="padding-top:56px;padding-bottom:56px">
       <span class="eyebrow">ÖLÇÜ SEÇİCİ</span>
       <h2 style="font-size:30px;margin:6px 0 8px">Halınıza göre ölçü seçin</h2>
-      <p class="muted" style="margin:0 0 26px;max-width:60ch">Ne paketleyeceğinizi seçin; uygun poşet genişliğini ve 1 kg'da kaç metre çıktığını görün.</p>
-      <div class="hpick">
-        <div><p class="ulab" style="margin-bottom:10px">Ne paketleyeceksiniz?</p><div class="huse" id="huse" role="group" aria-label="Kullanım"></div></div>
-        <div class="hres" id="hres" aria-live="polite"></div>
-      </div>
-      <h3 style="font-size:20px;margin:44px 0 6px">Tüm ölçüler</h3>
-      <p class="muted" style="font-size:14px;margin:0 0 14px">Çubuk, 1 kg poşetten çıkan yaklaşık metreyi gösterir. Satıra dokunarak ölçüyü seçebilirsiniz.</p>
-      <div style="overflow-x:auto"><table class="sz htab"><thead><tr><th>Genişlik</th><th>1 kg'da çıkan</th><th>Kullanım</th></tr></thead><tbody id="htab"></tbody></table></div>
+      <p class="muted" style="margin:0 0 24px;max-width:60ch">Ne paketleyeceğinizi seçin; uygun poşet genişliği kartta yazar.</p>
+      <div class="hgrid" id="hgrid" role="group" aria-label="Halı türüne göre ölçü"></div>
+      <div class="hsel" id="hres" aria-live="polite"></div>
       <p class="muted" style="font-size:13px;margin:12px 0 0">{{{{P_SIZENOTE}}}}</p>
     </div>
   </section>
