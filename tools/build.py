@@ -227,7 +227,7 @@ ICON_MAIL = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke=
 
 def header(R, H, skip):
   KAT='https://eprati.com/wp-content/uploads/2022/12/EPRAT%C4%B0-PLAST%C4%B0K-%C3%9CR%C3%9CN-KATALO%C4%9EU-2022.pdf'
-  secs=[('market','atlet','Market ve Mağaza'),('firin','ekmek','Fırın ve Pastane'),('eticaret','kargo','E-ticaret Ürünleri'),('kt','aski','Kuru Temizleme ve Halı Poşeti'),('sanayi','lastik','Sanayi ve Otomotiv')]
+  secs=[('market','atlet','Market ve Mağaza'),('firin','ekmek','Fırın ve Pastane'),('eticaret','kargo','E-ticaret Ürünleri'),('kuru','aski','Kuru Temizleme'),('sanayi','lastik','Sanayi ve Otomotiv'),('hali','hali','Halı Poşeti')]
   sec_html=''.join(f'<a class="xsec" href="{R}poset-asistani/?sektor={k}"><span class="xic" data-ic="{ic}"></span>{n}</a>' for k,ic,n in secs)
   cat_html=''.join(f'<a class="xcat" href="{R}urunler/{k}/"><b>{esc(c["name"])}</b><span>{sum(1 for q in PRODS if q["cat"]==k)} ürün →</span></a>' for k,c in CATS.items())
   prod_html='<a class="xpall" href="'+R+'urunler/">Tüm ürünler →</a>'+''.join('<div class="xpc"><a class="xpch" href="'+R+'urunler/'+k+'/">'+esc(c['name'])+'</a>'+''.join(f'<a href="{R}{purl(q)}">{esc(q["name"])}</a>' for q in PRODS if q['cat']==k)+'</div>' for k,c in CATS.items())
@@ -306,7 +306,7 @@ def mbar(R):
 
 def quick(R, show):
   if not show: return ''
-  secs=[('market','Market ve Mağaza'),('firin','Fırın ve Pastane'),('eticaret','E-ticaret Ürünleri'),('kt','Kuru Temizleme ve Halı Poşeti'),('sanayi','Sanayi ve Otomotiv')]
+  secs=[('market','Market ve Mağaza'),('firin','Fırın ve Pastane'),('eticaret','E-ticaret Ürünleri'),('kuru','Kuru Temizleme'),('sanayi','Sanayi ve Otomotiv'),('hali','Halı Poşeti')]
   links=''.join(f'<a href="{R}poset-asistani/?sektor={k}">{n}</a>' for k,n in secs)
   return f'''<button type="button" class="qtab" id="qtab" aria-controls="qpop" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Teklif Al</button>
 <div class="qpop" id="qpop" role="dialog" aria-label="Hızlı teklif">
@@ -318,7 +318,7 @@ def quick(R, show):
   <div class="qalt"><a href="tel:+902126516669">0212 651 66 69</a><a href="https://wa.me/905357183598">WhatsApp</a></div>
 </div><div class="qbg" data-qclose></div>'''
 
-PJS = json.dumps([[q['name'], purl(q), q['cat'], q['icon'], q['id'], q['draw'], q['koruk'], q['std'], q['ust']] for q in PRODS], ensure_ascii=False)
+PJS = json.dumps([[q['name'], purl(q), q['cat'], q['icon'], q['id'], q['draw'], q['koruk'], q['std'], q['ust'], q.get('halitab')] for q in PRODS], ensure_ascii=False)
 
 def page(p):
   R = p['root']; H = R or './'
