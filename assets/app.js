@@ -891,5 +891,32 @@ if(HT)pu.addEventListener('click',function(e){var t=e.target.closest?e.target.cl
   if(t.hasAttribute('data-hp')){U.print=t.getAttribute('data-hp');drawBag();drawForm();return}
   var i=+(t.getAttribute('data-hu')||t.getAttribute('data-ht'));if(i>=0){setStd(i);drawBag();drawForm()}});
 drawBag();drawTable();drawForm();
+
+/* ---- Kuru temizleme: çizimli ölçü rehberi ---- */
+if($('#kgfig')){
+  var KG=[[90,'Ceket, gömlek, bluz','en çok tercih edilen',68],[120,'Pardesü, kaban','daha uzun giysiler',100],[150,'Pardesü, kaban','daha uzun giysiler',128],[180,'Pardesü, kaban','daha uzun giysiler',156]];
+  var kgSel=0;
+  function kgSvg(k){var H=k[0],L=k[3],s=Math.min(3.2,430/(H+30)),W=60*s,x0=110,y0=40,hy=y0+22,bot=hy+H*s,cx=x0+W/2;
+    var sh=hy+14*s,gw=W*.72,gl=cx-gw/2,gr=cx+gw/2,gb=sh+L*s,sl=k[0]>90;
+    var coat=sl?'M'+(cx-14)+' '+(sh-6)+' L'+gl+' '+(sh+4)+' L'+(gl-10)+' '+(sh+60*s)+' L'+(gl+4)+' '+(sh+62*s)+' L'+(gl+8)+' '+gb+' L'+(gr-8)+' '+gb+' L'+(gr-4)+' '+(sh+62*s)+' L'+(gr+10)+' '+(sh+60*s)+' L'+gr+' '+(sh+4)+' L'+(cx+14)+' '+(sh-6)+' Z'
+      :'M'+(cx-14)+' '+(sh-6)+' L'+gl+' '+(sh+4)+' L'+(gl-12)+' '+(sh+26*s)+' L'+(gl+2)+' '+(sh+29*s)+' L'+(gl+6)+' '+gb+' L'+(gr-6)+' '+gb+' L'+(gr-2)+' '+(sh+29*s)+' L'+(gr+12)+' '+(sh+26*s)+' L'+gr+' '+(sh+4)+' L'+(cx+14)+' '+(sh-6)+' Z';
+    var but='';if(sl)for(var i=1;i<=4;i++)but+='<circle cx="'+cx+'" cy="'+(sh+i*L*s/5)+'" r="2.6" fill="#9AA3B8"/>';
+    return '<svg viewBox="0 0 330 '+(bot+70)+'" role="img" aria-label="'+k[1]+' için 60 × '+H+' cm poşet">'
+     +'<path d="M'+cx+' '+(y0-6)+'c0-14 18-14 18-2c0 8-10 8-14 14" fill="none" stroke="#6B7186" stroke-width="2.4" stroke-linecap="round"/>'
+     +'<path d="M'+(cx-46)+' '+(sh-4)+'L'+cx+' '+(y0+10)+'L'+(cx+46)+' '+(sh-4)+'Z" fill="#C89B63" stroke="#8C5F30" stroke-width="1.5"/>'
+     +'<path d="'+coat+'" fill="#EEF0F6" stroke="#9AA3B8" stroke-width="1.6" stroke-linejoin="round"/>'
+     +(sl?'<path d="M'+cx+' '+(sh-4)+'V'+gb+'" stroke="#B8BFCF" stroke-width="1.2"/>':'<path d="M'+(cx-12)+' '+(sh-6)+'q12 14 24 0" fill="none" stroke="#9AA3B8" stroke-width="1.4"/>')+but
+     +'<path d="M'+x0+' '+(hy+10)+'L'+cx+' '+(y0+2)+'L'+(x0+W)+' '+(hy+10)+'V'+bot+'H'+x0+'Z" fill="rgba(170,205,235,.22)" stroke="#2B3787" stroke-width="2" stroke-dasharray="7 6" stroke-linejoin="round"/>'
+     +'<g stroke="#2B3787" stroke-width="1.6" fill="#2B3787"><path d="M'+(x0-26)+' '+(y0+2)+'V'+bot+'" /><path d="M'+(x0-31)+' '+(y0+10)+'l5-8 5 8zM'+(x0-31)+' '+(bot-8)+'l5 8 5-8z" stroke="none"/>'
+     +'<path d="M'+x0+' '+(bot+22)+'H'+(x0+W)+'"/><path d="M'+(x0+8)+' '+(bot+17)+'l-8 5 8 5zM'+(x0+W-8)+' '+(bot+17)+'l8 5-8 5z" stroke="none"/></g>'
+     +'<text x="'+(x0-38)+'" y="'+((y0+bot)/2)+'" text-anchor="middle" transform="rotate(-90 '+(x0-38)+' '+((y0+bot)/2)+')" class="kgt">Boy '+H+' cm</text>'
+     +'<text x="'+cx+'" y="'+(bot+46)+'" text-anchor="middle" class="kgt">En 60 cm</text></svg>'}
+  function kgDraw(){var k=KG[kgSel];$('#kgfig').innerHTML=kgSvg(k);
+    $('#kgbtn').className='szchips';$('#kgbtn').innerHTML=KG.map(function(r,i){var on=i===kgSel;return '<button type="button" data-kg="'+i+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">60 × '+r[0]+' cm</button>'}).join('');
+    $('#kgcap').innerHTML='<b>60 × '+k[0]+' cm</b> · '+k[1]+' <span class="muted">('+k[2]+')</span>'}
+  $('#kgbtn').addEventListener('click',function(e){var b=e.target.closest('[data-kg]');if(!b)return;kgSel=+b.getAttribute('data-kg');kgDraw();
+    var lab='60 × '+KG[kgSel][0]+' cm';if(typeof STD!=='undefined')for(var i=0;i<STD.length;i++)if(STD[i][0]===lab&&typeof setStd==='function'){setStd(i);drawBag();drawTable();drawForm();break}});
+  kgDraw();
+}
 }
 })();

@@ -141,6 +141,20 @@ HALI_TYPES = [('yok', 'Baskısız', 'Stoktan, hemen teslim', 'hali-baskisiz.webp
               ('std', 'Standart baskılı', 'Hazır uyarı baskılı', 'hali-standart.webp'),
               ('ozel', 'Özel baskılı', 'Logonuz ve firma bilginiz', None)]
 
+def kuru_fill(html):
+  a = html.find('<section id="olcusec"'); b = html.find('</section>', a) + len('</section>')
+  sec = '''<section class="kguide" id="olcurehberi"><div class="wrap kgin">
+    <div><span class="eyebrow">ÖLÇÜ REHBERİ</span>
+      <h2 style="font-size:30px;margin:6px 0 10px">Hangi giysiye hangi ölçü?</h2>
+      <p class="muted" style="margin:0 0 20px;max-width:52ch">Poşetin eni 60 cm'dir; boy, asılan giysinin uzunluğuna göre seçilir. Ceket, gömlek ve bluz için genelde 60 × 90 cm tercih edilir; pardesü ve kaban için daha uzun ölçüler kullanılır.</p>
+      <div class="kgbtn" id="kgbtn" role="group" aria-label="Ölçü"></div>
+      <p class="kgcap" id="kgcap" aria-live="polite"></p>
+      <p class="muted" style="font-size:13px;margin:14px 0 0">Çizim temsilidir. Makine rulosu 60 cm genişlikte sonsuz rulodur; boy, makinede kestiğiniz uzunluktur.</p>
+    </div>
+    <figure class="kgfig" id="kgfig" aria-label="Askılı giysi üzerinde poşet ölçüsü çizimi"></figure>
+  </div></section>'''
+  return html[:b] + sec + html[b:]
+
 def hali_fill(html, R):
   cards = ''.join(f'<button type="button" class="hcard" data-hp="{k}" aria-pressed="false">'
                   + (f'<img src="{R}assets/urun/{img}" alt="" width="64" height="64">' if img else '<span class="hcimg" aria-hidden="true">Aa</span>')
@@ -209,6 +223,7 @@ def prod_fill(html, p, R):
   rep['{{P_FAQ}}'] = faq_html(p) if p.get('faq') else ''
   for k, v in rep.items(): html = html.replace(k, v)
   if p['id'] == 'hali-poseti': html = hali_fill(html, R)
+  if p['id'] == 'kuru-temizleme-poseti': html = kuru_fill(html)
   cl = {'kuru-temizleme-poseti': ('kuru', 'Kuru temizlemeciler ve oteller'), 'hali-poseti': ('hali', 'Halı yıkama firmaları')}.get(p['id'])
   html = html.replace('{{P_CLIENTS}}', PG.clients_html(*cl).replace('{{R}}', R) if cl else '')
   if p['id'] == 'kargo-poseti':

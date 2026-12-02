@@ -1144,3 +1144,9 @@ tr.on .hbar i{background:var(--green)}.hm{display:inline-block;width:56px;text-a
 .hsel span{display:block;font-size:13px}.hsel b{font-size:17px}
 @media(max-width:520px){.hgrid{grid-template-columns:1fr 1fr;gap:8px}.hcell{padding:12px}.hcell b{font-size:21px}.hcell span{font-size:13px}}
 .hgrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.kguide{background:#fff;border-top:1px solid var(--line)}
+.kgin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+.kgfig{margin:0;background:linear-gradient(180deg,#F3F6FB,#E6ECF5);border-radius:24px;padding:16px;display:flex;justify-content:center}
+.kgfig svg{width:100%;max-width:330px;height:auto;max-height:560px}.kgfig .kgt{font:700 15px Inter,sans-serif;fill:#2B3787}
+.kgcap{margin:14px 0 0;font-size:15px}
+@media(max-width:900px){.kgin{grid-template-columns:1fr;gap:20px}}
