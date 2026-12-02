@@ -1049,3 +1049,13 @@ body.lbopen{overflow:hidden}
 .tkpal i.on{box-shadow:0 0 0 3px #fff,0 0 0 5px #2B3787;transform:scale(1.08)}
 .tkcur{position:absolute;left:0;top:0;pointer-events:none;transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .3s;opacity:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
 .tkcur.show{opacity:1}.tkcur.press{filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+
+#workslider .sitem{flex-basis:calc((100% - 48px)/4)}
+#workslider .wimg{height:170px;padding:14px}
+#workslider .wbody{padding:12px 14px 14px}
+#workslider .work:hover{transform:translateY(-4px)}
+@media(max-width:960px){#workslider .sitem{flex-basis:calc((100% - 16px)/2)}}
+@media(max-width:640px){#workslider .sitem{flex-basis:calc((100% - 16px)/2.15)}#workslider .wimg{height:130px}}
+
+.mini-grid>a:last-child:nth-child(odd){grid-column:1/-1}
+.qs>a:last-child:nth-child(odd){grid-column:1/-1}
