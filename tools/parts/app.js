@@ -12,7 +12,7 @@ var COLS=[['Şeffaf','#EEF3F0'],['Beyaz','#FFFFFF'],['Krem','#F3E9D2'],['Sarı',
 /* ---------- maket motoru (çizim; üretici: tools/kaynak/mockup/cizim-uret.py) ----------
    assets/mockup/{id}.png: R=gölge (x2), G=gövde maskesi, B=kulp maskesi, A=şeffaflık */
 var MOCK={atlet:{logo:[.5,.56,.62,.27],foot:[.5,.885,.6,.075]},elgecme:{logo:[.5,.47,.72,.27],foot:[.5,.87,.72,.075]},kulplu:{logo:[.5,.5,.58,.3],foot:[.5,.855,.7,.075]}};
-var BODY=[['Beyaz','#F6F6F4'],['Krem','#EFE3C8'],['Sarı','#F2CF1D'],['Turuncu','#EE7D22'],['Kırmızı','#D42A2A'],['Yeşil','#3E9B50'],['Mavi','#2A6FC9'],['Lacivert','#2B3787'],['Siyah','#242424']];
+var BODY=[['Beyaz','#FFFFFF'],['Krem','#EFE3C8'],['Sarı','#F2CF1D'],['Turuncu','#EE7D22'],['Kırmızı','#D42A2A'],['Yeşil','#3E9B50'],['Mavi','#2A6FC9'],['Lacivert','#2B3787'],['Siyah','#242424']];
 var HANDLE=[['Siyah','#1E1E1E'],['Beyaz','#F4F4F2'],['Kırmızı','#D42A2A'],['Sarı','#F2CF1D'],['Lacivert','#2B3787'],['Yeşil','#3E9B50'],['Mavi','#2A6FC9'],['Altın','#C29A45']];
 var MC={},MW={};
 function loadMock(id,cb){if(MC[id])return cb(MC[id]);(MW[id]=MW[id]||[]).push(cb);if(MW[id].length>1)return;var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=im.width;c.height=im.height;var x=c.getContext('2d');x.drawImage(im,0,0);MC[id]={w:im.width,h:im.height,d:x.getImageData(0,0,im.width,im.height).data};MW[id].forEach(function(f){f(MC[id])});MW[id]=[]};im.src=R+'assets/mockup/'+id+'.png'}
@@ -77,15 +77,15 @@ function drawTaslak(cv,opt){
   var x=cv.getContext('2d'),w=Math.max(1,opt.w),h=Math.max(1,opt.h),g=Math.max(0,opt.g||0),o=tGeom(opt.tip,w,g,h,opt.ust);
   var FS=Math.max(16,CW/27),pl=opt.dims?FS*1.5:30,pr=opt.dims?FS*3.6:30,pt=30,pb=opt.dims?FS*((o.G>0||(opt.tip==='kulplu'&&g>0))?4.6:3.4):30;
   var s=Math.min((CW-pl-pr)/o.T,(CH-pt-pb)/o.Ht),ox=pl+((CW-pl-pr)-o.T*s)/2,oy=pt+((CH-pt-pb)-o.Ht*s)/2;
-  var body=opt.body||'#F6F6F4',dark=hexL(body)<.25,ink='#191B45',lw=Math.max(2,CW/360);
+  var body=opt.body||'#FFFFFF',dark=hexL(body)<.25,wh=hexL(body)>.97,ink='#191B45',lw=Math.max(2,CW/360);
   x.clearRect(0,0,CW,CH);x.save();x.lineJoin='round';x.lineCap='round';
   /* gövde */
   tPath(x,o.body,s,ox,oy);if(o.hole){var hb=o.hole;rrect(x,ox+hb[0]*s,oy+hb[1]*s,hb[2]*s,hb[3]*s,hb[3]*s/2)}
   x.fillStyle=body;x.fill('evenodd');
   /* gövde içine kırp: körük, çizgiler, baskı */
   x.save();tPath(x,o.body,s,ox,oy);x.clip();
-  if(o.G>0){x.fillStyle=shade(body,.95);x.fillRect(ox,oy,o.G*s,o.Ht*s);x.fillRect(ox+(o.T-o.G)*s,oy,o.G*s,o.Ht*s)}
-  if(o.flap){x.fillStyle=shade(body,.93);x.fillRect(ox,oy,o.T*s,o.flap*s)}
+  if(o.G>0){x.fillStyle=wh?'#F1EEE6':shade(body,.95);x.fillRect(ox,oy,o.G*s,o.Ht*s);x.fillRect(ox+(o.T-o.G)*s,oy,o.G*s,o.Ht*s)}
+  if(o.flap){x.fillStyle=wh?'#EEEBE2':shade(body,.93);x.fillRect(ox,oy,o.T*s,o.flap*s)}
   var sub=dark?'rgba(255,255,255,.35)':'rgba(25,27,69,.28)';x.strokeStyle=sub;x.lineWidth=lw*.7;
   (o.lines||[]).forEach(function(l){x.beginPath();x.moveTo(ox+l[0][0]*s,oy+l[0][1]*s);x.lineTo(ox+l[1][0]*s,oy+l[1][1]*s);x.stroke()});
   x.setLineDash([lw*3,lw*3]);(o.folds||[]).forEach(function(l){x.beginPath();x.moveTo(ox+l[0][0]*s,oy+l[0][1]*s);x.lineTo(ox+l[1][0]*s,oy+l[1][1]*s);x.stroke()});x.setLineDash([]);
@@ -389,8 +389,8 @@ $('#cvicons')&&($('#cvicons').innerHTML=['atlet','kulplu','elgecme','rulo','kili
 /* nasıl teklif alınır: tek, sabit beyaz atlet önizlemesi */
 /* Ana sayfa: "Poşetinizi tasarlayın" penceresi — kısa, döngülü tasarım animasyonu (vektör atlet poşet) */
 (function(){var cv=$('#tkcv'),vis=cv&&cv.parentNode;if(!cv)return;
-  var chip=$('#tkchip'),pal=$('#tkpal'),cur=$('#tkcur'),CS=[['Beyaz','#F6F6F4'],['Sarı','#F2CF1D'],['Kırmızı','#D42A2A'],['Lacivert','#2B3787'],['Yeşil','#3E9B50']];
-  var NAME='YILDIZ MARKET',TEL='0212 000 00 00',LOOP=11.5,S={col:'#F6F6F4',n:0,tel:0,logo:0,caret:false};
+  var chip=$('#tkchip'),pal=$('#tkpal'),cur=$('#tkcur'),CS=[['Beyaz','#FFFFFF'],['Sarı','#F2CF1D'],['Kırmızı','#D42A2A'],['Lacivert','#2B3787'],['Yeşil','#3E9B50']];
+  var NAME='YILDIZ MARKET',TEL='0212 000 00 00',LOOP=11.5,S={col:'#FFFFFF',n:0,tel:0,logo:0,caret:false};
   function hex2(h){return [1,3,5].map(function(i){return parseInt(h.substr(i,2),16)})}
   function mix(a,b,t){var A2=hex2(a),B2=hex2(b);return '#'+A2.map(function(v,k){var n=Math.round(v+(B2[k]-v)*t).toString(16);return n.length<2?'0'+n:n}).join('')}
   function eo(t){t=Math.max(0,Math.min(1,t));return 1-Math.pow(1-t,3)}
@@ -414,7 +414,7 @@ $('#cvicons')&&($('#cvicons').innerHTML=['atlet','kulplu','elgecme','rulo','kili
   function frame(t){
     S.n=Math.max(0,Math.min(NAME.length,Math.floor((t-1.1)/.11)));S.caret=t>=1.0&&t<4.2&&(Math.floor(t*2.2)%2===0||S.n<NAME.length);
     S.tel=(t-3.7)/.6;S.logo=(t-4.5)/.6;
-    var step=[[0,'Beyaz','#F6F6F4'],[6.2,'Sarı','#F2CF1D'],[7.4,'Kırmızı','#D42A2A'],[8.6,'Lacivert','#2B3787']],cn=step[0],i2;for(i2=0;i2<step.length;i2++)if(t>=step[i2][0])cn=step[i2];
+    var step=[[0,'Beyaz','#FFFFFF'],[6.2,'Sarı','#F2CF1D'],[7.4,'Kırmızı','#D42A2A'],[8.6,'Lacivert','#2B3787']],cn=step[0],i2;for(i2=0;i2<step.length;i2++)if(t>=step[i2][0])cn=step[i2];
     var prev=step[Math.max(0,step.indexOf(cn)-1)],k=Math.min(1,(t-cn[0])/.45);S.col=cn===step[0]?cn[2]:mix(prev[2],cn[2],eo(k));
     var ct=t<1?'Poşetinizi seçin':t<3.6?'Firma adınızı yazın':t<4.4?'İletişim bilginizi ekleyin':t<6.0?'Logonuzu yerleştirin':t<9.8?'Rengini seçin':'Hazır: teklifinizi isteyin';setChip(ct);
     /* imleç: renk düğmelerine gider ve tıklar */
@@ -457,7 +457,7 @@ var PROF={'kuru-temizleme-poseti':{
   sizeH:'Ölçü seçin',
   sizeP:'Ceket, gömlek ve bluz için genelde 60 × 90 cm tercih edilir; pardesü ve kaban için daha uzun ölçüler kullanılır. Makine rulosu sonsuz rulodur, makinede istediğiniz uzunlukta kesilir.',
   hint:{'60 cm makine rulosu':'Sonsuz rulo · makinede istediğiniz uzunlukta kesilir','60 × 90 cm':'Ceket, gömlek, bluz · en çok tercih edilen','60 × 120 cm':LONG,'60 × 150 cm':LONG,'60 × 180 cm':LONG},
-  colors:[['Şeffaf','#E3EBF3'],['Beyaz','#F6F6F4']],
+  colors:[['Şeffaf','#E3EBF3'],['Beyaz','#FFFFFF']],
   pri:[['yok','Baskısız','Stoktan, hızlı teslim'],['logo','Baskılı','Logonuz ve iletişim bilgileriniz']],
   extra:function(){return [['Sunum',/makine/.test(sizeLabel())?'Makine rulosu (sonsuz)':A.size&&A.size!=='bilmiyorum'?'Çek-kopar (perforeli, askı delikli)':'—']]}}};
 function prof(){return PROF[A.prod]||null}
@@ -673,7 +673,7 @@ function drawQ(){normA();
   if(s===7){h='<div class="ok"><span class="circ"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#24803A" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><h2 class="qh" style="margin:18px 0 8px">Teşekkürler '+esc(A.name.trim().split(' ')[0])+', talebiniz bize ulaştı.</h2><p class="muted" style="margin:0 0 8px">Talebinizin özeti <b>'+esc(A.email)+'</b> adresine de gönderilecek.</p><p class="muted" style="max-width:480px;margin:0 auto 24px">Satış ekibimiz en kısa sürede '+esc(A.phone)+' numarasından size dönecek. Acele ediyorsanız WhatsApp\'tan da yazabilirsiniz.</p><a class="btn ghost" href="'+HOME+'" style="margin:4px">Ana sayfaya dön</a> <a class="btn" href="'+purlOf(recommend())+'" style="margin:4px">'+esc(recommend())+' sayfasına git</a></div>';}
   if(s<6||s===8||s===9){var can=s===5||canGo(s);
     h+='<div class="qnav"><button type="button" class="btn ghost" data-nav="back" style="visibility:'+(s===0?'hidden':'visible')+'">← Geri</button><div>'+(s===5?'<a class="btn ghost" href="https://wa.me/905357183598" style="border-color:#24803A;color:#24803A">WhatsApp ile gönder</a>':'')+'<button type="button" class="btn" data-nav="next"'+(can?'':' disabled')+'>'+(s===5?'E-postama kod gönder →':(s===3&&A.s3==='content'&&!A.content?'Bu adımı atla →':s===4&&hasModel()?'Poşette gör →':(s===9?'Ölçü seçimine geç →':'Devam et →')))+'</button></div></div>';}
-  $('#qpanel').innerHTML=h; drawSteps(); drawSide(); if(s===3&&A.size==='ozel'){redrawSize();dimHint()} if(s===9){var tc=$('#tanicv'),tp=curProd();if(tc&&tp&&tp.draw){var dd=tp.std.length?tp.std[Math.floor(tp.std.length/2)][1]:(DEFD[tp.draw]||DEFD.duz);drawTaslak(tc,{tip:tp.draw,w:dd[0],g:tp.koruk?dd[1]:0,h:dd[2],ust:tp.ust,body:'#F6F6F4',handle:find(HANDLE,'Siyah')[1],dims:true,size:[700,700]})}}
+  $('#qpanel').innerHTML=h; drawSteps(); drawSide(); if(s===3&&A.size==='ozel'){redrawSize();dimHint()} if(s===9){var tc=$('#tanicv'),tp=curProd();if(tc&&tp&&tp.draw){var dd=tp.std.length?tp.std[Math.floor(tp.std.length/2)][1]:(DEFD[tp.draw]||DEFD.duz);drawTaslak(tc,{tip:tp.draw,w:dd[0],g:tp.koruk?dd[1]:0,h:dd[2],ust:tp.ust,body:'#FFFFFF',handle:find(HANDLE,'Siyah')[1],dims:true,size:[700,700]})}}
   if(s===4){addFonts();renderAst($('#pvc'),true);bindCanvas();drawTip();FONTS.forEach(function(f){ensureFont(f[0],redrawAst)})} if(s===8){addFonts();renderAst($('#pvc'),false,'model');FONTS.forEach(function(f){ensureFont(f[0],function(){renderAst($('#pvc'),false,'model')})})}
 }
 var qs=location.search.match(/[?&]sektor=([a-z]+)/);if(qs){var sk=qs[1]==='kt'?'kuru':qs[1];if(find(SEC,sk)){A.sector=sk;A.step=2;if(SECP[sk]&&SECP[sk].length===1){A.prod=SECP[sk][0];A.step=9}}}

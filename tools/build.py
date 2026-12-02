@@ -272,9 +272,7 @@ def header(R, H, skip):
     <p class="xq">Ne yapmak istiyorsunuz?</p>
     <div class="xlist">
       <section class="xi on" data-xi="0"><button type="button" class="xh" aria-expanded="true"><span class="xn">01</span>Ürünlere göz atın<span class="xar">→</span></button>
-        <div class="xp"><p class="xpl">Sektörünüze göre</p><div class="xsecs">{sec_html}</div>
-          <p class="xpl" style="margin-top:22px">Kategoriye göre</p><div class="xcats">{cat_html}</div>
-          <div class="xprods" style="margin-top:22px">{prod_html}</div></div></section>
+        <div class="xp"><div class="xprods">{prod_html}</div></div></section>
       <section class="xi" data-xi="1"><button type="button" class="xh" aria-expanded="false"><span class="xn">02</span>Teklif almak istiyorum<span class="xar">→</span></button>
         <div class="xp"><div class="xcards">
           <a class="xcard pri" href="{R}poset-asistani/"><b>Poşet Asistanı</b><span>Ürününüzü seçin, tanıyın, tasarlayın ve teklif isteyin.</span><i>Başlat →</i></a>
