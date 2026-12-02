@@ -62,10 +62,10 @@ HAKKIMIZDA = f'''<section class="wrap shero"><div>
   <div><span class="eyebrow">HİKÂYEMİZ</span><h2 class="h2">Teknolojiyi takip ederek büyüyen bir aile</h2>
   <p class="lead2">Eprati Plastik A.Ş. 2000 yılında faaliyete başladı. O günden bu yana sektördeki teknolojik gelişmeleri yakından
   izleyerek makine parkını ve ürün yelpazesini sürekli genişletti.</p>
-  <p class="muted">Bugün Beylikdüzü OSB'deki üretim tesisimizde, alanında deneyimli kadromuzla; mağaza, gıda, tekstil-temizlik ve
+  <p class="muted" style="max-width:60ch">Bugün Beylikdüzü OSB'deki üretim tesisimizde, alanında deneyimli kadromuzla; mağaza, gıda, tekstil-temizlik ve
   endüstriyel olmak üzere dört ürün grubunda üretim yapıyoruz. Farklı sektörlerden binlerce kurumun bizi tercih etmesinin
   sebebi, yıllardır değişmeyen iki şey: istikrarlı kalite ve verilen sözün tutulması.</p>
-  <p class="muted">Mahalle fırınından ulusal market zincirine kadar her müşterimize aynı özenle yaklaşıyor; ihtiyaca göre standart ya
+  <p class="muted" style="max-width:60ch">Mahalle fırınından ulusal market zincirine kadar her müşterimize aynı özenle yaklaşıyor; ihtiyaca göre standart ya
   da tamamen özel ölçü ve baskıda çözüm üretiyoruz.</p></div>
   {photo('Üretim hattı fotoğrafı', '4/5')}
 </section>

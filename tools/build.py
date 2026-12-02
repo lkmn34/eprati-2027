@@ -183,7 +183,7 @@ def header(R, H, skip):
   <div class="hact">
 {sb_html}
     <a class="btn hquote" href="{R}poset-asistani/">Teklif Al</a>
-    <button type="button" class="hbtn hmenu" id="xbtn" aria-expanded="false" aria-controls="xmenu"><span class="hm-l" aria-hidden="true"><i></i><i></i></span><span class="hm-t">Menü</span></button>
+    <button type="button" class="hbtn hmenu" id="xbtn" aria-label="Menü" aria-expanded="false" aria-controls="xmenu"><span class="hm-l" aria-hidden="true"><i></i><i></i></span><span class="hm-t">Menü</span></button>
   </div>
 </div></header>
 <div class="xmenu" id="xmenu" hidden role="dialog" aria-modal="true" aria-label="Menü">
@@ -243,7 +243,7 @@ def quick(R, show):
 <div class="qpop" id="qpop" role="dialog" aria-label="Hızlı teklif">
   <button type="button" class="qx" data-qclose aria-label="Kapat">×</button>
   <span class="eyebrow">POŞET ASİSTANI · 1 DAKİKA</span>
-  <h3>Nasıl bir poşet istiyorsunuz?</h3><p>İşinizi seçin, size uygun poşeti birlikte bulalım.</p>
+  <h2 class="qph">Nasıl bir poşet istiyorsunuz?</h2><p>İşinizi seçin, size uygun poşeti birlikte bulalım.</p>
   <div class="qs">{links}</div>
   <a class="btn" href="{R}poset-asistani/">Asistanı başlat →</a>
   <div class="qalt"><a href="tel:+902126516669">0212 651 66 69</a><a href="https://wa.me/905357183598">WhatsApp</a></div>
