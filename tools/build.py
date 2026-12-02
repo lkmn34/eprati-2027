@@ -40,7 +40,7 @@ for _p in PRODS:
     _p['koruk'] = _p['id'] in KORUKLU
     _p['draw'] = _p.get('mock') or (None if _p['id'] in CIZIMSIZ else 'duz')
     _p['ust'] = UST.get(_p['id'])
-    _p['std'] = [[r[1], (r[3] if len(r) > 3 and r[3] else parse_dims(_p['id'], r[1]))] for r in _p.get('sizes', [])]
+    _p['std'] = [[r[1], (r[3] if len(r) > 3 and r[3] else parse_dims(_p['id'], r[1])), (r[4] if len(r) > 4 else 'std'), i, (r[5] if len(r) > 5 else ''), r[2]] for i, r in enumerate(_p.get('sizes', []))]
     _p['std'] = [r for r in _p['std'] if r[1]]
 NOTICE = '<div class="pnote" role="note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span><b>Bu bir önizlemedir.</b> Görseller temsilidir; nihai tasarım, renk tonları ve baskı yerleşimi sipariş aşamasında tasarım ekibimizle birlikte netleştirilir.</span></div>'
 
@@ -326,7 +326,7 @@ def quick(R, show):
   <div class="qalt"><a href="tel:+902126516669">0212 651 66 69</a><a href="https://wa.me/905357183598">WhatsApp</a></div>
 </div><div class="qbg" data-qclose></div>'''
 
-PJS = json.dumps([[q['name'], purl(q), q['cat'], q['icon'], q['id'], q['draw'], q['koruk'], q['std'], q['ust'], q.get('halitab'), re.split(r'(?<=[.!?])\s', q['desc'], 1)[0], {'d': q['desc'], 'f': q.get('feats', []), 'x': q.get('facts', []), 'z': [[r[1], r[2]] for r in q.get('sizes', []) if '[' not in r[1]], 'n': q.get('sizenote', ''), 'q': [list(x) for x in q.get('faq', [])][:5], 'img': 'assets/urun/hali-baskisiz.webp' if q['id'] == 'hali-poseti' else ''}] for q in PRODS], ensure_ascii=False)
+PJS = json.dumps([[q['name'], purl(q), q['cat'], q['icon'], q['id'], q['draw'], q['koruk'], q['std'], q['ust'], q.get('halitab'), re.split(r'(?<=[.!?])\s', q['desc'], 1)[0], {'d': q['desc'], 'f': q.get('feats', []), 'x': q.get('facts', []), 'z': [[r[1], r[2], (r[4] if len(r) > 4 else 'std')] for r in q.get('sizes', []) if '[' not in r[1]], 'n': q.get('sizenote', ''), 'q': [list(x) for x in q.get('faq', [])][:5], 'img': 'assets/urun/hali-baskisiz.webp' if q['id'] == 'hali-poseti' else ''}] for q in PRODS], ensure_ascii=False)
 
 def page(p):
   R = p['root']; H = R or './'
