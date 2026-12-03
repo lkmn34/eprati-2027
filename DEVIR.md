@@ -363,3 +363,5 @@ Sitede sarı, kesik çizgili `.ph` kutularıyla işaretliler.
 
 32. Asistan → ürün sayfası yönlendirmesinde `#usize` eki kaldırıldı; tüm sayfalar açılışta en üstten başlar (41 sayfa denetlendi).
 33. Ürün sayfası açılışta "Ölçü görseli" sekmesiyle başlar; seçili ölçü poşet çiziminde hemen görünür (halı hariç: halıda rulo önizlemesi kalır).
+
+34. Prototip şifre kilidi (build.py GATE): her sayfada şifre sorulur, doğru girilince tarayıcı hatırlar; localhost’ta kapalıdır. Şifrenin kendisi depoda yoktur, yalnızca SHA-256 özeti vardır. Değiştirmek için GATE içindeki H özetini yenileyin. noindex etiketleri zaten tüm sayfalarda var.

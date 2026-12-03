@@ -12,6 +12,8 @@ BASE = 'https://lkmn34.github.io/eprati-2027/'
 # Google'da "eprati" aranınca bu prototip çıkmasın diye. Gerçek alan adına (eprati.com)
 # geçerken False yapılır; o zaman index, canonical, sitemap.xml ve robots.txt Sitemap satırı geri gelir.
 PROTOTIP = True
+# Prototip şifre kilidi (yalnızca SHA-256 özeti saklanır; localhost'ta devre dışı)
+GATE = '<script>/* Prototip giriş kilidi: yalnızca kaba ziyaretçileri ve botları uzak tutar */(function(){var H="bc7d05ce6669b2260771458b96b3f9f49c9783f64880ee978ea9a89fda48cde4",K="eprati-giris";if(/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname))return;try{if(localStorage.getItem(K)===H)return}catch(e){}document.documentElement.style.visibility="hidden";function sha(t){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")})}function ask(m){var v=prompt((m?m+"\\n":"")+"Bu prototip site şifre korumalıdır. Şifre:");if(v===null){document.documentElement.innerHTML="<body style=\\"font-family:sans-serif;padding:40px\\">Erişim için şifre gerekir. Sayfayı yenileyin.</body>";document.documentElement.style.visibility="visible";return}sha(v.trim()).then(function(x){if(x===H){try{localStorage.setItem(K,H)}catch(e){}document.documentElement.style.visibility="visible"}else ask("Şifre yanlış.")})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){ask()});else ask()})()</script>'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = os.path.join(ROOT, 'tools', 'parts')
 def part(n): return open(os.path.join(P, n), encoding='utf-8').read()
@@ -334,7 +336,7 @@ PJS = json.dumps([[q['name'], purl(q), q['cat'], q['icon'], q['id'], q['draw'], 
 def page(p):
   R = p['root']; H = R or './'
   canon = BASE + p['url']
-  ROBOTS_META = ('<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">' if PROTOTIP
+  ROBOTS_META = ('<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">' + GATE if PROTOTIP
                  else f'<link rel="canonical" href="{canon}">\n<meta name="robots" content="index, follow, max-image-preview:large">')
   ld = ''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + '</script>\n' for x in p['ld'])
   main = (p['html'] if p.get('html') else part(p['main'])).replace('{{R}}', R).replace('{{HOME}}', H).replace('{{NOTICE}}', NOTICE)
