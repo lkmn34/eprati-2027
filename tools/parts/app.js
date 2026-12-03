@@ -476,7 +476,7 @@ function prof(){return PROF[A.prod]||null}
 function skipCon(){if(A.sector==='firin'&&allowG(curProd()))return true;var sp=curProd();if(sp&&/^s\d+$/.test(A.size||'')){var sr=sp.std[+A.size.slice(1)];if(sr&&sr[2]&&sr[2]!=='std')return true}return !!(A.prod&&A.prod!=='oneri'&&CONP.indexOf(A.prod)<0)}
 function bodyList(){var p=prof();return p&&p.colors?p.colors:BODY}
 function bodyHex(){var c=find(bodyList(),A.color)||find(BODY,A.color)||BODY[0];return c[1]}
-function goProduct(rep){var p=curProd();if(!p)return;var q=[];if(A.sector==='firin'&&p.std.some(function(r){return r[2]==='firin'}))q.push('grp=firin');if(/^s\d+$/.test(A.size||''))q.push('olcu='+A.size);else if(A.size==='ozel'){q.push('en='+A.w,'boy='+A.h);if(A.g)q.push('koruk='+A.g)}if(A.content)q.push('icerik='+A.content);var u=R+p.url+(q.length?'?'+q.join('&'):'')+'#usize';if(rep)location.replace(u);else location.href=u}
+function goProduct(rep){var p=curProd();if(!p)return;var q=[];if(A.sector==='firin'&&p.std.some(function(r){return r[2]==='firin'}))q.push('grp=firin');if(/^s\d+$/.test(A.size||''))q.push('olcu='+A.size);else if(A.size==='ozel'){q.push('en='+A.w,'boy='+A.h);if(A.g)q.push('koruk='+A.g)}if(A.content)q.push('icerik='+A.content);var u=R+p.url+(q.length?'?'+q.join('&'):'');if(rep)location.replace(u);else location.href=u}
 function isHali(){var p=curProd();return !!(p&&p.ht)}
 function pri(){var p=prof();return isHali()?PRI_H:p&&p.pri?p.pri:PRI}
 var PRI=[['yok','Baskısız','En hızlı ve ekonomik'],['logo','1–3 renk logo','Logonuz ve iletişim bilgileriniz'],['foto','Çok renkli / fotoğraf','CMYK, tam renkli tasarım']];
