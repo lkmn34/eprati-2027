@@ -1181,3 +1181,4 @@ tr.on .hbar i{background:var(--green)}.hm{display:inline-block;width:56px;text-a
 .szchips.szgrid button b{font-size:14px;font-weight:700}.szchips.szgrid button small{font-size:12px;font-weight:500;color:var(--mut);margin-top:2px}
 .szchips.szgrid button.on small{color:#2F7A3F}
 @media(max-width:900px){.gal .tasarla-cta{display:none}}.pcta{margin-top:6px}
+.pinfo .pcta{display:none}@media(max-width:900px){.pinfo .pcta{display:inline-flex}}.aszg{margin-bottom:6px}

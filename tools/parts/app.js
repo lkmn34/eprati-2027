@@ -226,7 +226,7 @@ if('IntersectionObserver' in window&&!calm){
 (function(){var qt=$('#qtab'),qp=$('#qpop');if(!qt||!qp)return;
   var hero=$('.asist'),closed=false;try{closed=sessionStorage.getItem('eprQ')==='0'}catch(e){}
   function open(v){qp.classList.toggle('show',v);qt.setAttribute('aria-expanded',v);qt.classList.toggle('hide',v);if(window.innerWidth<=760)document.documentElement.style.overflow=v?'hidden':''}
-  function vis(){var past=!hero||hero.getBoundingClientRect().bottom<0;qt.classList.toggle('in',past);if(window.innerWidth>760){if(!past){qp.classList.remove('show');qt.classList.remove('hide')}else if(!closed&&window.innerWidth>=1880&&!qp.classList.contains('show')&&!qp._shown){qp._shown=1;open(true)}}}
+  function vis(){var past=!hero||hero.getBoundingClientRect().bottom<0;qt.classList.toggle('in',past);if(window.innerWidth>760){if(!past){qp.classList.remove('show');qt.classList.remove('hide')}}}
   qt.addEventListener('click',function(){open(true)});
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-qclose]')){open(false);closed=true;try{sessionStorage.setItem('eprQ','0')}catch(x){}}});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&qp.classList.contains('show'))open(false)});
@@ -481,11 +481,21 @@ function isHali(){var p=curProd();return !!(p&&p.ht)}
 function pri(){var p=prof();return isHali()?PRI_H:p&&p.pri?p.pri:PRI}
 var PRI=[['yok','Baskısız','En hızlı ve ekonomik'],['logo','1–3 renk logo','Logonuz ve iletişim bilgileriniz'],['foto','Çok renkli / fotoğraf','CMYK, tam renkli tasarım']];
 function hasModel(){return MODELLE&&!!mockId()}
-function order(){return A.studio?[4].concat(hasModel()?[8]:[]).concat([5,6,7]):[0,2,9,3]}
+function order(){return A.studio?[4].concat(hasModel()?[8]:[]).concat([5,6,7]):[0,2,3]}
 function nxt(s){var o=order(),i=o.indexOf(s);return o[Math.min(o.length-1,i+1)]}function prv(s){var o=order(),i=o.indexOf(s);return o[Math.max(0,i-1)]}
 function curProd(){return (A.prod&&A.prod!=='oneri'?prodById(A.prod):null)||prodByName(recommend())}
 function dimsOkA(){var p=curProd();if(p&&p.ht)return A.w>=10&&A.w<=200;return A.w>=5&&A.w<=200&&A.h>=5&&A.h<=300&&(!(p&&p.koruk)||(A.g>=0&&A.g<=A.w))}
-function sizeHtml(){var p=curProd(),AG=allowG(p);if(AG&&AG.length>1){var ex=sizeOpts().filter(function(o){return !/^s\d/.test(o[0])});return '<p class="dlab">Ekmek, simit ve poğaça</p>'+opts(sizeOpts('firin'),'size')+'<p class="dlab" style="margin-top:20px">Pasta ve tatlı kutuları</p>'+opts(sizeOpts('pasta'),'size')+'<p class="dlab" style="margin-top:20px">Diğer</p>'+opts(ex,'size')}return opts(sizeOpts(),'size')}
+function sizeHtml(){var p=curProd();if(!p)return '';var G=[];p.std.forEach(function(r){var k=r[2]||'std';if(G.indexOf(k)<0)G.push(k)});
+  if(!A.sgrp||G.indexOf(A.sgrp)<0)A.sgrp=A.sector==='firin'&&G.indexOf('firin')>=0?'firin':G[0]||'std';
+  var GN={std:'Standart',firin:'Fırınlar için',pasta:'Pasta ve tatlılar için'},h='';
+  if(G.length>1)h+='<div class="szgrp" role="group" aria-label="Ölçü grubu">'+G.map(function(k){var on=A.sgrp===k;return '<button type="button" data-sg="'+k+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+(GN[k]||k)+'</button>'}).join('')+'</div>';
+  var cards=[];if(A.prod==='kuru-temizleme-poseti')cards.push(['makine','60 cm makine rulosu',prof().hint['60 cm makine rulosu'],'']);
+  p.std.forEach(function(r,i){var gk=r[2]||'std';if(G.length>1&&gk!==A.sgrp)return;
+    if(p.ht&&p.ht[i])cards.push(['s'+i,p.ht[i][2],r[0]+' · 1 kg ≈ '+p.ht[i][1]+' m','']);
+    else if(gk!=='std')cards.push(['s'+i,r[5],r[0],r[4]]);
+    else{var hn=(prof()&&prof().hint&&prof().hint[r[0]])||(r[5]&&r[5].length<44?r[5]:'');cards.push(['s'+i,r[0],hn,''])}});
+  if(!p.ht)cards.push(['ozel','Özel ölçü','Ölçünüzü yazın','']);cards.push(['bilmiyorum','Bilmiyorum','Siz önerin','']);
+  return h+'<div class="szchips szgrid aszg">'+cards.map(function(c){var on=A.size===c[0];return '<button type="button" data-k="size" data-v="'+c[0]+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+(c[3]&&IC[c[3]]?'<i aria-hidden="true">'+icon(c[3],24)+'</i>':'')+'<span><b>'+esc(c[1])+'</b>'+(c[2]?'<small>'+esc(c[2])+'</small>':'')+'</span></button>'}).join('')+'</div>'}
 function allowG(p){var g=[];(p?p.std:[]).forEach(function(r){var k=r[2]||'std';if(g.indexOf(k)<0)g.push(k)});if(g.length<2)return null;return A.sector==='firin'?['firin','pasta']:['std']}
 function sizeOpts(onlyG){var p=curProd(),AG=allowG(p),o=(p?p.std:[]).map(function(r,i){var gk=r[2]||'std';if(AG&&AG.indexOf(gk)<0||onlyG&&gk!==onlyG)return null;if(gk!=='std')return ['s'+i,(r[4]&&IC[r[4]]?'<span class="oic">'+icon(r[4],26)+'</span>':'')+esc(r[5]),r[0]];return p.ht&&p.ht[i]?['s'+i,p.ht[i][2],r[0]+' genişlik · 1 kg ≈ '+p.ht[i][1]+' m']:['s'+i,r[0],(prof()&&prof().hint&&prof().hint[r[0]])||(function(){var z=(p.info&&p.info.z)||[];for(var k=0;k<z.length;k++)if(z[k][0]===r[0]&&z[k][1])return z[k][1];return 'Standart ölçü'})()]}).filter(function(x){return x});if(onlyG)return o;if(A.prod==='kuru-temizleme-poseti')o.unshift(['makine','60 cm makine rulosu',prof().hint['60 cm makine rulosu']]);if(p&&p.ht)return o.concat([['bilmiyorum','Bilmiyorum','Siz önerin']]);return o.concat([['ozel','Özel ölçü','Ölçüyü ben yazacağım'],['bilmiyorum','Bilmiyorum','Siz önerin']])}
 function applySize(){var p=curProd();if(!p)return;var k=p.koruk;
@@ -628,7 +638,7 @@ function drawTip(){var el=$('#ctip');if(!el)return;if(isHali()){el.hidden=true;r
   el.innerHTML='<p><span aria-hidden="true">💡</span>'+esc(t)+'</p>'+(btns.length?'<div class="ctb">'+btns.slice(0,3).map(function(b){return '<button type="button" '+b[0]+'="'+b[1]+'">'+esc(b[2])+' uygula</button>'}).join('')+'</div>':'');
 }
 function drawSteps(){
-  var L5=A.studio?['Tasarım'].concat(hasModel()?['Önizleme']:[]).concat(['İletişim']):['Sektör','Ürün','Ürün bilgisi','Ölçü'],o=order(),v=A.step===6?L5.length-1:Math.min(L5.length-1,o.indexOf(A.step));var st=$('#steptxt');if(st)st.textContent=A.step!==7?'Adım '+(v+1)+' / '+L5.length+' · '+L5[v]+(A.step===6?' · e-posta doğrulama':''):'Tamamlandı';
+  var L5=A.studio?['Tasarım'].concat(hasModel()?['Önizleme']:[]).concat(['İletişim']):['Sektör','Ürün','Ölçü'],o=order(),v=A.step===6?L5.length-1:Math.min(L5.length-1,o.indexOf(A.step));var st=$('#steptxt');if(st)st.textContent=A.step!==7?'Adım '+(v+1)+' / '+L5.length+' · '+L5[v]+(A.step===6?' · e-posta doğrulama':''):'Tamamlandı';
   $('#steps').innerHTML=L5.map(function(l,i){return '<li class="'+(i<v?'done':i===v?'cur':'')+'"><span></span>'+(i+1)+'. '+l+'</li>'}).join('');
 }
 function dimHint(){var el=$('#dimhint');if(!el)return;if(isHali()){el.textContent=dimsOkA()?'Boy, halının uzunluğuna göre kesilir.':'Genişlik 10–200 cm arasında olmalı.';return}var cp=curProd();el.textContent=dimsOkA()?(cp&&cp.koruk?(cp.draw==='kulplu'?'Dip körüğü, poşetin tabanındaki katlamadır.':'Körük, poşetin yanlarındaki kıvrımdır. Ölçü "en + körük + körük × boy" diye yazılır.'):'Ölçüyü santimetre olarak yazın.'):'En 5–200 cm, boy 5–300 cm arasında olmalı'+(cp&&cp.koruk?'; körük enden büyük olamaz':'')+'.';el.className='muted full'+(dimsOkA()?'':' bad')}
@@ -653,7 +663,7 @@ function drawQ(){normA();
       ids.map(function(id){var p=prodById(id);if(!p)return '';var on=A.prod===id;return '<button type="button" class="opt icon prod'+(on?' on':'')+'" aria-pressed="'+on+'" data-k="prod" data-v="'+id+'">'+(IC[p.icon]?icon(p.icon,54,'#24803A'):'')+esc(p.name)+'</button>'}).join('')+
       (SECOZ.indexOf(A.sector)>=0||!SECP[A.sector]?'<button type="button" class="opt icon prod'+(A.prod==='oneri'?' on':'')+'" aria-pressed="'+(A.prod==='oneri')+'" data-k="prod" data-v="oneri"><svg width="54" height="54" viewBox="0 0 64 72" fill="none" stroke="#24803A" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M26 22a6 6 0 1 1 8 6c-2 1-2 3-2 6M32 42v2"/></svg>Siz önerin</button>':'')+'</div>';}
   if(s===3&&A.s3==='content'){h='<h2 class="qh">Poşete ne koyacaksınız?</h2><p class="muted" style="margin:0 0 24px">İsteğe bağlı. Kalınlığı doğru belirlememize yardımcı olur; emin değilseniz atlayabilirsiniz.</p>'+opts(CON,'content')}
-  else if(s===3){var cp=curProd();h=cp&&cp.ht?'<h2 class="qh">Ne paketleyeceksiniz?</h2><p class="muted" style="margin:0 0 24px">Ölçüyü bilmenize gerek yok. Halı türünü seçin, uygun genişliği biz önerelim. Ölçünüzü biliyorsanız kendiniz de yazabilirsiniz.</p>'+sizeHtml():(prof()&&prof().sizeH?'<h2 class="qh">'+prof().sizeH+'</h2><p class="muted" style="margin:0 0 24px">'+prof().sizeP+'</p>'+sizeHtml():(A.sector==='firin'&&allowG(curProd())?'<h2 class="qh">Poşete ne koyacaksınız?</h2><p class="muted" style="margin:0 0 24px">Ekmek sayısına ya da kutunuza göre seçin; uygun poşet ölçüsü kartta yazar.</p>'+sizeHtml():'<h2 class="qh">Ölçüsü ne olsun?</h2><p class="muted" style="margin:0 0 24px">'+(cp&&cp.std.length?'Standart ölçülerimizden birini seçin ya da kendi ölçünüzü yazın. ':'Ölçünüzü yazın; bilmiyorsanız biz önerelim. ')+'Tasarımınız bu ölçüye göre şekillenir.</p>'+sizeHtml()));
+  else if(s===3){var cp=curProd();h=cp&&cp.ht?'<h2 class="qh">Ne paketleyeceksiniz?</h2><p class="muted" style="margin:0 0 24px">Ölçüyü bilmenize gerek yok. Halı türünü seçin, uygun genişliği biz önerelim. Ölçünüzü biliyorsanız kendiniz de yazabilirsiniz.</p>'+sizeHtml():(prof()&&prof().sizeH?'<h2 class="qh">'+prof().sizeH+'</h2><p class="muted" style="margin:0 0 24px">'+prof().sizeP+'</p>'+sizeHtml():(A.sector==='firin'&&allowG(curProd())?'<h2 class="qh">Poşete ne koyacaksınız?</h2><p class="muted" style="margin:0 0 24px">Ekmek sayısına ya da kutunuza göre seçin; uygun poşet ölçüsü kartta yazar.</p>'+sizeHtml():'<h2 class="qh">Ölçüsü ne olsun?</h2><p class="muted" style="margin:0 0 24px">'+(cp&&cp.std.length?'Standart ölçülerimizden birini seçin ya da kendi ölçünüzü yazın. ':'Ölçünüzü yazın; bilmiyorsanız biz önerelim. ')+'Seçtiğiniz ölçüyle ürün sayfası açılır; tasarımı orada yaparsınız.</p>'+sizeHtml()));
     if(A.size==='ozel'&&cp&&cp.ht){h+='<div class="dims"><div class="f3 two"><label class="fld">Genişlik (cm)<input type="number" inputmode="numeric" min="10" max="200" data-dim="w" value="'+A.w+'"></label><p class="muted full" id="dimhint" style="font-size:13px;margin:0">Boy, halının uzunluğuna göre kesilir.</p></div></div>'}
     else if(A.size==='ozel'){var kk=cp&&cp.koruk;h+='<div class="dims"><div class="f3'+(kk?'':' two')+'"><label class="fld">En (cm)<input type="number" inputmode="numeric" min="5" max="200" data-dim="w" value="'+A.w+'"></label>'+(kk?'<label class="fld">'+(cp.draw==='kulplu'?'Dip körüğü':'Körük')+' (cm)<input type="number" inputmode="numeric" min="0" data-dim="g" value="'+A.g+'"></label>':'')+'<label class="fld">Boy (cm)<input type="number" inputmode="numeric" min="5" max="300" data-dim="h" value="'+A.h+'"></label><p class="muted full" id="dimhint" style="font-size:13px;margin:0"></p></div>'+(cp&&cp.draw?'<div class="adim"><canvas id="adimc" role="img" aria-label="Ölçü çizimi"></canvas></div>':'')+'</div>';}}
   if(s===4){var cpp=curProd(),mid=cpp&&cpp.draw,kul=mockId()==='kulplu';
@@ -691,7 +701,7 @@ function drawQ(){normA();
   $('#qpanel').innerHTML=h; drawSteps(); drawSide(); if(s===3&&A.size==='ozel'){redrawSize();dimHint()} if(s===9){var tc=$('#tanicv'),tp=curProd();if(tc&&tp&&tp.draw){var dd=tp.std.length?tp.std[Math.floor(tp.std.length/2)][1]:(DEFD[tp.draw]||DEFD.duz);drawTaslak(tc,{tip:tp.draw,w:dd[0],g:tp.koruk?dd[1]:0,h:dd[2],ust:tp.ust,body:'#FFFFFF',handle:find(HANDLE,'Siyah')[1],dims:true,size:[700,700]})}}
   if(s===4){addFonts();renderAst($('#pvc'),true);bindCanvas();drawTip();FONTS.forEach(function(f){ensureFont(f[0],redrawAst)})} if(s===8){addFonts();renderAst($('#pvc'),false,'model');FONTS.forEach(function(f){ensureFont(f[0],function(){renderAst($('#pvc'),false,'model')})})}
 }
-var qs=location.search.match(/[?&]sektor=([a-z]+)/);if(qs){var sk=qs[1]==='kt'?'kuru':qs[1];if(find(SEC,sk)){A.sector=sk;A.step=2;if(SECP[sk]&&SECP[sk].length===1){A.prod=SECP[sk][0];A.step=9}}}
+var qs=location.search.match(/[?&]sektor=([a-z]+)/);if(qs){var sk=qs[1]==='kt'?'kuru':qs[1];if(find(SEC,sk)){A.sector=sk;A.step=2;if(SECP[sk]&&SECP[sk].length===1){A.prod=SECP[sk][0];A.step=3;A.s3=skipCon()?'size':'content'}}}
 (function(){function q(k){var m=location.search.match(new RegExp('[?&]'+k+'=([^&#]+)'));return m?decodeURIComponent(m[1]):null}
   var pid=q('urun')||{atlet:'atlet-poset',elgecme:'el-gecmeli-poset',kulplu:'kulplu-poset'}[q('tip')];var pp=pid&&prodById(pid);
   if(q('renk')&&find(BODY,q('renk')))A.color=q('renk');if(q('kulp')&&find(HANDLE,q('kulp')))A.kulp=q('kulp');
@@ -706,6 +716,7 @@ function s3top(){var top=$('#steptxt');var el=(top&&top.offsetParent?top:$('#ste
 var qp=$('#qpanel');
 qp.addEventListener('click',function(e){
   var t=e.target.closest?e.target.closest('button'):null; if(!t)return;
+  if(t.hasAttribute('data-sg')){A.sgrp=t.getAttribute('data-sg');drawQ();return}
   if(t.hasAttribute('data-s3')){A.s3=t.getAttribute('data-s3');drawQ();s3top();return}
   if(t.hasAttribute('data-k')){var k=t.getAttribute('data-k'),v=t.getAttribute('data-v');
     if(k==='prod'&&A.prod!==v){A.size=null;A._dimsSet=0}if(k==='sector'&&A.sector!==v){A.prod=null;A.size=null;A._dimsSet=0}
