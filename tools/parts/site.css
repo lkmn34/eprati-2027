@@ -1183,3 +1183,18 @@ tr.on .hbar i{background:var(--green)}.hm{display:inline-block;width:56px;text-a
 @media(max-width:900px){.gal .tasarla-cta{display:none}}.pcta{margin-top:6px}
 .pinfo .pcta{display:none}@media(max-width:900px){.pinfo .pcta{display:inline-flex}}.aszg{margin-bottom:6px}
 .viewer:has([data-gp="olcu"]:not([hidden])),.viewer:has([data-gp="renk"]:not([hidden])){padding-bottom:0}
+/* Kargo poşeti: çizim + iki yol (baskısız hemen al / baskılı teklif) */
+.kview{position:relative;padding:52px 12px 12px;box-sizing:border-box;background:radial-gradient(circle at 50% 40%,#fff 0%,#EEF1F6 70%);border:1px solid var(--line);border-radius:24px;aspect-ratio:1/1;max-height:640px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:0 0 16px}
+.kview canvas{width:100%;height:100%;max-width:640px;object-fit:contain}
+.kview .vlabel{position:absolute;top:16px;left:16px;z-index:1}
+#kargo{margin:0 0 18px}#kargo .usize{margin:0 0 16px}#kargo .szgrp{margin-bottom:14px}#kargo .ulab{margin:0 0 10px}
+.kyol{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kopt{border:2px solid var(--line);border-radius:16px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.kopt>b{font-size:15.5px;color:var(--ink)}.kopt p{margin:0;font-size:14px;color:var(--mut);line-height:1.5;flex:1}.kopt p b{color:var(--ink)}
+.kopt .btn{align-self:flex-start;margin-top:4px}.kopt .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.kopt.kbuy{border-color:#BFE0C6;background:#F5FBF6}.kyol.one{grid-template-columns:1fr}
+@media (max-width:640px){.kyol{grid-template-columns:1fr}}
+.ksum{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;background:#F4F6FB;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 18px;font-size:14.5px}
+.ksum a{margin-left:auto;font-weight:600}
+.kwarn{background:#FFF6E0;border:1px solid #F0DDAE;border-radius:12px;padding:10px 14px;margin:10px 0 0;font-size:13.5px;color:#5B4A22}.kwarn a{font-weight:700;color:#1B1D5C}
+.kinfo{font-size:13px;color:var(--mut);margin:8px 0 0}.kinfo a{font-weight:600}

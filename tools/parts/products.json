@@ -517,21 +517,94 @@
    "facts": [
     [
      "Ölçü",
-     "22 × 30 + 5 cm – 45 × 55 + 5 cm"
+     "18 × 27,5 + 5 cm – 45 × 55 + 5 cm"
     ],
     [
      "Kapama",
-     "Yüksek kaliteli kapak bandı"
+     "Yüksek kaliteli kapak bandı (+5 cm)"
     ],
     [
-     "Seçenek",
-     "Fatura cepli / cepsiz"
+     "Çeşit",
+     "Fatura cepli · Fatura cepsiz · Tek tarafı şeffaf"
     ],
     [
-     "Baskı",
-     "Baskısız · 1–3 renk · CMYK"
+     "Baskılı üretim",
+     "En az 40.000 adet; ölçü küçüldükçe artar"
     ]
-   ]
+   ],
+   "kargo": {
+    "types": [
+     [
+      "cepli",
+      "Fatura cepli",
+      "Faturayı koyacağınız cep"
+     ],
+     [
+      "cepsiz",
+      "Fatura cepsiz",
+      "Düz, cepsiz gövde"
+     ],
+     [
+      "seffaf",
+      "Tek tarafı şeffaf",
+      "Ön yüzü şeffaf, cepsiz"
+     ]
+    ],
+    "sizes": [
+     [
+      18,
+      27.5,
+      90000
+     ],
+     [
+      22,
+      30,
+      80000
+     ],
+     [
+      24,
+      30,
+      70000
+     ],
+     [
+      30,
+      38,
+      60000
+     ],
+     [
+      35,
+      45,
+      50000
+     ],
+     [
+      45,
+      55,
+      40000
+     ]
+    ],
+    "links": {
+     "cepli": {
+      "18x27.5": "https://eldora.com.tr/ekonomik-cepli-kargo-poseti-18x2755-cm/",
+      "22x30": "https://eldora.com.tr/fatura-cepli-kargo-poseti-22x305-cm/",
+      "24x30": "https://eldora.com.tr/ekonomik-cepli-kargo-poseti-24x305-cm/",
+      "30x38": "https://eldora.com.tr/ekonomik-cepli-kargo-poseti-30x385-cm/",
+      "35x45": "https://eldora.com.tr/ekonomik-cepli-kargo-poseti-35x455-cm/",
+      "45x55": "https://eldora.com.tr/ekonomik-cepli-kargo-poseti-45x555-cm/"
+     },
+     "cepsiz": {
+      "18x27.5": "https://eldora.com.tr/ekonomik-cepsiz-kargo-poseti/",
+      "22x30": "https://eldora.com.tr/ekonomik-cepsiz-kargo-poseti-22x305-cm/",
+      "24x30": "https://eldora.com.tr/ekonomik-cepsiz-kargo-poseti-24x305-cm/",
+      "30x38": "https://eldora.com.tr/ekonomik-cepsiz-kargo-poseti-30x385-cm/",
+      "35x45": "https://eldora.com.tr/ekonomik-cepsiz-kargo-poseti-35x455-cm/",
+      "45x55": "https://eldora.com.tr/ekonomik-cepsiz-kargo-poseti-45x555-cm/"
+     },
+     "seffaf": {
+      "35x45": "https://eldora.com.tr/tek-tarafi-seffaf-kargo-poseti-35x455-cm/",
+      "45x55": "https://eldora.com.tr/tek-tarafi-seffaf-kargo-poseti-45x55-cm/"
+     }
+    }
+   }
   },
   {
    "id": "rulo-manav-poseti",

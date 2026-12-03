@@ -352,7 +352,7 @@ SSS_GROUPS = [
  ('Sipariş ve teslimat', [
   ('Sipariş süreci nasıl işliyor?', 'İhtiyaç ve ölçüyü belirliyor, tasarım ve baskı talebinizi alıyor, onayınızın ardından üretim ve teslimatı planlıyoruz.'),
   ('Teklif almak için üye olmam gerekiyor mu?', 'Hayır. Teklif formunu doldurmanız yeterli; e-posta adresinizi doğrulamak için tek kullanımlık bir kod göndeririz.'),
-  ('Az adette hazır kargo poşeti alabilir miyim?', f'Evet. Standart ölçülerdeki baskısız kargo poşetlerini e-ticaret mağazamız <a href="{ELDORA}" target="_blank" rel="noopener">Eldora</a> üzerinden kredi kartıyla hemen satın alabilirsiniz.'),
+  ('Az adette hazır kargo poşeti alabilir miyim?', f'Evet. Standart ölçülerdeki baskısız kargo poşetlerini <a href="{ELDORA}" target="_blank" rel="noopener">sitemizden</a> kredi kartıyla hemen satın alabilirsiniz. Baskılı üretim ölçüye göre en az 40.000–90.000 adettir.'),
   ('Minimum sipariş miktarı ve teslim süresi nedir?', 'Ürüne, ölçüye ve baskıya göre değişir; teklifinizde açıkça belirtiriz. ' + ph('Genel bilgi eklenecek'))]),
  ('Gıda ve belgeler', [
   ('Ürünleriniz gıdaya uygun mu?', 'Evet. Gıda ambalajlarımız TR-34-K-282635 kayıt numaralı belgeyle, gıdaya uygun hammaddeden üretilir.'),
@@ -403,5 +403,5 @@ def urunler_html(CATS, PRODS, purl, esc):
   for k, c in CATS.items():
     cards = ''.join(f'<a class="pcard" href="{{{{R}}}}{purl(q)}"><span class="pcic" data-ic="{q["icon"]}"></span><b>{esc(q["name"])}</b><p>{esc(q["use"])}</p>' + ('<em>Gıdaya uygun</em>' if q.get('food') else '') + '<i>İncele →</i></a>' for q in PRODS if q['cat'] == k)
     out += f'<section class="wrap" id="g-{k}" style="padding-bottom:40px;scroll-margin-top:150px"><div class="ugh"><h2>{esc(c["name"])}</h2><a href="{{{{R}}}}urunler/{k}/">Gruba git →</a></div><div class="pgrid">{cards}</div></section>'
-  out += f'''<section class="wrap" style="padding-bottom:72px"><div class="eldora"><div><span class="eyebrow">HEMEN SATIN AL</span><b>Hazır kargo poşeti mi lazım?</b><p>Standart ölçülerdeki baskısız kargo poşetlerini e-ticaret mağazamız Eldora'dan kredi kartıyla hemen sipariş edin.</p></div><a class="btn" href="{ELDORA}" target="_blank" rel="noopener">Eldora'dan satın al ↗</a></div></section>'''
+  out += f'''<section class="wrap" style="padding-bottom:72px"><div class="eldora"><div><span class="eyebrow">HEMEN SATIN AL</span><b>Hazır kargo poşeti mi lazım?</b><p>Standart ölçülerdeki baskısız kargo poşetlerini sitemizden kredi kartıyla hemen sipariş edin.</p></div><a class="btn" href="{ELDORA}" target="_blank" rel="noopener">Hemen satın al ↗</a></div></section>'''
   return out

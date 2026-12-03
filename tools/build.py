@@ -210,7 +210,7 @@ def prod_fill(html, p, R):
   if p['id'] == 'hali-poseti': tags.append(('Net ağırlık', '#E8F3E3', '#1C6A30'))
   facts = p.get('facts') or [['Ölçü', 'Standart ve özel ölçü'], ['Baskı', 'Baskısız · 1–3 renk · CMYK']] + ([['Gıda belgesi', 'TR-34-K-282635']] if p.get('food') else []) + [['Kullanım', p['use'].replace(' için', '')]]
   rel = [q for q in PRODS if q['cat'] == p['cat'] and q['id'] != p['id']]
-  data = {k: p.get(k) for k in ('id', 'name', 'mock', 'icon', 'sizes', 'works', 'koruk', 'draw', 'ust', 'std', 'halitab')}
+  data = {k: p.get(k) for k in ('id', 'name', 'mock', 'icon', 'sizes', 'works', 'koruk', 'draw', 'ust', 'std', 'halitab', 'kargo')}
   rep = {
     '{{P_CATK}}': p['cat'], '{{P_NAME}}': esc(p['name']), '{{P_CAT}}': esc(cat['name']), '{{P_CATSHORT}}': esc(cat['short']), '{{P_DESC}}': esc(p['desc']),
     '{{P_TAGS}}': ''.join(f'<span class="tag" style="background:{bg};color:{fg}">{t}</span>' for t, bg, fg in tags),
@@ -231,7 +231,12 @@ def prod_fill(html, p, R):
   cl = {'kuru-temizleme-poseti': ('kuru', 'Kuru temizlemeciler ve oteller'), 'hali-poseti': ('hali', 'Halı yıkama firmaları')}.get(p['id'])
   html = html.replace('{{P_CLIENTS}}', PG.clients_html(*cl).replace('{{R}}', R) if cl else '')
   if p['id'] == 'kargo-poseti':
-    html = html.replace('<div class="facts">', '<div class="eldmini"><span><b>Hemen satın almak mı istiyorsunuz?</b> Standart ölçülerdeki baskısız kargo poşetleri Eldora mağazamızda, kredi kartıyla.</span><a href="https://www.eldora.com.tr/" target="_blank" rel="noopener">Eldora\'dan al ↗</a></div><div class="facts">', 1)
+    # Kargo poşeti: tasarım yok. Tür + stok ölçü seçilir; baskısız için sitemize (eldora.com.tr), baskılı/yüksek adet için teklif formuna gidilir.
+    for a_, b_ in [('<div class="gtabs"', '<div class="gtabs" hidden'), ('<div class="viewer" id="viewer">', '<div class="kview"><span class="vlabel" id="klabel"></span><canvas id="kcv" role="img" aria-label="Kargo poşeti ölçü çizimi"></canvas></div><div class="viewer" id="viewer" hidden>'),
+                   ('<div class="tasarla-cta">', '<div class="tasarla-cta" hidden>'), ('<div class="usize" id="usize">', '<div class="usize" id="usize" hidden>'),
+                   ('<div id="ucolors">', '<div id="ucolors" hidden>'), ('<a class="btn pcta" data-as', '<a hidden class="btn pcta" data-as')]:
+      html = html.replace(a_, b_, 1)
+    html = html.replace('<div class="facts">', '<div id="kargo"></div><div class="facts">', 1)
   return html.replace('<main id="pg-urun">', '<main id="pg-urun" data-product="' + esc(json.dumps(data, ensure_ascii=False)) + '">', 1)
 
 LANGS = '<div class="langsw"><button type="button" class="langbtn" aria-haspopup="true" aria-expanded="false" aria-label="Dil seçimi"><span class="flag f-tr"></span>TR<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="langmenu" hidden><a href="#" aria-current="true"><span class="flag f-tr"></span>Türkçe</a><a href="#" class="soon" aria-disabled="true"><span class="flag f-en"></span>English <em>yakında</em></a><a href="#" class="soon" aria-disabled="true"><span class="flag f-de"></span>Deutsch <em>yakında</em></a></div></div>'
@@ -282,7 +287,7 @@ def header(R, H, skip):
         <div class="xp"><div class="xcards">
           <a class="xcard pri" href="{R}poset-asistani/"><b>Poşet Asistanı</b><span>Ürününüzü seçin, tanıyın, tasarlayın ve teklif isteyin.</span><i>Başlat →</i></a>
           <a class="xcard" href="https://wa.me/905357183598"><b>WhatsApp'tan yazın</b><span>Bir fotoğraf ya da kısa bir mesaj yeterli; satış ekibimiz dönsün.</span><i>0535 718 35 98 →</i></a>
-          <a class="xcard" href="https://www.eldora.com.tr/" target="_blank" rel="noopener"><b>Hazır kargo poşeti</b><span>Standart ölçülerde baskısız kargo poşetini Eldora mağazamızdan hemen satın alın.</span><i>Eldora'ya git ↗</i></a>
+          <a class="xcard" href="https://www.eldora.com.tr/" target="_blank" rel="noopener"><b>Hazır kargo poşeti</b><span>Standart ölçülerde baskısız kargo poşetini sitemizden hemen satın alın.</span><i>Hemen satın al ↗</i></a>
           <a class="xcard" href="tel:+902126516669"><b>Bizi arayın</b><span>Hafta içi satış ekibimizle doğrudan görüşün.</span><i>0212 651 66 69 →</i></a>
         </div></div></section>
       <section class="xi" data-xi="2"><button type="button" class="xh" aria-expanded="false"><span class="xn">03</span>Eprati'yi tanımak istiyorum<span class="xar">→</span></button>
@@ -306,7 +311,7 @@ def header(R, H, skip):
         </div></div></section>
     </div>
   </div>
-  <div class="xfoot wrap"><a href="{KAT}" target="_blank" rel="noopener">Ürün kataloğu (PDF)</a><a href="https://www.eldora.com.tr/" target="_blank" rel="noopener">Eldora mağaza ↗</a><a href="{R}urunler/">Tüm ürünler</a><a href="{R}kvkk/">KVKK</a><a href="{R}cerez-politikasi/">Çerez politikası</a><span class="xlang"><span class="flag f-tr"></span>TR · <span class="flag f-en"></span>EN · <span class="flag f-de"></span>DE <em class="soon">yakında</em></span></div>
+  <div class="xfoot wrap"><a href="{KAT}" target="_blank" rel="noopener">Ürün kataloğu (PDF)</a><a href="https://www.eldora.com.tr/" target="_blank" rel="noopener">Online mağaza ↗</a><a href="{R}urunler/">Tüm ürünler</a><a href="{R}kvkk/">KVKK</a><a href="{R}cerez-politikasi/">Çerez politikası</a><span class="xlang"><span class="flag f-tr"></span>TR · <span class="flag f-en"></span>EN · <span class="flag f-de"></span>DE <em class="soon">yakında</em></span></div>
 </div>'''
 
 def mbar(R):
@@ -331,7 +336,7 @@ def quick(R, show):
   <div class="qalt"><a href="tel:+902126516669">0212 651 66 69</a><a href="https://wa.me/905357183598">WhatsApp</a></div>
 </div><div class="qbg" data-qclose></div>'''
 
-PJS = json.dumps([[q['name'], purl(q), q['cat'], q['icon'], q['id'], q['draw'], q['koruk'], q['std'], q['ust'], q.get('halitab'), re.split(r'(?<=[.!?])\s', q['desc'], 1)[0], {'d': q['desc'], 'f': q.get('feats', []), 'x': q.get('facts', []), 'z': [[r[1], r[2], (r[4] if len(r) > 4 else 'std')] for r in q.get('sizes', []) if '[' not in r[1]], 'n': q.get('sizenote', ''), 'q': [list(x) for x in q.get('faq', [])][:5], 'img': 'assets/urun/hali-baskisiz.webp' if q['id'] == 'hali-poseti' else ''}] for q in PRODS], ensure_ascii=False)
+PJS = json.dumps([[q['name'], purl(q), q['cat'], q['icon'], q['id'], q['draw'], q['koruk'], q['std'], q['ust'], q.get('halitab'), re.split(r'(?<=[.!?])\s', q['desc'], 1)[0], {'d': q['desc'], 'f': q.get('feats', []), 'x': q.get('facts', []), 'z': [[r[1], r[2], (r[4] if len(r) > 4 else 'std')] for r in q.get('sizes', []) if '[' not in r[1]], 'n': q.get('sizenote', ''), 'q': [list(x) for x in q.get('faq', [])][:5], 'img': 'assets/urun/hali-baskisiz.webp' if q['id'] == 'hali-poseti' else '', 'k': q.get('kargo')}] for q in PRODS], ensure_ascii=False)
 
 def page(p):
   R = p['root']; H = R or './'
