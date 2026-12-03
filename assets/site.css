@@ -1174,3 +1174,10 @@ tr.on .hbar i{background:var(--green)}.hm{display:inline-block;width:56px;text-a
 #szchips button.szic{display:inline-flex;align-items:center;gap:10px;text-align:left;padding:8px 16px 8px 12px;border-radius:16px}
 #szchips button.szic span{display:flex;flex-direction:column;line-height:1.2}#szchips button.szic small{font-weight:500;font-size:12px;color:var(--mut)}
 .opt .oic{display:inline-flex;vertical-align:middle;margin-right:10px}
+/* ölçü kartları (ürün sayfası) */
+.szchips.szgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0}
+.szchips.szgrid button{margin:0;min-height:56px;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;text-align:left;line-height:1.25}
+.szchips.szgrid button i{display:flex;flex:none}.szchips.szgrid button span{display:flex;flex-direction:column;min-width:0}
+.szchips.szgrid button b{font-size:14px;font-weight:700}.szchips.szgrid button small{font-size:12px;font-weight:500;color:var(--mut);margin-top:2px}
+.szchips.szgrid button.on small{color:#2F7A3F}
+@media(max-width:900px){.gal .tasarla-cta{display:none}}.pcta{margin-top:6px}

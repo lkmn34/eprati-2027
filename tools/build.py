@@ -223,6 +223,9 @@ def prod_fill(html, p, R):
   for k, v in rep.items(): html = html.replace(k, v)
   if p['id'] == 'hali-poseti': html = hali_fill(html, R)
   if p['id'] == 'kuru-temizleme-poseti': html = kuru_fill(html)
+  if p['id'] != 'hali-poseti':
+    a = html.find('<section id="olcusec"')
+    if a >= 0: html = html[:a] + html[html.find('</section>', a) + len('</section>'):]
   cl = {'kuru-temizleme-poseti': ('kuru', 'Kuru temizlemeciler ve oteller'), 'hali-poseti': ('hali', 'Halı yıkama firmaları')}.get(p['id'])
   html = html.replace('{{P_CLIENTS}}', PG.clients_html(*cl).replace('{{R}}', R) if cl else '')
   if p['id'] == 'kargo-poseti':

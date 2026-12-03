@@ -23,8 +23,8 @@
         <div class="gp" data-gp="is" hidden><div class="car" id="ucar"></div></div>
       </div>
       <div class="tasarla-cta">
-        <div><b>Yazılarınızı ekleyin, yerini ayarlayın</b><span>Firma adı, telefon, adres, yazı tipi ve renkleri tasarım aracında.</span></div>
-        <a class="btn" id="utasarla" data-as href="{{R}}poset-asistani/">Bu poşeti tasarla →</a>
+        <div><b>Sıradaki adım: tasarım ve teklif</b><span>Seçtiğiniz ölçü ve renkle tasarım ekranı açılır; logonuzu ve yazılarınızı ekleyip teklif isteyin.</span></div>
+        <a class="btn" id="utasarla" data-as href="{{R}}poset-asistani/">Tasarla ve teklif al →</a>
       </div>
       {{NOTICE}}
     </div>
@@ -38,6 +38,7 @@
         <div class="szchips" id="szchips" role="group" aria-label="Ölçü seçimi"></div>
         <div class="udims" id="udims" hidden></div>
       </div>
+      <div class="utak" id="utak" hidden><p class="ulab">Takviye: <b id="takname"></b></p><div class="szgrp" role="group" aria-label="Takviye"><button type="button" data-tak="0">Yok</button><button type="button" data-tak="1">Var</button></div><p class="muted" style="font-size:13px;margin:6px 0 0">Takviye, tutma yerini güçlendiren ek kattır; genelde şeffaf beyazdır.</p></div>
       <div id="ucolors">
       <p style="font-weight:600;font-size:14px;margin:0 0 10px">Poşet rengi: <span class="muted" id="cname"></span></p>
       <div class="pcolors" id="dots"></div>
@@ -48,7 +49,7 @@
       <p class="dtip" id="utip" aria-live="polite" style="min-height:0;margin:4px 0 14px"></p>
       </div>
       <div class="facts">{{P_FACTS}}</div>
-      <a class="btn" data-as href="{{R}}poset-asistani/" style="margin:0 10px 10px 0">Tasarla ve teklif al</a><a class="btn ghost" href="https://wa.me/905357183598">WhatsApp'tan sor</a>
+      <a class="btn pcta" data-as href="{{R}}poset-asistani/">Tasarla ve teklif al →</a>
     </div>
   </section>
 
@@ -63,28 +64,6 @@
     </div>
   </section>
 
-  <section class="wrap" id="teklif" style="padding-top:64px;padding-bottom:40px">
-    <div class="qwrap">
-      <div class="qform qcta">
-        <span class="eyebrow">SON ADIM</span>
-        <h2 style="font-size:30px;margin:6px 0 8px">Tasarlayın ve teklif alın</h2>
-        <p class="muted" style="margin:0 0 20px;max-width:52ch">Seçimleriniz Poşet Asistanı'na taşınır. Logonuzu ve yazılarınızı ekleyin, bilgilerinizi girin; teklifiniz satış ekibimize ulaşsın. Üyelik gerekmez.</p>
-        <ol class="qcsteps"><li><b>Tasarla</b><span>Logo, firma adı, telefon</span></li><li><b>İletişim</b><span>Ad, firma, e-posta</span></li><li><b>Teklif</b><span>Satış ekibimiz size döner</span></li></ol>
-        <a class="btn" data-as href="{{R}}poset-asistani/" style="margin-top:22px">Tasarla ve teklif al →</a>
-      </div>
-      <aside class="qside">
-        <div style="background:var(--dark);color:#fff;border-radius:20px;padding:24px;margin-bottom:12px">
-          <span class="eyebrow" style="color:#8CC47A">TALEBİNİZİN ÖZETİ</span>
-          <ul style="list-style:none;margin:14px 0 0;padding:0;font-size:14px" id="psum"></ul>
-        </div>
-        <div class="card" style="font-size:14px">
-          <b style="font-size:15px">Formla uğraşmak istemiyor musunuz?</b>
-          <p class="muted" style="margin:6px 0 12px">Bizi arayın ya da WhatsApp'tan bir fotoğraf gönderin, gerisini biz halledelim.</p>
-          <a href="tel:02126516669" style="font-weight:600">0212 651 66 69</a> · <a href="https://wa.me/905357183598" style="font-weight:600">WhatsApp</a>
-        </div>
-      </aside>
-    </div>
-  </section>
 
   {{P_FAQ}}
   {{P_CLIENTS}}
