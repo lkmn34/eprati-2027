@@ -509,10 +509,7 @@
    "desc": "E-ticaret yapan ve ürünlerini kargoyla gönderen işletmeler için üretilir. Yüksek kaliteli kapak bandı sayesinde poşet bantla kapatıldıktan sonra yırtılmadan açılamaz; ürünleriniz müşterinize güvenle ulaşır.",
    "use": "E-ticaret ve kargo gönderileri için",
    "feats": [
-    "Fatura cepli veya cepsiz",
-    "El geçmeli seçenek",
-    "Gönderici ve alıcı bilgisi baskılı seçenek",
-    "İsteğe bağlı tek tarafı şeffaf"
+    "Fatura cepli, cepsiz veya tek tarafı şeffaf, diğer tarafı siyah kargo poşeti"
    ],
    "facts": [
     [
@@ -520,8 +517,8 @@
      "18 × 27,5 + 5 cm – 45 × 55 + 5 cm"
     ],
     [
-     "Kapama",
-     "Yüksek kaliteli kapak bandı (+5 cm)"
+     "Yapışkan kısım",
+     "+5 cm, yüksek kaliteli bant"
     ],
     [
      "Çeşit",
@@ -604,7 +601,39 @@
       "45x55": "https://eldora.com.tr/tek-tarafi-seffaf-kargo-poseti-45x55-cm/"
      }
     }
-   }
+   },
+   "rel": [
+    "opp-cpp-bantli-torba",
+    "fatura-cebi"
+   ],
+   "relt": "E-ticaret ürünlerinde diğer ürünler"
+  },
+  {
+   "id": "fatura-cebi",
+   "cat": "magaza-ambalajlari",
+   "name": "Fatura Cebi",
+   "icon": "fcebi",
+   "desc": "Fatura ve gönderi belgelerini paketin dışında korumak için kullanılan şeffaf, yapışkanlı cep. Belge görünür kalır, taşıma sırasında kaybolmaz.",
+   "use": "Kargo gönderilerinde fatura ve belge için",
+   "feats": [
+    "Şeffaf, belge dışarıdan okunur",
+    "Yapışkanlı arka yüz, pakete yapışır"
+   ],
+   "facts": [
+    [
+     "Ölçü",
+     "[Fatura cebi ölçüleri eklenecek]"
+    ],
+    [
+     "Kullanım",
+     "Kargo paketleri"
+    ]
+   ],
+   "rel": [
+    "kargo-poseti",
+    "opp-cpp-bantli-torba"
+   ],
+   "relt": "E-ticaret ürünlerinde diğer ürünler"
   },
   {
    "id": "rulo-manav-poseti",

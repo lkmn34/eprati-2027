@@ -23,7 +23,7 @@ def purl(p): return f"urunler/{p['cat']}/{p['id']}/"
 # --- ölçü / çizim bilgisi (ürün sayfası ve asistan ortak kullanır) ---
 import re
 KORUKLU = {'atlet-poset', 'kulplu-poset'}            # körük yalnızca atlet ve kulplu poşette
-CIZIMSIZ = {'plast-kagit', 'opp-film-bobin', 'film-bobin', 'hali-poseti'}  # düz poşet taslağı anlamsız olanlar
+CIZIMSIZ = {'fatura-cebi', 'plast-kagit', 'opp-film-bobin', 'film-bobin', 'hali-poseti'}  # düz poşet taslağı anlamsız olanlar
 UST = {'kargo-poseti': 'bant', 'bantli-torba': 'bant', 'opp-cpp-bantli-torba': 'bant',
        'kilitli-torba': 'kilit', 'fermuarli-kilitli-torba': 'kilit'}
 def parse_dims(pid, label):
@@ -209,10 +209,10 @@ def prod_fill(html, p, R):
   tags += [('Özel ölçü', '#E6EAF7', '#2B3787'), ('Baskılı yapılabilir', '#F3EFE6', '#6A4B12')]
   if p['id'] == 'hali-poseti': tags.append(('Net ağırlık', '#E8F3E3', '#1C6A30'))
   facts = p.get('facts') or [['Ölçü', 'Standart ve özel ölçü'], ['Baskı', 'Baskısız · 1–3 renk · CMYK']] + ([['Gıda belgesi', 'TR-34-K-282635']] if p.get('food') else []) + [['Kullanım', p['use'].replace(' için', '')]]
-  rel = [q for q in PRODS if q['cat'] == p['cat'] and q['id'] != p['id']]
+  rel = [q for r_ in p['rel'] for q in PRODS if q['id'] == r_] if p.get('rel') else [q for q in PRODS if q['cat'] == p['cat'] and q['id'] != p['id']]
   data = {k: p.get(k) for k in ('id', 'name', 'mock', 'icon', 'sizes', 'works', 'koruk', 'draw', 'ust', 'std', 'halitab', 'kargo')}
   rep = {
-    '{{P_CATK}}': p['cat'], '{{P_NAME}}': esc(p['name']), '{{P_CAT}}': esc(cat['name']), '{{P_CATSHORT}}': esc(cat['short']), '{{P_DESC}}': esc(p['desc']),
+    '{{P_CATK}}': p['cat'], '{{P_NAME}}': esc(p['name']), '{{P_CAT}}': esc(cat['name']), '{{P_CATSHORT}}': esc(cat['short']), '{{P_RELT}}': esc(p.get('relt') or cat['short'] + ' ambalajlarında diğer ürünler'), '{{P_DESC}}': esc(p['desc']),
     '{{P_TAGS}}': ''.join(f'<span class="tag" style="background:{bg};color:{fg}">{t}</span>' for t, bg, fg in tags),
     '{{P_FACTS}}': ''.join(f'<div><span>{esc(k)}</span><b>{esc(v)}</b></div>' for k, v in facts),
     '{{P_FEATS}}': ('<ul class="feats">' + ''.join(f'<li>{esc(x)}</li>' for x in p.get('feats', [])) + '</ul>') if p.get('feats') else '',
@@ -338,6 +338,16 @@ def quick(R, show):
 
 PJS = json.dumps([[q['name'], purl(q), q['cat'], q['icon'], q['id'], q['draw'], q['koruk'], q['std'], q['ust'], q.get('halitab'), re.split(r'(?<=[.!?])\s', q['desc'], 1)[0], {'d': q['desc'], 'f': q.get('feats', []), 'x': q.get('facts', []), 'z': [[r[1], r[2], (r[4] if len(r) > 4 else 'std')] for r in q.get('sizes', []) if '[' not in r[1]], 'n': q.get('sizenote', ''), 'q': [list(x) for x in q.get('faq', [])][:5], 'img': 'assets/urun/hali-baskisiz.webp' if q['id'] == 'hali-poseti' else '', 'k': q.get('kargo')}] for q in PRODS], ensure_ascii=False)
 
+def nbsp_fix(html):
+  """Ölçü ve birimler satır sonunda bölünmesin: '5 cm', '+ 5', '45 × 55' bitişik kalır (yalnız görünen metinde; script/style hariç)."""
+  def txt(m):
+    s_ = m.group(1)
+    s_ = re.sub(r'(\d) (cm|mm|kg|gr|adet|mikron|m)(?=[^\wçğıöşü]|$)', '\\1\u00a0\\2', s_)
+    s_ = re.sub(r'(\d|\)) ([+×x]) (?=\d)', '\\1\u00a0\\2\u00a0', s_)
+    return '>' + s_ + '<'
+  parts = re.split(r'(<script\b.*?</script>|<style\b.*?</style>)', html, flags=re.S)
+  return ''.join(p_ if p_.startswith(('<script', '<style')) else re.sub(r'>([^<]+)<', txt, p_) for p_ in parts)
+
 def page(p):
   R = p['root']; H = R or './'
   canon = BASE + p['url']
@@ -390,7 +400,7 @@ open(os.path.join(ROOT, 'assets', 'site.css'), 'w', encoding='utf-8').write(part
 open(os.path.join(ROOT, 'assets', 'app.js'), 'w', encoding='utf-8').write(part('app.js').replace('__REFS__', json.dumps(PG.REFG['genel'], ensure_ascii=False)))
 for p in PAGES:
   out = os.path.join(ROOT, p['path']); os.makedirs(os.path.dirname(out) or ROOT, exist_ok=True)
-  open(out, 'w', encoding='utf-8').write(page(p))
+  open(out, 'w', encoding='utf-8').write(nbsp_fix(page(p)))
 today = datetime.date.today().isoformat()
 SMAP = os.path.join(ROOT, 'sitemap.xml')
 if PROTOTIP:
