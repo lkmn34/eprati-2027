@@ -947,6 +947,8 @@ if(HT)pu.addEventListener('click',function(e){var t=e.target.closest?e.target.cl
   if(t.hasAttribute('data-hp')){U.print=t.getAttribute('data-hp');drawBag();drawForm();return}
   var i=+(t.getAttribute('data-hu')||t.getAttribute('data-ht'));if(i>=0){setStd(i);drawBag();drawForm()}});
 drawBag();drawTable();drawForm();
+/* Açılışta seçili ölçü poşet üzerinde görünsün: ölçü görseli sekmesiyle başla */
+if(!HT&&document.querySelector('[data-gt="olcu"]')&&dimsOk(U,PR.koruk))setTab('olcu');
 
 /* ---- Kuru temizleme: çizimli ölçü rehberi ---- */
 if($('#kgfig')){
