@@ -23,8 +23,8 @@ def purl(p): return f"urunler/{p['cat']}/{p['id']}/"
 # --- ölçü / çizim bilgisi (ürün sayfası ve asistan ortak kullanır) ---
 import re
 KORUKLU = {'atlet-poset', 'kulplu-poset'}            # körük yalnızca atlet ve kulplu poşette
-CIZIMSIZ = {'fatura-cebi', 'plast-kagit', 'opp-film-bobin', 'film-bobin', 'hali-poseti'}  # düz poşet taslağı anlamsız olanlar
-UST = {'kargo-poseti': 'bant', 'bantli-torba': 'bant', 'opp-cpp-bantli-torba': 'bant',
+CIZIMSIZ = {'plast-kagit', 'opp-film-bobin', 'film-bobin', 'hali-poseti'}  # düz poşet taslağı anlamsız olanlar
+UST = {'kargo-poseti': 'bant', 'bantli-torba': 'bant', 'opp-cpp-bantli-torba': 'bant5',
        'kilitli-torba': 'kilit', 'fermuarli-kilitli-torba': 'kilit'}
 def parse_dims(pid, label):
     """Ölçü metninden [en, körük, boy] çıkarır; emin olunamıyorsa None (uydurma yok)."""
@@ -206,7 +206,7 @@ def prod_fill(html, p, R):
   cat = CATS[p['cat']]
   tags = []
   if p.get('food'): tags.append(('Gıdaya uygun', '#E8F3E3', '#1C6A30'))
-  tags += [('Özel ölçü', '#E6EAF7', '#2B3787'), ('Baskılı yapılabilir', '#F3EFE6', '#6A4B12')]
+  if not (p.get('kargo') and not p['kargo'].get('print')): tags += [('Özel ölçü', '#E6EAF7', '#2B3787'), ('Baskılı yapılabilir', '#F3EFE6', '#6A4B12')]
   if p['id'] == 'hali-poseti': tags.append(('Net ağırlık', '#E8F3E3', '#1C6A30'))
   facts = p.get('facts') or [['Ölçü', 'Standart ve özel ölçü'], ['Baskı', 'Baskısız · 1–3 renk · CMYK']] + ([['Gıda belgesi', 'TR-34-K-282635']] if p.get('food') else []) + [['Kullanım', p['use'].replace(' için', '')]]
   rel = [q for r_ in p['rel'] for q in PRODS if q['id'] == r_] if p.get('rel') else [q for q in PRODS if q['cat'] == p['cat'] and q['id'] != p['id']]
@@ -230,7 +230,7 @@ def prod_fill(html, p, R):
     if a >= 0: html = html[:a] + html[html.find('</section>', a) + len('</section>'):]
   cl = {'kuru-temizleme-poseti': ('kuru', 'Kuru temizlemeciler ve oteller'), 'hali-poseti': ('hali', 'Halı yıkama firmaları')}.get(p['id'])
   html = html.replace('{{P_CLIENTS}}', PG.clients_html(*cl).replace('{{R}}', R) if cl else '')
-  if p['id'] == 'kargo-poseti':
+  if p.get('kargo'):
     # Kargo poşeti: tasarım yok. Tür + stok ölçü seçilir; baskısız için sitemize (eldora.com.tr), baskılı/yüksek adet için teklif formuna gidilir.
     for a_, b_ in [('<div class="gtabs"', '<div class="gtabs" hidden'), ('<div class="viewer" id="viewer">', '<div class="kview"><span class="vlabel" id="klabel"></span><canvas id="kcv" role="img" aria-label="Kargo poşeti ölçü çizimi"></canvas></div><div class="viewer" id="viewer" hidden>'),
                    ('<div class="tasarla-cta">', '<div class="tasarla-cta" hidden>'), ('<div class="usize" id="usize">', '<div class="usize" id="usize" hidden>'),
@@ -336,7 +336,7 @@ def quick(R, show):
   <div class="qalt"><a href="tel:+902126516669">0212 651 66 69</a><a href="https://wa.me/905357183598">WhatsApp</a></div>
 </div><div class="qbg" data-qclose></div>'''
 
-PJS = json.dumps([[q['name'], purl(q), q['cat'], q['icon'], q['id'], q['draw'], q['koruk'], q['std'], q['ust'], q.get('halitab'), re.split(r'(?<=[.!?])\s', q['desc'], 1)[0], {'d': q['desc'], 'f': q.get('feats', []), 'x': q.get('facts', []), 'z': [[r[1], r[2], (r[4] if len(r) > 4 else 'std')] for r in q.get('sizes', []) if '[' not in r[1]], 'n': q.get('sizenote', ''), 'q': [list(x) for x in q.get('faq', [])][:5], 'img': 'assets/urun/hali-baskisiz.webp' if q['id'] == 'hali-poseti' else '', 'k': q.get('kargo')}] for q in PRODS], ensure_ascii=False)
+PJS = json.dumps([[q['name'], purl(q), q['cat'], q['icon'], q['id'], q['draw'], q['koruk'], q['std'], q['ust'], q.get('halitab'), re.split(r'(?<=[.!?])\s', q['desc'], 1)[0], {'d': q['desc'], 'f': q.get('feats', []), 'x': q.get('facts', []), 'z': [[r[1], r[2], (r[4] if len(r) > 4 else 'std')] for r in q.get('sizes', []) if '[' not in r[1]], 'n': q.get('sizenote', ''), 'q': [list(x) for x in q.get('faq', [])][:5], 'img': 'assets/urun/hali-baskisiz.webp' if q['id'] == 'hali-poseti' else '', 'k': q.get('kargo'), 'm': q.get('minq')}] for q in PRODS], ensure_ascii=False)
 
 def nbsp_fix(html):
   """Ölçü ve birimler satır sonunda bölünmesin: '5 cm', '+ 5', '45 × 55' bitişik kalır (yalnız görünen metinde; script/style hariç)."""

@@ -600,7 +600,11 @@
       "35x45": "https://eldora.com.tr/tek-tarafi-seffaf-kargo-poseti-35x455-cm/",
       "45x55": "https://eldora.com.tr/tek-tarafi-seffaf-kargo-poseti-45x55-cm/"
      }
-    }
+    },
+    "kind": "kargo",
+    "flap": true,
+    "print": true,
+    "custom": true
    },
    "rel": [
     "opp-cpp-bantli-torba",
@@ -621,8 +625,8 @@
    ],
    "facts": [
     [
-     "Ölçü",
-     "[Fatura cebi ölçüleri eklenecek]"
+     "Ölçü (en × boy)",
+     "18 × 14 cm · 26 × 17 cm · 26 × 19 cm"
     ],
     [
      "Kullanım",
@@ -633,7 +637,44 @@
     "kargo-poseti",
     "opp-cpp-bantli-torba"
    ],
-   "relt": "E-ticaret ürünlerinde diğer ürünler"
+   "relt": "E-ticaret ürünlerinde diğer ürünler",
+   "kargo": {
+    "kind": "fcebi",
+    "flap": false,
+    "print": false,
+    "custom": false,
+    "types": [
+     [
+      "std",
+      "Fatura cebi",
+      ""
+     ]
+    ],
+    "sizes": [
+     [
+      18,
+      14,
+      0
+     ],
+     [
+      26,
+      17,
+      0
+     ],
+     [
+      26,
+      19,
+      0
+     ]
+    ],
+    "links": {
+     "std": {
+      "18x14": "https://eldora.com.tr/fatura-cebi-18x14/",
+      "26x17": "https://eldora.com.tr/fatura-cebi-26x14-cm/",
+      "26x19": "https://eldora.com.tr/fatura-cebi-26x19-cm/"
+     }
+    }
+   }
   },
   {
    "id": "rulo-manav-poseti",
@@ -1058,6 +1099,25 @@
     "Bantlı kapama",
     "Şeffaf ve parlak",
     "Raf sergisine uygun"
+   ],
+   "minq": 40000,
+   "facts": [
+    [
+     "Ölçü",
+     "Özel ölçü (standart ölçü yok)"
+    ],
+    [
+     "Yapışkan kısım",
+     "+5 cm"
+    ],
+    [
+     "En az teklif",
+     "40.000 adet"
+    ],
+    [
+     "Baskı",
+     "Baskısız · 1–3 renk · CMYK"
+    ]
    ]
   },
   {
