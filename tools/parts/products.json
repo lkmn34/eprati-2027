@@ -626,7 +626,7 @@
    "facts": [
     [
      "Ölçü (en × boy)",
-     "18 × 14 cm · 26 × 17 cm · 26 × 19 cm"
+     "18 × 14 cm · 26 × 14 cm · 26 × 19 cm"
     ],
     [
      "Kullanım",
@@ -658,7 +658,7 @@
      ],
      [
       26,
-      17,
+      14,
       0
      ],
      [
@@ -670,8 +670,8 @@
     "links": {
      "std": {
       "18x14": "https://eldora.com.tr/fatura-cebi-18x14/",
-      "26x17": "https://eldora.com.tr/fatura-cebi-26x14-cm/",
-      "26x19": "https://eldora.com.tr/fatura-cebi-26x19-cm/"
+      "26x19": "https://eldora.com.tr/fatura-cebi-26x19-cm/",
+      "26x14": "https://eldora.com.tr/fatura-cebi-26x14-cm/"
      }
     }
    }
@@ -767,27 +767,30 @@
    "desc": "Mont, ceket, pantolon, gelinlik ve gömlek gibi askılı tekstil ürünlerini taşınma sırasında toz, kir ve dış etkenlerden korur. Kullanım ihtiyacına göre şeffaf LDPE ya da hışır HDPE hammaddeden üretilir.",
    "use": "Kuru temizleme ve terziler için",
    "feats": [
-    "Düz askı delikli veya omuzluklu askı delikli",
-    "Perforeli (çek-kopar) rulo",
-    "Poşet kesim makinelerine uygun makine rulosu",
-    "LDPE (şeffaf) veya HDPE (hışır)"
+    "Çek-kopar (perforeli) rulo veya makine rulosu",
+    "Düz ya da omuzluklu askı delikli",
+    "Şeffaf LDPE veya hışır HDPE"
    ],
    "facts": [
     [
+     "Satış şekli",
+     "Çek-kopar rulo · Makine rulosu"
+    ],
+    [
      "Standart ölçü",
-     "60 cm genişlik, 90–180 cm boy"
+     "60 × 90 / 120 / 150 / 180 cm · 60 cm makine rulosu"
     ],
     [
      "Hammadde",
      "LDPE şeffaf · HDPE hışır"
     ],
     [
-     "Tür",
-     "Askı delikli · perforeli · makine rulosu"
+     "Zemin rengi",
+     "Şeffaf · Beyaz · Diğer"
     ],
     [
      "Baskı",
-     "Baskısız · 1–3 renk · CMYK"
+     "Baskısız · 1–3 renk · CMYK · Fotoğraf"
     ]
    ],
    "sizes": [
@@ -822,7 +825,59 @@
      null
     ]
    ],
-   "sizenote": "Kilogram başına adetler yaklaşıktır. Şeffaf poşet LDPE, hafif buzlu görünümlü hışır poşet HDPE hammaddeden üretilir. Minimum sipariş miktarı ölçü, hammadde ve baskıya göre değişir. Özel ölçü üretilir."
+   "sizenote": "Kilogram başına adetler yaklaşıktır. Şeffaf poşet LDPE, hafif buzlu görünümlü hışır poşet HDPE hammaddeden üretilir. Minimum sipariş miktarı ölçü, hammadde ve baskıya göre değişir. Özel ölçü üretilir.",
+   "kpk": {
+    "60 × 90 cm": [
+     "50",
+     "65–66"
+    ],
+    "60 × 120 cm": [
+     "36–37",
+     "48–49"
+    ],
+    "60 × 150 cm": [
+     "28–29",
+     "38–39"
+    ],
+    "60 × 180 cm": [
+     "23–24",
+     "32–33"
+    ]
+   },
+   "faq": [
+    [
+     "Kuru temizleme poşeti ne işe yarar?",
+     "Askıdaki mont, ceket, pantolon, gelinlik ve gömlek gibi giysileri müşteriye teslim edilene kadar toz, kir ve dış etkenlerden korur."
+    ],
+    [
+     "Hangi hammaddelerden üretiliyor?",
+     "Şeffaf görünüm için LDPE, hafif buzlu ve hışırtılı yapı için HDPE kullanılır. Seçim, kullanım amacınıza göre yapılır."
+    ],
+    [
+     "Çek-kopar ile makine rulosu arasındaki fark nedir?",
+     "Çek-kopar rulo perforelidir; poşetler rulodan tek tek koparılır. Makine rulosu perforesizdir; poşet kesim makinesinde istediğiniz boyda kesilen sonsuz bir rulodur."
+    ],
+    [
+     "Standart ölçüler nelerdir?",
+     "Çek-kopar için 60 × 90, 60 × 120, 60 × 150 ve 60 × 180 cm; makine rulosu için 60 cm genişlik. Teklif formunda farklı en, boy ve körük ölçüsü de isteyebilirsiniz."
+    ],
+    [
+     "Askı delikli poşet var mı?",
+     "Evet. Giysiler taşıma ve saklama sırasında askıda kalabilsin diye düz veya omuzluklu askı delikli üretilir."
+    ],
+    [
+     "Bir kilogramda kaç adet poşet çıkar?",
+     "Yaklaşık olarak 60 × 90 cm'de şeffaf 50, hışır 65–66; 60 × 120 cm'de 36–37 ve 48–49; 60 × 150 cm'de 28–29 ve 38–39; 60 × 180 cm'de 23–24 ve 32–33 adet."
+    ],
+    [
+     "Baskı yapılabiliyor mu?",
+     "Evet. Baskısız, 1–3 renk, CMYK ve fotoğraf baskı seçenekleriyle logonuz veya özel tasarımınız basılabilir."
+    ],
+    [
+     "En az sipariş miktarı nedir?",
+     "Ölçü, hammadde ve baskıya göre değişir. Teklif formunu doldurun ya da satis@eprati.com adresine yazın."
+    ]
+   ]
   },
   {
    "id": "hali-poseti",

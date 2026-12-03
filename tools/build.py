@@ -210,7 +210,7 @@ def prod_fill(html, p, R):
   if p['id'] == 'hali-poseti': tags.append(('Net ağırlık', '#E8F3E3', '#1C6A30'))
   facts = p.get('facts') or [['Ölçü', 'Standart ve özel ölçü'], ['Baskı', 'Baskısız · 1–3 renk · CMYK']] + ([['Gıda belgesi', 'TR-34-K-282635']] if p.get('food') else []) + [['Kullanım', p['use'].replace(' için', '')]]
   rel = [q for r_ in p['rel'] for q in PRODS if q['id'] == r_] if p.get('rel') else [q for q in PRODS if q['cat'] == p['cat'] and q['id'] != p['id']]
-  data = {k: p.get(k) for k in ('id', 'name', 'mock', 'icon', 'sizes', 'works', 'koruk', 'draw', 'ust', 'std', 'halitab', 'kargo')}
+  data = {k: p.get(k) for k in ('id', 'name', 'mock', 'icon', 'sizes', 'works', 'koruk', 'draw', 'ust', 'std', 'halitab', 'kargo', 'kpk')}
   rep = {
     '{{P_CATK}}': p['cat'], '{{P_NAME}}': esc(p['name']), '{{P_CAT}}': esc(cat['name']), '{{P_CATSHORT}}': esc(cat['short']), '{{P_RELT}}': esc(p.get('relt') or cat['short'] + ' ambalajlarında diğer ürünler'), '{{P_DESC}}': esc(p['desc']),
     '{{P_TAGS}}': ''.join(f'<span class="tag" style="background:{bg};color:{fg}">{t}</span>' for t, bg, fg in tags),
