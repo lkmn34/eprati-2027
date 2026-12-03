@@ -136,7 +136,7 @@ def faq_html(p):
   qs = ''.join(f'<details class="qa"><summary>{esc(q)}<span aria-hidden="true"></span></summary><div>{esc(a)}</div></details>' for q, a in p['faq'])
   return f'''<section class="wrap pfaq" id="sss" style="padding-bottom:56px"><div class="pfaqin">
     <div><span class="eyebrow">SIKÇA SORULAN SORULAR</span><h2 style="font-size:30px;margin:6px 0 10px">{esc(p['name'])} hakkında</h2>
-    <p class="muted" style="margin:0">Cevabını bulamadığınız soruyu WhatsApp'tan sorabilirsiniz.</p></div>
+    <p class="muted" style="margin:0">Cevabını bulamadığınız soruyu teklif formuna yazın; satış ekibimiz yanıtlasın.</p></div>
     <div class="doc">{qs}</div></div></section>'''
 
 HALI_TYPES = [('yok', 'Baskısız', 'Stoktan, hemen teslim', 'hali-baskisiz.webp'),
