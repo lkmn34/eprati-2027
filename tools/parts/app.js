@@ -39,7 +39,7 @@ function drawMock(cv,id,body,handle,logo){
    tip: atlet | elgecme | kulplu | duz ;  w=en, g=körük (atlet: yan, kulplu: dip), h=boy (cm)
    Döner: {s: px/cm, ar: baskı alanı (px), path: gövde yolu} — baskı katmanı ayrıca çizilir. */
 var KORUK={atlet:1,kulplu:1};
-function dimsLabel(tip,w,g,h){if(tip==='atlet')return w+'+'+g+'+'+g+' × '+h+' cm';if(tip==='kulplu'&&g>0)return w+' × '+h+' × '+g+' cm';return w+' × '+h+' cm'}
+function dimsLabel(tip,w,g,h){if(tip==='atlet'||(tip==='duz'&&g>0))return w+'+'+g+'+'+g+' × '+h+' cm';if(tip==='kulplu'&&g>0)return w+' × '+h+' × '+g+' cm';return w+' × '+h+' cm'}
 /* ---- Kargo poşeti: ortak yardımcılar (ürün sayfası + teklif formu) ---- */
 function kNum(n){return String(n).replace('.',',')}
 function kKey(w,h){return w+'x'+h}
@@ -153,7 +153,7 @@ function rrect(x,X,Y,W,H,r){r=Math.min(r,W/2,H/2);x.moveTo(X+r,Y);x.arcTo(X+W,Y,
 function drawTaslak(cv,opt){
   var CW=(opt.size||[900,900])[0],CH=(opt.size||[900,900])[1];if(cv.width!==CW||cv.height!==CH){cv.width=CW;cv.height=CH}
   var x=cv.getContext('2d'),w=Math.max(1,opt.w),h=Math.max(1,opt.h),g=Math.max(0,opt.g||0),o=tGeom(opt.tip,w,g,opt.ust==='bant5'?h+5:h,opt.ust);
-  var FS=Math.max(16,CW/27),pl=opt.dims?FS*1.5:30,pr=opt.dims?FS*3.6:30,pt=30,pb=opt.dims?FS*(o.KG>0?6.1:(o.G>0||(opt.tip==='kulplu'&&g>0))?4.9:3.4):30;
+  var FS=Math.max(16,CW/27),pl=opt.dims?FS*1.5:30,pr=opt.dims?FS*3.6:30,pt=30,pb=opt.dims?FS*(o.KG>0?6.1:(o.G>0||((opt.tip==='kulplu'||opt.tip==='duz')&&g>0))?4.9:3.4):30;
   var s=Math.min((CW-pl-pr)/o.T,(CH-pt-pb)/o.Ht),ox=pl+((CW-pl-pr)-o.T*s)/2,oy=pt+((CH-pt-pb)-o.Ht*s)/2;
   var body=opt.body||'#FFFFFF',dark=hexL(body)<.25,wh=hexL(body)>.97,ink='#191B45',lw=Math.max(2,CW/360);
   x.clearRect(0,0,CW,CH);x.save();x.lineJoin='round';x.lineCap='round';
@@ -191,7 +191,7 @@ function drawTaslak(cv,opt){
     if(o.KG>0){var by2=by+fs*2.6;arw(ox,by2,ox+o.KG*s,by2);arw(ox+(o.T-o.KG)*s,by2,ox+o.T*s,by2);x.font='600 '+(fs*.85)+'px Inter,Arial,sans-serif';x.fillText('Körük '+g,ox+o.KG*s/2,by2+fs*1.1);x.fillText('Körük '+g,ox+(o.T-o.KG/2)*s,by2+fs*1.1);x.font='700 '+fs+'px Inter,Arial,sans-serif'}
     if(o.G>0){arw(ox,by,ox+o.G*s,by);arw(ox+(o.T-o.G)*s,by,ox+o.T*s,by);x.fillText('Körük '+g,ox+o.G*s/2,by+fs*2.5);x.fillText(String(g),ox+(o.T-o.G/2)*s,by+fs*2.5)}
     var f5=opt.ust==='bant5'&&o.flap,t0=f5?o.flap:(o.top||0),rx=ox+o.T*s+fs*1.6;arw(rx,oy+t0*s,rx,oy+o.Ht*s);if(f5){var lx5=ox-fs*.9;arw(lx5,oy,lx5,oy+o.flap*s);x.textAlign='right';x.fillText('+5 cm',lx5-fs*.4,oy+o.flap*s/2);x.textAlign='center'}x.save();x.translate(rx+fs*1.2,oy+(t0+o.Ht)*s/2);x.rotate(-Math.PI/2);x.fillText('Boy '+h+' cm',0,0);x.restore();
-    if(opt.tip==='kulplu'&&g>0){x.font='600 '+(fs*.85)+'px Inter,Arial,sans-serif';x.fillText('Dip körüğü '+g+' cm',ox+o.T*s/2,by+fs*2.6)}}
+    if(opt.tip==='kulplu'&&g>0){x.font='600 '+(fs*.85)+'px Inter,Arial,sans-serif';x.fillText('Dip körüğü '+g+' cm',ox+o.T*s/2,by+fs*2.6)}if(opt.tip==='duz'&&g>0){x.font='600 '+(fs*.85)+'px Inter,Arial,sans-serif';x.fillText('Yan körükler '+g+' + '+g+' cm',ox+o.T*s/2,by+fs*2.6)}}
   x.restore();
   return {s:s,ar:ar,pr:pr2,o:o,ox:ox,oy:oy}}
 /* renk uyumu önerileri (poşet → önerilen kulplar) */
@@ -874,7 +874,7 @@ var GRN={std:'Standart',firin:'Fırınlar için',pasta:'Pasta ve tatlılar için
 function grps(){var g=[];STD.forEach(function(r){var k=r[2]||'std';if(g.indexOf(k)<0)g.push(k)});return g}
 function drawSize(){if(HT){drawHaliSize();return}var c=$('#szchips');if(!c)return;if(KURU&&U.form==='makine'&&window.kuruMak){kuruMak();return}var g0=$('#szgrp');if(g0)g0.hidden=false;
   var G=grps();if(!U.grp)U.grp=U.std>=0&&STD[U.std]?STD[U.std][2]||'std':'std';var gt=$('#szgrp');if(G.length>1){if(!gt){gt=document.createElement('div');gt.id='szgrp';gt.className='szgrp';gt.setAttribute('role','group');gt.setAttribute('aria-label','Ölçü grubu');c.parentNode.insertBefore(gt,c)}gt.innerHTML=G.map(function(k){var on=U.grp===k;return '<button type="button" data-grp="'+k+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+(GRN[k]||k)+'</button>'}).join('')}
-  c.className='szchips szgrid';c.innerHTML=STD.map(function(r,i){if(G.length>1&&(r[2]||'std')!==U.grp)return '';var on=U.std===i,nm=(r[2]||'std')!=='std',sub=nm?r[0]:(r[5]&&r[5].length<40?r[5]:'');if(KURU&&PR.kpk&&PR.kpk[r[0]])sub='≈ '+PR.kpk[r[0]][U.color===KMAT[1][0]?1:0]+' adet/kg';return '<button type="button" data-std="'+i+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+(nm&&r[4]&&IC[r[4]]?'<i aria-hidden="true">'+icon(r[4],24)+'</i>':'')+'<span><b>'+esc(nm?r[5]:r[0])+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></button>'}).join('')+'<button type="button" data-std="-1" class="'+(U.std<0?'on':'')+'" aria-pressed="'+(U.std<0)+'"><span><b>'+(STD.length?'Özel ölçü':'Ölçünüzü yazın')+'</b><small>'+(STD.length?'Ölçünüzü yazın':'En, boy (cm)')+'</small></span></button>';
+  c.className='szchips szgrid';c.innerHTML=STD.map(function(r,i){if(G.length>1&&(r[2]||'std')!==U.grp)return '';var on=U.std===i,nm=(r[2]||'std')!=='std',sub=nm?r[0]:(r[5]&&r[5].length<40?r[5]:'');if(KURU&&PR.kpk&&PR.kpk[r[0]])sub=r[5]+' · ≈ '+PR.kpk[r[0]]+' adet/kg';return '<button type="button" data-std="'+i+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+(nm&&r[4]&&IC[r[4]]?'<i aria-hidden="true">'+icon(r[4],24)+'</i>':'')+'<span><b>'+esc(nm?r[5]:r[0])+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></button>'}).join('')+'<button type="button" data-std="-1" class="'+(U.std<0?'on':'')+'" aria-pressed="'+(U.std<0)+'"><span><b>'+(STD.length?'Özel ölçü':'Ölçünüzü yazın')+'</b><small>'+(STD.length?'Ölçünüzü yazın':'En, boy (cm)')+'</small></span></button>';
   var d=$('#udims');d.hidden=U.std>=0;
   if(U.std<0&&!d._open){d._open=1;d.innerHTML='<div class="f3'+(PR.koruk?'':' two')+'"><label class="fld">En (cm)<input type="number" inputmode="numeric" min="5" max="200" data-ud="w" value="'+U.w+'"></label>'+(PR.koruk?'<label class="fld">'+(TIP==='kulplu'?'Dip körüğü':'Körük')+' (cm)<input type="number" inputmode="numeric" min="0" data-ud="g" value="'+U.g+'"></label>':'')+'<label class="fld">Boy (cm)<input type="number" inputmode="numeric" min="5" max="300" data-ud="h" value="'+U.h+'"></label></div><p class="muted uhint" id="uhint"></p>'}
   if(U.std>=0)d._open=0;

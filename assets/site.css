@@ -1199,3 +1199,4 @@ tr.on .hbar i{background:var(--green)}.hm{display:inline-block;width:56px;text-a
 .kwarn{background:#FFF6E0;border:1px solid #F0DDAE;border-radius:12px;padding:10px 14px;margin:10px 0 0;font-size:13.5px;color:#5B4A22}.kwarn a{font-weight:700;color:#1B1D5C}
 .kinfo{font-size:13px;color:var(--mut);margin:8px 0 0}.kinfo a{font-weight:600}
 .kctl{margin:0 0 14px}.kctl .szgrp{margin-bottom:12px}.kctl .ulab{margin:0 0 8px}.kfnote{font-size:13px;color:var(--mut);margin:-4px 0 14px}
+.szsoon{background:#FFF8E6;border:1px solid #F0DDAE;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:13.5px;color:#5B4A22}

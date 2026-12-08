@@ -22,7 +22,7 @@ CATS, PRODS = PD['cats'], PD['products']
 def purl(p): return f"urunler/{p['cat']}/{p['id']}/"
 # --- ölçü / çizim bilgisi (ürün sayfası ve asistan ortak kullanır) ---
 import re
-KORUKLU = {'atlet-poset', 'kulplu-poset'}            # körük yalnızca atlet ve kulplu poşette
+KORUKLU = {'atlet-poset', 'kulplu-poset', 'koli-kasa-poseti'}            # körük yalnızca atlet ve kulplu poşette
 CIZIMSIZ = {'plast-kagit', 'opp-film-bobin', 'film-bobin', 'hali-poseti'}  # düz poşet taslağı anlamsız olanlar
 UST = {'kargo-poseti': 'bant', 'bantli-torba': 'bant', 'opp-cpp-bantli-torba': 'bant5',
        'kilitli-torba': 'kilit', 'fermuarli-kilitli-torba': 'kilit'}
@@ -230,6 +230,8 @@ def prod_fill(html, p, R):
     if a >= 0: html = html[:a] + html[html.find('</section>', a) + len('</section>'):]
   cl = {'kuru-temizleme-poseti': ('kuru', 'Kuru temizlemeciler ve oteller'), 'hali-poseti': ('hali', 'Halı yıkama firmaları')}.get(p['id'])
   html = html.replace('{{P_CLIENTS}}', PG.clients_html(*cl).replace('{{R}}', R) if cl else '')
+  if not p.get('sizes') and not p.get('kargo') and p.get('sizenote'):
+    html = html.replace('<div class="usize" id="usize">', '<div class="usize" id="usize"><p class="szsoon">' + esc(p['sizenote']) + '</p>', 1)
   if p.get('kargo'):
     # Kargo poşeti: tasarım yok. Tür + stok ölçü seçilir; baskısız için sitemize (eldora.com.tr), baskılı/yüksek adet için teklif formuna gidilir.
     for a_, b_ in [('<div class="gtabs"', '<div class="gtabs" hidden'), ('<div class="viewer" id="viewer">', '<div class="kview"><span class="vlabel" id="klabel"></span><canvas id="kcv" role="img" aria-label="Kargo poşeti ölçü çizimi"></canvas></div><div class="viewer" id="viewer" hidden>'),
