@@ -1200,3 +1200,6 @@ tr.on .hbar i{background:var(--green)}.hm{display:inline-block;width:56px;text-a
 .kinfo{font-size:13px;color:var(--mut);margin:8px 0 0}.kinfo a{font-weight:600}
 .kctl{margin:0 0 14px}.kctl .szgrp{margin-bottom:12px}.kctl .ulab{margin:0 0 8px}.kfnote{font-size:13px;color:var(--mut);margin:-4px 0 14px}
 .szsoon{background:#FFF8E6;border:1px solid #F0DDAE;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:13.5px;color:#5B4A22}
+/* Baskısız hemen satın al: yeşil, dikkat çeken buton */
+.kopt.kbuy .btn{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 6px 16px rgba(36,128,58,.28)}
+.kopt.kbuy .btn:hover,.kopt.kbuy .btn:focus-visible{background:#1C6B30;border-color:#1C6B30}
