@@ -22,7 +22,7 @@ CATS, PRODS = PD['cats'], PD['products']
 def purl(p): return f"urunler/{p['cat']}/{p['id']}/"
 # --- ölçü / çizim bilgisi (ürün sayfası ve asistan ortak kullanır) ---
 import re
-KORUKLU = {'atlet-poset', 'kulplu-poset', 'koli-kasa-poseti'}            # körük yalnızca atlet ve kulplu poşette
+KORUKLU = {'atlet-poset', 'kulplu-poset', 'koli-kasa-poseti', 'rulo-manav-poseti'}            # körük yalnızca atlet ve kulplu poşette
 CIZIMSIZ = {'plast-kagit', 'opp-film-bobin', 'film-bobin', 'hali-poseti'}  # düz poşet taslağı anlamsız olanlar
 UST = {'kargo-poseti': 'bant', 'bantli-torba': 'bant', 'opp-cpp-bantli-torba': 'bant5',
        'kilitli-torba': 'kilit', 'fermuarli-kilitli-torba': 'kilit'}

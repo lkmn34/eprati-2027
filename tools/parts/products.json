@@ -1250,21 +1250,25 @@
    "name": "Rulo Manav Poşeti",
    "icon": "rulo",
    "food": true,
-   "desc": "İnce ve dayanıklı yapısıyla kullanımı kolay ve hijyeniktir. Çek-kopar yapısı sayesinde poşetler dağılmadan rulo halinde sunulur ve manav reyonlarında pratik kullanım sağlar.",
-   "use": "Manav, pazar ve market reyonları için",
+   "desc": "Marketlerin manav reyonlarında meyve ve sebze için kullanılan, saplı (atlet tipi) rulo poşettir. Çek-kopar yapısı sayesinde poşetler rulodan tek tek, dağılmadan koparılır; ince ve dayanıklı yapısıyla hijyenik kullanım sağlar.",
+   "use": "Marketlerin manav reyonları için",
    "feats": [
-    "Çek-kopar (perforeli) rulo",
-    "İnce ve dayanıklı",
-    "Hijyenik kullanım"
+    "Saplı (atlet tipi), çek-kopar rulo",
+    "Ölçüye göre 7–8 cm yan körük",
+    "Logonuzla baskılı ya da baskısız"
    ],
    "faq": [
     [
      "Rulo manav poşeti nasıl kullanılır?",
-     "Poşetler perforeli rulo halindedir; rulodan tek tek koparılarak kullanılır, dağılmaz."
+     "Poşetler saplı (atlet tipi) olarak perforeli rulo halinde üretilir; rulodan tek tek koparılarak kullanılır, dağılmaz."
     ],
     [
      "Nerelerde kullanılır?",
      "Manav, pazar ve market reyonlarında meyve ve sebze için kullanılır."
+    ],
+    [
+     "Standart ölçüler nelerdir?",
+     "Mini Boy 21+7+7 × 40, Küçük Boy 22+7+7 × 45, Orta Boy 24+7+7 × 50, Büyük Boy 26+8+8 × 55 ve Süper Büyük Boy 28+8+8 × 60 cm. Özel ölçü de üretilir."
     ],
     [
      "Gıdaya uygun mu?",
@@ -1283,7 +1287,78 @@
      "Ürün sayfasındaki \"Tasarla ve teklif al\" adımlarını izleyin ya da satis@eprati.com adresine yazın. Satış ekibimiz en kısa sürede size döner."
     ]
    ],
-   "sizenote": "Standart ölçüler yakında eklenecek. Şimdilik ihtiyacınız olan ölçüyü yazabilirsiniz."
+   "sizenote": "Ölçüler en + yan körükler × boy olarak verilmiştir. Özel ölçü üretilir.",
+   "mock": "ruloatlet",
+   "sizes": [
+    [
+     "1",
+     "21+7+7 × 40 cm",
+     "Mini Boy",
+     [
+      21,
+      7,
+      40
+     ]
+    ],
+    [
+     "2",
+     "22+7+7 × 45 cm",
+     "Küçük Boy",
+     [
+      22,
+      7,
+      45
+     ]
+    ],
+    [
+     "3",
+     "24+7+7 × 50 cm",
+     "Orta Boy",
+     [
+      24,
+      7,
+      50
+     ]
+    ],
+    [
+     "4",
+     "26+8+8 × 55 cm",
+     "Büyük Boy",
+     [
+      26,
+      8,
+      55
+     ]
+    ],
+    [
+     "5",
+     "28+8+8 × 60 cm",
+     "Süper Büyük Boy",
+     [
+      28,
+      8,
+      60
+     ]
+    ]
+   ],
+   "facts": [
+    [
+     "Standart ölçü",
+     "21+7+7 × 40 – 28+8+8 × 60 cm"
+    ],
+    [
+     "Satış şekli",
+     "Çek-kopar (perforeli) rulo"
+    ],
+    [
+     "Baskı",
+     "Baskısız · 1–3 renk · CMYK"
+    ],
+    [
+     "Kullanım",
+     "Market manav reyonları"
+    ]
+   ]
   },
   {
    "id": "bakliyat-poseti",
