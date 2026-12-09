@@ -156,8 +156,47 @@ function tGeom(tip,w,g,h,ust){
 function tPath(x,cmd,s,ox,oy){x.beginPath();cmd.forEach(function(c){var p=[];for(var i=1;i<c.length;i++)p.push(i%2?ox+c[i]*s:oy+c[i]*s);
   if(c[0]==='M')x.moveTo(p[0],p[1]);else if(c[0]==='L')x.lineTo(p[0],p[1]);else if(c[0]==='Q')x.quadraticCurveTo(p[0],p[1],p[2],p[3]);else if(c[0]==='C')x.bezierCurveTo(p[0],p[1],p[2],p[3],p[4],p[5]);else x.closePath()})}
 function rrect(x,X,Y,W,H,r){r=Math.min(r,W/2,H/2);x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
+/* ---- Atlet poşet: fotoğraf tabanlı gerçekçi önizleme (yalnız önizleme; ölçü görseli vektör kalır) ----
+   assets/urun/atlet-foto.webp: baskısız, arka planı ayrılmış gri poşet (alfa kanallı). Renk = gövde rengi × buruşukluk gölgesi + parlama. */
+var ATP={ready:false,wait:[]};
+(function(){var im=new Image();im.onload=function(){try{
+  var W=im.naturalWidth,H=im.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.drawImage(im,0,0);var d=x.getImageData(0,0,W,H),p=d.data;
+  var sh=x.createImageData(W,H),gl=x.createImageData(W,H),mk=x.createImageData(W,H),s=sh.data,g=gl.data,m=mk.data;
+  for(var i=0;i<p.length;i+=4){var L=p[i],a=p[i+3],v=Math.min(255,Math.round(L/246*255));s[i]=s[i+1]=s[i+2]=v;s[i+3]=255;var gg=Math.max(0,Math.min(1,(L-234)/18));g[i]=g[i+1]=g[i+2]=255;g[i+3]=Math.round(gg*170);m[i]=m[i+1]=m[i+2]=0;m[i+3]=a}
+  function cvOf(id){var k=document.createElement('canvas');k.width=W;k.height=H;k.getContext('2d').putImageData(id,0,0);return k}
+  ATP.shade=cvOf(sh);ATP.gloss=cvOf(gl);ATP.mask=cvOf(mk);ATP.W=W;ATP.H=H;ATP.ready=true;
+  ATP.wait.forEach(function(cv){if(cv._atpOpt)drawTaslak(cv,cv._atpOpt)});ATP.wait=[]}catch(e){}};im.src=R+'assets/urun/atlet-foto.webp'})();
+/* fotoğraftaki oranlar (ölçüldü): sap kesiminin dibi boyun %28,3'ü */
+var ATP_MOUTH=.283;
+function drawAtletPhoto(cv,opt){
+  var CW=(opt.size||[900,900])[0],CH=(opt.size||[900,900])[1];if(cv.width!==CW||cv.height!==CH){cv.width=CW;cv.height=CH}
+  var x=cv.getContext('2d'),w=Math.max(1,opt.w),h=Math.max(1,opt.h),g=Math.max(0,opt.g||0),r=clampN(w/h,.45,.72),pad=Math.max(24,CW*.04),FS=Math.max(16,CW/27);
+  var pl=opt.dims?FS*1.5:pad,prr=opt.dims?FS*3.6:pad,pt=opt.dims?30:pad,pb=opt.dims?FS*(g>0?6.1:3.4):pad+CH*.04;
+  var bh=Math.min(CH-pt-pb,(CW-pl-prr)/r),bw=bh*r,ox=pl+(CW-pl-prr-bw)/2,oy=pt+(CH-pt-pb-bh)/2;
+  x.clearRect(0,0,CW,CH);
+  /* gölge */
+  if(!opt.dims){x.save();var sg=x.createRadialGradient(CW/2,oy+bh+CH*.012,1,CW/2,oy+bh+CH*.012,bw*.55);sg.addColorStop(0,'rgba(25,27,69,.22)');sg.addColorStop(1,'rgba(25,27,69,0)');x.fillStyle=sg;x.beginPath();x.ellipse(CW/2,oy+bh+CH*.012,bw*.55,CH*.022,0,0,Math.PI*2);x.fill();x.restore()}
+  /* baskı alanı (cm → piksel; poşet ölçüye göre esnetilir) */
+  var pw=bw/w,ph=bh/h,mx=Math.min(5,w*.15),mb=Math.min(5,h*.12);
+  var ar={x0:ox+mx*pw,x1:ox+(w-mx)*pw,y0:oy+(ATP_MOUTH*h+2.5)*ph,y1:oy+(h-mb)*ph,ppc:ph};ar.wcm=(ar.x1-ar.x0)/pw;ar.hcm=(ar.y1-ar.y0)/ph;
+  var pr2=opt.print?opt.print(ar,CW,CH):null;
+  var t=document.createElement('canvas');t.width=Math.max(1,Math.round(bw));t.height=Math.max(1,Math.round(bh));var q=t.getContext('2d');
+  q.fillStyle=opt.body||'#FFFFFF';q.fillRect(0,0,t.width,t.height);
+  q.globalCompositeOperation='multiply';q.drawImage(ATP.shade,0,0,t.width,t.height);
+  q.globalCompositeOperation='source-over';if(pr2&&pr2.c){q.drawImage(pr2.c,-ox,-oy)}
+  q.globalCompositeOperation='multiply';q.globalAlpha=.6;q.drawImage(ATP.shade,0,0,t.width,t.height);q.globalAlpha=1;
+  q.globalCompositeOperation='source-over';q.globalAlpha=hexL(opt.body||'#FFFFFF')>.6?.25:.7;q.drawImage(ATP.gloss,0,0,t.width,t.height);q.globalAlpha=1;
+  q.globalCompositeOperation='destination-in';q.drawImage(ATP.mask,0,0,t.width,t.height);
+  x.save();x.shadowColor='rgba(25,27,69,.16)';x.shadowBlur=Math.max(8,CW/60);x.shadowOffsetY=CW/180;x.drawImage(t,ox,oy);x.restore();
+  if(opt.dims){var nv='#2B3787',lw=Math.max(2,CW/360);x.save();x.strokeStyle=nv;x.fillStyle=nv;x.lineWidth=lw*.75;x.font='700 '+FS+'px Inter,Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';
+    var arw=function(x1,y1,x2,y2){var a=Math.atan2(y2-y1,x2-x1),k=FS*.5;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();[[x1,y1,a],[x2,y2,a+Math.PI]].forEach(function(q2){x.beginPath();x.moveTo(q2[0],q2[1]);x.lineTo(q2[0]+Math.cos(q2[2]+.45)*k,q2[1]+Math.sin(q2[2]+.45)*k);x.lineTo(q2[0]+Math.cos(q2[2]-.45)*k,q2[1]+Math.sin(q2[2]-.45)*k);x.closePath();x.fill()})};
+    var by=oy+bh+FS*1.6;arw(ox,by,ox+bw,by);x.fillText('En '+w+' cm',ox+bw/2,by+FS*1.2);
+    if(g>0){var kg=Math.min(g,w*.45)*pw,by2=by+FS*2.6;arw(ox,by2,ox+kg,by2);arw(ox+bw-kg,by2,ox+bw,by2);x.font='600 '+(FS*.85)+'px Inter,Arial,sans-serif';x.fillText('Körük '+g,ox+kg/2,by2+FS*1.1);x.fillText('Körük '+g,ox+bw-kg/2,by2+FS*1.1)}
+    var rx=ox+bw+FS*1.6;x.font='700 '+FS+'px Inter,Arial,sans-serif';arw(rx,oy,rx,oy+bh);x.translate(rx+FS*1.2,oy+bh/2);x.rotate(-Math.PI/2);x.fillText('Boy '+h+' cm',0,0);x.restore()}
+  return {s:ph,ar:ar,pr:pr2,o:{T:w,Ht:h,pa:[mx,ATP_MOUTH*h+2.5,w-mx,h-mb]},ox:ox,oy:oy}}
 /* opt: {tip,w,g,h,ust,body,handle,dims:bool,area:bool,print:fn(ar,s,cw,ch)->canvas|null, size:[px,px]} */
 function drawTaslak(cv,opt){
+  if(opt.tip==='atlet'&&!opt.vector){if(ATP.ready)return drawAtletPhoto(cv,opt);cv._atpOpt=opt;if(ATP.wait.indexOf(cv)<0)ATP.wait.push(cv)}
   var CW=(opt.size||[900,900])[0],CH=(opt.size||[900,900])[1];if(cv.width!==CW||cv.height!==CH){cv.width=CW;cv.height=CH}
   var x=cv.getContext('2d'),w=Math.max(1,opt.w),h=Math.max(1,opt.h),g=Math.max(0,opt.g||0),o=tGeom(opt.tip,w,g,opt.ust==='bant5'?h+5:h,opt.ust);
   var FS=Math.max(16,CW/27),pl=opt.dims?FS*1.5:30,pr=opt.dims?FS*3.6:30,pt=30,pb=opt.dims?FS*(o.KG>0?6.1:(o.G>0||((opt.tip==='kulplu'||opt.tip==='duz')&&g>0))?4.9:3.4):30;
@@ -695,7 +734,7 @@ function renderAst(cv,overlay,view){var p=curProd();if(!cv||!p)return;view=view|
         for(var c=0;c<3;c++){var v=(L[i+c]/255*sb)*(1-hl)+hl;o[i+c]=o[i+c]*(1-la)+v*255*la}}}
     cv._pr=null;x.putImageData(img,0,0)})}
 function redrawAst(){if(A._raf)return;A._raf=requestAnimationFrame(function(){A._raf=0;renderAst($('#pvc'),true);renderAst($('#spc'),false)})}
-function redrawSize(){var c=$('#adimc');if(c){var p=curProd();if(p&&p.draw&&dimsOkA())drawTaslak(c,{tip:p.draw,w:A.w,g:A.g,h:A.h,ust:p.ust,body:bodyHex(),handle:find(HANDLE,A.kulp)[1],dims:true,size:[700,700]})}}
+function redrawSize(){var c=$('#adimc');if(c){var p=curProd();if(p&&p.draw&&dimsOkA())drawTaslak(c,{tip:p.draw,w:A.w,g:A.g,h:A.h,ust:p.ust,body:bodyHex(),handle:find(HANDLE,A.kulp)[1],dims:true,vector:true,size:[700,700]})}}
 function bindCanvas(){var cv=$('#pvc');if(!cv||cv._bound)return;cv._bound=1;var drag=null;
   function pt(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}
   cv.addEventListener('pointerdown',function(e){var pr=cv._pr;if(!pr)return;var p=pt(e),hit=null,ha=1e12;Object.keys(pr.boxes).forEach(function(k){var b=pr.boxes[k];if(p[0]>=b.x-10&&p[0]<=b.x+b.w+10&&p[1]>=b.y-8&&p[1]<=b.y+b.h+8){var ar2=k===A.sel?-1:b.w*b.h;if(ar2<ha){ha=ar2;hit=k}}});
@@ -900,7 +939,7 @@ function drawSize(){if(HT){drawHaliSize();return}var c=$('#szchips');if(!c)retur
   if(U.std>=0)d._open=0;
   var hint=$('#uhint');if(hint)hint.textContent=dimsOk(U,PR.koruk)?(PR.koruk?(TIP==='kulplu'?'Dip körüğü, poşetin tabanındaki katlamadır.':'Körük, poşetin yanlarındaki kıvrımdır. Ölçü "en + körük + körük × boy" diye yazılır.'):(PR.ust==='bant5'?'Boy, 5 cm yapışkan kısım hariç ölçülür.':'Ölçüyü santimetre olarak yazın.')):'En 5–200 cm, boy 5–300 cm arasında olmalı.';
   $('#usizelab').textContent=uLabel()}
-function drawOlcu(){var cv=$('#olcucv');if(!cv||HT)return;if(KURU){drawKuru(cv,kOpt(true));return}var mk=!!MID;drawTaslak(cv,{tip:TIP,w:U.w,g:U.g,h:U.h,ust:PR.ust,body:mk?find(BODY,U.color)[1]:'#F4F6FB',handle:find(HANDLE,U.kulp)[1],dims:true,size:[900,820]})}
+function drawOlcu(){var cv=$('#olcucv');if(!cv||HT)return;if(KURU){drawKuru(cv,kOpt(true));return}var mk=!!MID;drawTaslak(cv,{tip:TIP,w:U.w,g:U.g,h:U.h,ust:PR.ust,body:mk?find(BODY,U.color)[1]:'#F4F6FB',handle:find(HANDLE,U.kulp)[1],dims:true,vector:true,size:[900,820]})}
 var PP=[['yok','Baskısız'],['1','1 renk'],['3','2–3 renk'],['cmyk','CMYK / fotoğraf']];
 function pname(){return find(PP,U.print)[1]}
 /* ---- Ürün önizleme motoru ----
