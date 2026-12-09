@@ -170,7 +170,7 @@ var ATP={ready:false,wait:[]};
 var ATP_MOUTH=.283;
 function drawAtletPhoto(cv,opt){
   var CW=(opt.size||[900,900])[0],CH=(opt.size||[900,900])[1];if(cv.width!==CW||cv.height!==CH){cv.width=CW;cv.height=CH}
-  var x=cv.getContext('2d'),w=Math.max(1,opt.w),h=Math.max(1,opt.h),g=Math.max(0,opt.g||0),r=clampN(w/h,.45,.72),pad=Math.max(24,CW*.04),FS=Math.max(16,CW/27);
+  var x=cv.getContext('2d'),w=Math.max(1,opt.w),h=Math.max(1,opt.h),g=Math.max(0,opt.g||0),r=clampN(w/h,.45,.72),pad=opt.big?Math.max(14,CW*.02):Math.max(24,CW*.04),FS=Math.max(16,CW/27);
   var pl=opt.dims?FS*1.5:pad,prr=opt.dims?FS*3.6:pad,pt=opt.dims?30:pad,pb=opt.dims?FS*(g>0?6.1:3.4):pad+CH*.04;
   var bh=Math.min(CH-pt-pb,(CW-pl-prr)/r),bw=bh*r,ox=pl+(CW-pl-prr-bw)/2,oy=pt+(CH-pt-pb-bh)/2;
   x.clearRect(0,0,CW,CH);
@@ -722,7 +722,7 @@ function drawOverlay(x,pr,CW){var ar=pr.ar;x.save();x.setLineDash([10,8]);x.line
 /* view: 'taslak' (düz vektör, ölçüye göre) | 'model' (gölgeli poşet çizimi) */
 function renderAst(cv,overlay,view){var p=curProd();if(!cv||!p)return;view=view||(A.step===8?'model':'taslak');
   if(view==='taslak'){if(!p.draw)return;cv._tok=(cv._tok||0)+1;
-    var r=drawTaslak(cv,{tip:p.draw,w:A.w,g:A.g,h:A.h,ust:p.ust,body:bodyHex(),takviye:A.tak,handle:find(HANDLE,A.kulp)[1],dims:overlay,size:overlay?[900,900]:[600,600],
+    var r=drawTaslak(cv,{tip:p.draw,w:A.w,g:A.g,h:A.h,ust:p.ust,body:bodyHex(),takviye:A.tak,handle:find(HANDLE,A.kulp)[1],dims:false,big:overlay,size:overlay?[900,900]:[600,600],
       print:printing()?function(ar,CW,CH){return buildPrint(ar,CW,CH)}:null});
     cv._pr=r.pr||null;if(overlay&&r.pr&&A.showArea!==false)drawOverlay(cv.getContext('2d'),r.pr,cv.width);return}
   var mid=mockId();if(!mid)return;var tok=(cv._tok||0)+1;cv._tok=tok;
@@ -817,7 +817,7 @@ function drawQ(){normA();
     else if(A.size==='ozel'){var kk=cp&&cp.koruk;h+='<div class="dims"><div class="f3'+(kk?'':' two')+'"><label class="fld">En (cm)<input type="number" inputmode="numeric" min="5" max="200" data-dim="w" value="'+A.w+'"></label>'+(kk?'<label class="fld">'+(cp.draw==='kulplu'?'Dip körüğü':'Körük')+' (cm)<input type="number" inputmode="numeric" min="0" data-dim="g" value="'+A.g+'"></label>':'')+'<label class="fld">Boy (cm)<input type="number" inputmode="numeric" min="5" max="300" data-dim="h" value="'+A.h+'"></label><p class="muted full" id="dimhint" style="font-size:13px;margin:0"></p></div>'+(cp&&cp.draw?'<div class="adim"><canvas id="adimc" role="img" aria-label="Ölçü çizimi"></canvas></div>':'')+'</div>';}}
   if(s===4){var cpp=curProd(),mid=cpp&&cpp.draw,kul=mockId()==='kulplu';
     var sw=function(pal,cur,attr){return '<div class="pcolors">'+pal.map(function(c){return '<button type="button" '+attr+'="'+c[0]+'" class="'+(cur===c[0]?'on':'')+'" aria-pressed="'+(cur===c[0])+'" aria-label="'+c[0]+'" title="'+c[0]+'" style="background:'+c[1]+'"></button>'}).join('')+'</div>'};
-    h='<h2 class="qh">'+(isHali()?'Baskı türünü seçin':'Tasarımınızı yapın')+'</h2><p class="muted" style="margin:0 0 20px">'+(isHali()?'Baskısız ve standart baskılı ruloları stoktan veririz. Özel baskıda logonuzu yükleyin, yerleşimi ekibimiz sizinle birlikte hazırlar.':mid?''+(A.size==='makine'?'Taslak, 60 cm genişlikte örnek bir kesimle (90 cm boy) çizildi; makine rulosunda boy, makinede kestiğiniz uzunluktur. ':'Taslak, seçtiğiniz <b>'+esc(sizeLabel())+'</b> ölçüsüne göre çizildi. ')+'Firma adınızı yazın ya da logonuzu yükleyin'+(hasModel()?'; sonraki adımda poşet üzerinde nasıl duracağını göreceksiniz.':'.'):'Bu üründe baskı tasarımını ekibimiz sizinle birlikte hazırlar. Renk ve baskı tercihinizi seçin, logonuzu yükleyin.')+'</p>'+
+    h='<h2 class="qh">'+(isHali()?'Baskı türünü seçin':'Tasarımınızı yapın')+'</h2>'+(mid&&!isHali()&&A.studio?'<div class="szbar"><span>Seçtiğiniz ölçü: <b>'+esc(sizeLabel())+'</b></span><a href="'+(curProd()?R+curProd().url+(A.backq||''):'#')+'">Ölçüyü değiştir</a></div>':'')+'<p class="muted" style="margin:0 0 20px">'+(isHali()?'Baskısız ve standart baskılı ruloları stoktan veririz. Özel baskıda logonuzu yükleyin, yerleşimi ekibimiz sizinle birlikte hazırlar.':mid?''+'Firma adınızı yazın ya da logonuzu yükleyin'+(hasModel()?'; sonraki adımda poşet üzerinde nasıl duracağını göreceksiniz.':'.'):'Bu üründe baskı tasarımını ekibimiz sizinle birlikte hazırlar. Renk ve baskı tercihinizi seçin, logonuzu yükleyin.')+'</p>'+
       '<div class="pvwrap'+(mid?'':' solo')+'">'+(mid?'<div class="pv taslak"><canvas id="pvc" role="img" aria-label="Poşet tasarım taslağı"></canvas><span class="pvnote">Taslak · ölçüye göre</span>'+((A.print==='logo'||A.print==='foto')?'<button type="button" class="areabtn" id="areabtn">'+(A.showArea===false?'Baskı alanını göster':'Baskı alanını gizle')+'</button>'+(A.side==='ayri'?'<span class="facelab">'+(A.face==='on'?'Ön yüz':'Arka yüz')+'</span>':''):'')+'</div>':'')+
       '<div class="pvctl">'+(isHali()?haliPrev()+'<p class="dlab">Malzeme</p>'+opts(MATS,'mat'):NOTICE+'<p class="dlab">'+((prof()&&prof().colLab)||'Poşet rengi')+' <span>· '+A.color+'</span></p>'+sw(bodyList(),A.color,'data-body'))+
       (kul?'<p class="dlab">Kulp rengi <span>· '+A.kulp+'</span></p>'+sw(HANDLE,A.kulp,'data-kulp'):'')+
