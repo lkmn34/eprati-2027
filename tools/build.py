@@ -148,7 +148,7 @@ def kuru_fill(html):
   sec = '''<section class="kguide" id="olcurehberi"><div class="wrap kgin">
     <div><span class="eyebrow">ÖLÇÜ REHBERİ</span>
       <h2 style="font-size:30px;margin:6px 0 10px">Hangi giysiye hangi ölçü?</h2>
-      <p class="muted" style="margin:0 0 20px;max-width:52ch">Poşetin eni 60 cm'dir; boy, asılan giysinin uzunluğuna göre seçilir. Ceket, gömlek ve bluz için genelde 60 × 90 cm tercih edilir; pardesü ve kaban için daha uzun ölçüler kullanılır.</p>
+      <p class="muted" style="margin:0 0 20px;max-width:52ch">Poşetin eni 60 cm'dir; boy, askıdaki giysinin uzunluğuna göre seçilir. Tişört, gömlek ve takım elbise için 60 × 90, mont için 60 × 120, palto ve trençkot için 60 × 150, abiye ve gelinlik için 60 × 180 cm kullanılır.</p>
       <div class="kgbtn" id="kgbtn" role="group" aria-label="Ölçü"></div>
       <p class="kgcap" id="kgcap" aria-live="polite"></p>
       <p class="muted" style="font-size:13px;margin:14px 0 0">Çizim temsilidir. Makine rulosu 60 cm genişlikte sonsuz rulodur; boy, makinede kestiğiniz uzunluktur.</p>
