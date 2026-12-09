@@ -535,10 +535,10 @@ $('#cvicons')&&($('#cvicons').innerHTML=['atlet','kulplu','elgecme','rulo','kili
 if($('#pg-asistan')){
 /* ---------- asistan ---------- */
 var A={au:{tab:'yeni',email:'',pass:'',kvkk:false,sent:false,code:'',demo:'',err:''},step:0,sector:null,content:null,prod:null,size:null,print:null,mat:'seffaf',color:'Beyaz',kulp:'Siyah',logoImg:null,logoCol:null,ink:'Otomatik',pt:{firma:'',slogan:'',tel:'',adres:'',web:''},unit:'adet',w:30,g:10,h:60,name:'',phone:'',file:'',tried:false};
-var SEC=[['market','Market ve Mağaza','Bakkal, market, butik','Atlet Poşet'],['firin','Fırın ve Pastane','Ekmek, simit, pasta, manav','Ekmek Poşeti'],['eticaret','E-ticaret Ürünleri','Online satış, gönderi','Kargo Poşeti'],['kuru','Kuru Temizleme','Askılı kıyafet, gömlek, takım','Kuru Temizleme Poşeti'],['sanayi','Sanayi ve Otomotiv','Parça, lastik, depolama','Kilitli Torba'],['hali','Halı Poşeti','Halı, kilim, perde, yorgan','Halı Poşeti']];
+var SEC=[['market','Market ve Mağaza','Bakkal, market, manav, butik','Atlet Poşet'],['firin','Fırın ve Pastane','Ekmek, simit, pasta, manav','Ekmek Poşeti'],['eticaret','E-ticaret Ürünleri','Online satış, gönderi','Kargo Poşeti'],['kuru','Kuru Temizleme','Askılı kıyafet, gömlek, takım','Kuru Temizleme Poşeti'],['sanayi','Sanayi ve Otomotiv','Parça, lastik, depolama','Kilitli Torba'],['hali','Halı Poşeti','Halı, kilim, perde, yorgan','Halı Poşeti']];
 var CON=[['hafif','Hafif ürünler','Giyim, aksesuar, kozmetik'],['orta','Günlük alışveriş','Market ürünleri, karışık'],['agir','Ağır ürünler','Şişe, konserve, bakliyat'],['gida','Doğrudan gıda','Ekmek, meyve, açık gıda'],['soguk','Soğuk veya donuk','Buz, dondurma, donuk ürün'],['parca','Parça veya büyük eşya','Yedek parça, büyük eşya']];
 /* sektör → ürünler (eprati.com kategorilerindeki gerçek ürünler; ilgisiz ürün gösterilmez) */
-var SECP={market:['atlet-poset','el-gecmeli-poset','kulplu-poset'],firin:['atlet-poset','el-gecmeli-poset','kulplu-poset','ekmek-poseti','koli-kasa-poseti','rulo-manav-poseti'],
+var SECP={market:['atlet-poset','rulo-manav-poseti','el-gecmeli-poset','kulplu-poset'],firin:['atlet-poset','rulo-manav-poseti','el-gecmeli-poset','kulplu-poset','ekmek-poseti','koli-kasa-poseti'],
   eticaret:['kargo-poseti','opp-cpp-bantli-torba','fatura-cebi'],kuru:['kuru-temizleme-poseti'],hali:['hali-poseti'],
   sanayi:['torba','bantli-torba','kilitli-torba','fermuarli-kilitli-torba','oto-lastik-poseti','bardak-poseti','film-bobin']};
 var SECOZ=['market','firin','sanayi']; /* "Siz önerin" seçeneği yalnızca bu sektörlerde */
