@@ -275,6 +275,7 @@ function bagRender(hex,clear,ink,logo,showPrint){
 }
 /* Ürün ikonları (48x48, çizgi) — gerçek ürün fotoğrafları gelince bunların yerini alabilir */
 var IC={
+ ruloatlet:'<path d="M12 12h31v7h-10a3 3 0 0 0-3 3v4a3 3 0 0 0 3 3h10v7H12"/><path d="M20 12v24" stroke-dasharray="2 2.2" opacity=".65"/><rect x="4" y="8" width="9" height="32" rx="4.5" fill="#fff"/><ellipse cx="8.5" cy="12" rx="4.5" ry="2" opacity=".7"/>',
  fcebi:'<rect x="9" y="8" width="30" height="32" rx="2"/><path d="M15 16h18M15 22h18M15 28h11" opacity=".55"/><path d="M9 31h30" stroke-dasharray="2 2.5"/>',
  atlet:'<path d="M8 43L9.5 17 11.5 5h7l.7 9c1.3 7 8.3 7 9.6 0l.7-9h7l2 12L38.5 43z"/><path d="M11.5 10h7M29.5 10h7M8.5 39h30" opacity=".5"/>',
  elgecme:'<rect x="12" y="7" width="24" height="35" rx="2"/><rect x="19" y="12" width="10" height="4" rx="2"/>',

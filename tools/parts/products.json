@@ -1248,7 +1248,7 @@
    "id": "rulo-manav-poseti",
    "cat": "gida-ambalajlari",
    "name": "Rulo Manav Poşeti",
-   "icon": "rulo",
+   "icon": "ruloatlet",
    "food": true,
    "desc": "Marketlerin manav reyonlarında meyve ve sebze için kullanılan, saplı (atlet tipi) rulo poşettir. Çek-kopar yapısı sayesinde poşetler rulodan tek tek, dağılmadan koparılır; ince ve dayanıklı yapısıyla hijyenik kullanım sağlar.",
    "use": "Marketlerin manav reyonları için",
