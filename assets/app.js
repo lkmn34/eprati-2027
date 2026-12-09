@@ -636,17 +636,23 @@ var ELN=[['firma','Firma adı','ör. Yıldız Market','FİRMA ADI'],['slogan','S
 var SZR={logo:[2,14],firma:[1.5,9],slogan:[.6,4],iletisim:[.5,3],adres:[.5,2.5]};
 function elInk(k){var e=A.els[k];if(e.col!=='Otomatik')return find(AINKS,e.col)[1];var bg=bodyHex();return ['#2B3787','#1E1E1E','#FFFFFF'].sort(function(a,b){return cr(bg,b)-cr(bg,a)})[0]}
 function anyText(){return ELN.some(function(n){return A.els[n[0]].text})}
+/* boyut kaydırıcısı ve uyarıyı gerçek (sığan) boyutla eşitle */
+function syncSz(k){var e=A.els[k];var q=document.querySelector('[data-elsize="'+k+'"]');if(q)q.value=e.size;var v=document.querySelector('[data-szv="'+k+'"]');if(v)v.textContent=e.size.toFixed(1).replace('.',',')+' cm';var w=document.querySelector('[data-elwarn="'+k+'"]');if(w){w.hidden=!e.fit;w.textContent=fitMsg(k)}}
 /* baskı katmanını oluştur: tuval + öğe kutuları */
 function buildPrint(ar,CW,CH){var c=document.createElement('canvas');c.width=CW;c.height=CH;var x=c.getContext('2d'),boxes={},cx=(ar.x0+ar.x1)/2,aw=ar.x1-ar.x0,ah=ar.y1-ar.y0,ph=!anyText()&&!A.logoImg,items=[];
   /* 1) ölç */
   if(A.logoImg){var e=A.els.logo,lh=e.size*ar.ppc,lw=A.logoImg.naturalWidth*lh/A.logoImg.naturalHeight;if(lw>aw){lw=aw;lh=A.logoImg.naturalHeight*lw/A.logoImg.naturalWidth}items.push({k:'logo',w:lw,h:lh,img:true})}
   ELN.forEach(function(n){var k=n[0],e=A.els[k],t=e.text||(ph?n[3]:'');if(!t)return;var px=e.size*ar.ppc/0.72,FN=function(p){return fontW(e.font)+' '+p+'px "'+e.font+'",Inter,Arial,sans-serif'};x.font=FN(px);
-    var lines=[t],w=x.measureText(t).width;
+    var lines=t.split('\n').map(function(l){return l.trim()}).filter(function(l){return l}).slice(0,2);if(!lines.length)lines=[t];var w=Math.max.apply(null,lines.map(function(l){return x.measureText(l).width}));
+    if((k==='firma'||k==='slogan')&&lines.length===1&&w>aw&&/ /.test(lines[0])){var L0=lines[0],bb=null;for(var ii=1;ii<L0.length;ii++)if(L0.charAt(ii)===' '){var a1=L0.slice(0,ii).trim(),a2=L0.slice(ii+1).trim(),mm=Math.max(x.measureText(a1).width,x.measureText(a2).width);if(!bb||mm<bb[2])bb=[a1,a2,mm]}if(bb){lines=[bb[0],bb[1]];w=bb[2]}}
+    t=lines.join(' ');
     if(((k==='adres'&&w>aw*.7)||(k==='iletisim'&&w>aw))&&t.length>1){var best=null,cands=[];for(var i=1;i<t.length;i++)if(t.charAt(i)===' ')cands.push([t.slice(0,i),t.slice(i+1)]);
       var tryC=function(cs){cs.forEach(function(c){var m=Math.max(x.measureText(c[0]).width,x.measureText(c[1]).width);if(!best||m<best[2])best=[c[0],c[1],m]})};tryC(cands);
       if(!best||best[2]>aw){var cc=[];for(var j=1;j<t.length;j++)cc.push([t.slice(0,j)+(t.charAt(j-1)!==' '&&t.charAt(j)!==' '?'-':''),t.slice(j).replace(/^ /,'')]);var keep=best;best=null;tryC(cc);if(keep&&keep[2]<=best[2]*1.08)best=keep}
       lines=[best[0].replace(/ $/,''),best[1]];w=best[2]}
-    if(w>aw){px=px*aw/w;w=aw;e.fit=true}else e.fit=false;
+    e._lines=lines.length;
+    if(w>aw){var mx=Math.floor(e.size*aw/w*10)/10;e.size=Math.max(SZR[k][0],mx);px=e.size*ar.ppc/0.72;x.font=FN(px);w=Math.max.apply(null,lines.map(function(l){return x.measureText(l).width}));e.fit=true;e._mx=e.size}else e.fit=e._mx!=null&&Math.abs(e.size-e._mx)<.05;
+    syncSz(k);
     var lh=px*1.12;items.push({k:k,w:w,h:px*.95+(lines.length-1)*lh,px:px,lh:lh,lines:lines,font:FN(px)})});
   /* 2) yerleştir: istenen konum, sonra çakışmaları çöz, alana sığdır */
   var gap=ar.ppc*.5,tot=items.reduce(function(t,it){return t+it.h},0)+gap*Math.max(0,items.length-1);
@@ -700,10 +706,11 @@ function bindCanvas(){var cv=$('#pvc');if(!cv||cv._bound)return;cv._bound=1;var 
 function syncCards(){Array.prototype.forEach.call(document.querySelectorAll('.elcard'),function(c){var k=c.getAttribute('data-card'),on=k===A.sel;c.classList.toggle('on',on);var b=c.querySelector('.elbody');if(b)b.hidden=!(on&&(A.adv||k==='logo'))})}
 function elCard(k,label,ph,isLogo){var e=A.els[k],on=A.sel===k,r=SZR[k];
   var cols='<div class="pcolors sm">'+AINKS.map(function(c){var o=e.col===c[0];return '<button type="button" data-elcol="'+k+'|'+c[0]+'" class="'+(o?'on':'')+(c[1]==='auto'?' autoink':'')+'" aria-pressed="'+o+'" aria-label="'+label+' rengi '+c[0]+'" title="'+c[0]+'"'+(c[1]==='auto'?'':' style="background:'+c[1]+'"')+'>'+(c[1]==='auto'?'A':'')+'</button>'}).join('')+'</div>';
-  return '<div class="elcard'+(on?' on':'')+'" data-card="'+k+'"><div class="elhead" data-elsel="'+k+'"><b>'+label+'</b>'+(isLogo?'<span class="muted">'+esc(A.file)+'</span>':'<input data-eltext="'+k+'" value="'+esc(e.text)+'" placeholder="'+esc(ph)+'" maxlength="70" aria-label="'+label+'">')+'</div>'+
+  return '<div class="elcard'+(on?' on':'')+'" data-card="'+k+'"><div class="elhead" data-elsel="'+k+'"><b>'+label+'</b>'+(isLogo?'<span class="muted">'+esc(A.file)+'</span>':(k==='firma'||k==='slogan')?'<textarea data-eltext="'+k+'" rows="'+Math.min(2,(e.text||'').split('\n').length)+'" placeholder="'+esc(ph)+'" maxlength="70" aria-label="'+label+'">'+esc(e.text)+'</textarea>':'<input data-eltext="'+k+'" value="'+esc(e.text)+'" placeholder="'+esc(ph)+'" maxlength="70" aria-label="'+label+'">')+'</div>'+(k==='firma'?'<p class="elhint">İki satır yazmak için satır sonunda Enter\'a basın.</p>':'')+
    '<div class="elbody"'+(on&&(A.adv||isLogo)?'':' hidden')+'>'+(isLogo&&A.logoInfo&&logoMsg(A.logoInfo)?'<p class="elinfo">'+esc(logoMsg(A.logoInfo))+(A.logoInfo.orig?' <button type="button" class="linkbtn" data-logoorig>'+(A.logoImg===A.logoInfo.orig?'Arka planı kaldır':'Orijinali kullan')+'</button>':'')+'</p>':'')+(isLogo?'':'<label class="elrow">Yazı tipi<select data-elfont="'+k+'">'+FONTS.map(function(f){return '<option value="'+f[0]+'"'+(e.font===f[0]?' selected':'')+' style="font-family:\''+f[0]+'\'">'+f[2]+'</option>'}).join('')+'</select></label>')+
    '<label class="elrow">Boyut <span class="szv" data-szv="'+k+'">'+e.size.toFixed(1).replace('.',',')+' cm</span><input type="range" min="'+r[0]+'" max="'+r[1]+'" step="0.1" value="'+e.size+'" data-elsize="'+k+'"></label>'+
-   (isLogo?'':'<div class="elrow">Renk'+cols+'</div>')+(e.fit?'<p class="elwarn">Yazı baskı alanına sığması için küçültüldü.</p>':'')+'</div></div>'}
+   (isLogo?'':'<div class="elrow">Renk'+cols+'</div>')+'<p class="elwarn" data-elwarn="'+k+'"'+(e.fit?'':' hidden')+'>'+fitMsg(k)+'</p></div></div>'}
+function fitMsg(k){var e=A.els[k],two=(e._lines||1)>1;return 'Bu, baskı alanına sığan en büyük boyut.'+((k==='firma'||k==='slogan')&&!two?' Daha büyük yazı için metni iki satıra bölün (Enter).':'')}
 
 function drawSide(){
   var sec=find(SEC,A.sector);
@@ -861,8 +868,8 @@ qp.addEventListener('input',function(e){
   if(t.hasAttribute('data-dim')){A[t.getAttribute('data-dim')]=Math.max(0,Math.round(+t.value||0));A._dimsSet=1;redrawSize();dimHint();drawSide();var nb=qp.querySelector('[data-nav="next"]');if(nb)nb.disabled=!canGo(3)}
   if(t.hasAttribute('data-in2')){A.kvkk=t.checked;return}
   if(t.hasAttribute('data-au')){var f=t.getAttribute('data-au');A.au[f]=t.type==='checkbox'?t.checked:t.value;return}
-  if(t.hasAttribute('data-eltext')){var k=t.getAttribute('data-eltext');A.els[k].text=t.value;if(k==='firma')A.pt.firma=t.value;redrawAst();return}
-  if(t.hasAttribute('data-elsize')){var k2=t.getAttribute('data-elsize');A.els[k2].size=+t.value;A.sel=k2;var sv=qp.querySelector('[data-szv="'+k2+'"]');if(sv)sv.textContent=(+t.value).toFixed(1).replace('.',',')+' cm';redrawAst();return}
+  if(t.hasAttribute('data-eltext')){var k=t.getAttribute('data-eltext');if(t.tagName==='TEXTAREA'){var ls=t.value.split('\n');if(ls.length>2){var pos=t.selectionStart;t.value=ls.slice(0,2).join('\n')+(ls.slice(2).join(' ')?' '+ls.slice(2).join(' '):'');try{t.setSelectionRange(pos-1,pos-1)}catch(_){}}t.rows=Math.min(2,t.value.split('\n').length)}A.els[k].text=t.value;A.els[k]._mx=null;if(k==='firma')A.pt.firma=t.value;redrawAst();return}
+  if(t.hasAttribute('data-elsize')){var k2=t.getAttribute('data-elsize');A.els[k2].size=+t.value;A.els[k2]._mx=null;A.sel=k2;var sv=qp.querySelector('[data-szv="'+k2+'"]');if(sv)sv.textContent=(+t.value).toFixed(1).replace('.',',')+' cm';redrawAst();return}
   if(t.hasAttribute('data-in')){A[t.getAttribute('data-in')]=t.value;if(A.tried&&t.value.trim())t.className=''}
 });
 qp.addEventListener('change',function(e){var t=e.target;if(t.hasAttribute('data-elfont')){var k=t.getAttribute('data-elfont');A.els[k].font=t.value;A.sel=k;ensureFont(t.value,redrawAst);redrawAst();return}if(!t.hasAttribute('data-file'))return;var f=t.files&&t.files[0];A.file=f?f.name:'';if(f&&/^image\//.test(f.type)){var fr=new FileReader();fr.onload=function(){prepLogo(fr.result,function(im,info){A.logoImg=im;A.logoInfo=info;A.LG[A.face]=im;A.sel='logo';logoColor(fr.result,function(c){A.logoCol=c;drawQ()})})};fr.readAsDataURL(f)}else drawQ()});
