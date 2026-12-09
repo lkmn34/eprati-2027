@@ -1255,7 +1255,7 @@
    "feats": [
     "Saplı (atlet tipi), çek-kopar rulo",
     "Ölçüye göre 7–8 cm yan körük",
-    "Logonuzla baskılı ya da baskısız"
+    "Şeffaf, baskısız"
    ],
    "faq": [
     [
@@ -1271,12 +1271,12 @@
      "Mini Boy 21+7+7 × 40, Küçük Boy 22+7+7 × 45, Orta Boy 24+7+7 × 50, Büyük Boy 26+8+8 × 55 ve Süper Büyük Boy 28+8+8 × 60 cm. Özel ölçü de üretilir."
     ],
     [
-     "Gıdaya uygun mu?",
-     "Evet. Gıdaya uygun hammaddeden, Tarım ve Orman Bakanlığı kayıt numaralı (TR-34-K-282635) tesisimizde üretilir."
+     "Renk ve baskı seçeneği var mı?",
+     "Hayır. Rulo manav poşeti yalnızca şeffaf ve baskısız üretilir; ölçüyü seçip teklif isteyebilirsiniz."
     ],
     [
-     "Özel ölçü ve baskılı üretim yapılıyor mu?",
-     "Evet. Rulo manav poşeti istediğiniz ölçüde üretilebilir; logonuz veya özel tasarımınız 1–3 renk ya da CMYK olarak basılabilir."
+     "Gıdaya uygun mu?",
+     "Evet. Gıdaya uygun hammaddeden, Tarım ve Orman Bakanlığı kayıt numaralı (TR-34-K-282635) tesisimizde üretilir."
     ],
     [
      "En az sipariş miktarı nedir?",
@@ -1351,14 +1351,15 @@
      "Çek-kopar (perforeli) rulo"
     ],
     [
-     "Baskı",
-     "Baskısız · 1–3 renk · CMYK"
+     "Renk",
+     "Şeffaf"
     ],
     [
-     "Kullanım",
-     "Market manav reyonları"
+     "Baskı",
+     "Baskısız"
     ]
-   ]
+   ],
+   "noprint": true
   },
   {
    "id": "bakliyat-poseti",
