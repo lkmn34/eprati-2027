@@ -118,7 +118,8 @@ SP = [
   ('veri-sorumlusuna-basvuru-formu/', 'Veri Sorumlusuna Başvuru Formu', PG.BASVURU, 'Veri Sorumlusuna Başvuru Formu | Eprati Plastik', 'KVKK 11. madde kapsamındaki haklarınızı kullanmak için başvuru formu.', [('KVKK','kvkk/')]),
   ('ticari-ileti-acik-riza-metni/', 'Ticari İleti Açık Rıza Metni', PG.TICARI, 'Ticari Elektronik İleti Açık Rıza Metni | Eprati Plastik', 'E-posta ve SMS ile ticari elektronik ileti gönderimine ilişkin açık rıza metni.', [('KVKK','kvkk/')]),
   ('cerez-politikasi/', 'Çerez Politikası', PG.CEREZ, 'Çerez Politikası | Eprati Plastik', 'Sitemizde kullanılan zorunlu, analiz ve pazarlama çerezleri ve tercihlerinizi nasıl yöneteceğiniz.', [('KVKK','kvkk/')]),
-  ('urunler/', 'Ürünler', PG.urunler_html(CATS, PRODS, purl, esc), 'Tüm Ürünler — Poşet ve Ambalaj Çeşitleri | Eprati Plastik', 'Mağaza, gıda, tekstil-temizlik ve endüstriyel ambalajlar: 24 ürün. Özel ölçü ve baskılı üretim.', []),
+  ('urunler/', 'Ürünler', PG.urunler_html(CATS, PRODS, purl, esc), 'Tüm Ürünler — Poşet ve Ambalaj Çeşitleri | Eprati Plastik', 'Mağaza, gıda, tekstil-temizlik ve endüstriyel ambalajlar: ' + str(len(PRODS)) + ' ürün. Özel ölçü ve baskılı üretim.', []),
+  ('kg-adet-hesaplama/', 'Kg – Adet Hesaplama', PG.HESAP, 'Poşet Kg – Adet Hesaplama | Eprati Plastik', 'Poşetin kilosu kaç adet eder? Kuru temizleme ve halı poşeti tablolarımızla ya da ölçü, kalınlık ve hammaddeye göre yaklaşık kg ve adet hesaplayın.', []),
 ]
 for u, name, html, title, desc, mid in SP:
   depth = '../' * u.count('/')
@@ -233,6 +234,10 @@ def prod_fill(html, p, R):
   html = html.replace('{{P_CLIENTS}}', PG.clients_html(*cl).replace('{{R}}', R) if cl else '')
   if not p.get('sizes') and not p.get('kargo') and p.get('sizenote'):
     html = html.replace('<div class="usize" id="usize">', '<div class="usize" id="usize"><p class="szsoon">' + esc(p['sizenote']) + '</p>', 1)
+  if p['id'] in ('kuru-temizleme-poseti', 'hali-poseti'):
+    q_ = '?urun=hali' if p['id'] == 'hali-poseti' else ''
+    lab = 'Kaç kilo kaç metre eder? Hesaplayın →' if q_ else 'Kaç kilo kaç adet eder? Hesaplayın →'
+    html = html.replace('<div class="facts">', f'<a class="kclink" href="{R}kg-adet-hesaplama/{q_}">{lab}</a><div class="facts">', 1)
   if p.get('noprint'):
     # Baskısız, tek renk (şeffaf) ürün: renk/baskı seçimi ve renk skalası yok; doğrudan teklif
     for a_, b_ in [('<div id="ucolors">', '<div id="ucolors" hidden>'), ('data-gt="renk"', 'data-gt="renk" hidden'),
@@ -307,6 +312,7 @@ def header(R, H, skip):
           <a href="{R}referanslar/">Referanslar ve örnek işler<span>Bize güvenen markalar</span></a>
           <a href="{H}#ihracat">İhracat<span>Avrupa'dan Amerika'ya</span></a>
           <a href="{R}sss/">Sıkça sorulan sorular<span>Ölçü, baskı, gıda uygunluğu</span></a>
+          <a href="{R}kg-adet-hesaplama/">Kg – adet hesaplama<span>Kaç kilo kaç adet eder?</span></a>
         </div></div></section>
       <section class="xi" data-xi="3"><button type="button" class="xh" aria-expanded="false"><span class="xn">04</span>Size ulaşmak istiyorum<span class="xar">→</span></button>
         <div class="xp"><div class="xcontact">
@@ -345,7 +351,7 @@ def quick(R, show):
   <div class="qalt"><a href="tel:+902126516669">0212 651 66 69</a><a href="https://wa.me/905357183598">WhatsApp</a></div>
 </div><div class="qbg" data-qclose></div>'''
 
-PJS = json.dumps([[q['name'], purl(q), q['cat'], q['icon'], q['id'], q['draw'], q['koruk'], q['std'], q['ust'], q.get('halitab'), re.split(r'(?<=[.!?])\s', q['desc'], 1)[0], {'d': q['desc'], 'f': q.get('feats', []), 'x': q.get('facts', []), 'z': [[r[1], r[2], (r[4] if len(r) > 4 else 'std')] for r in q.get('sizes', []) if '[' not in r[1]], 'n': q.get('sizenote', ''), 'q': [list(x) for x in q.get('faq', [])][:5], 'img': 'assets/urun/hali-baskisiz.webp' if q['id'] == 'hali-poseti' else '', 'k': q.get('kargo'), 'm': q.get('minq'), 'np': q.get('noprint')}] for q in PRODS], ensure_ascii=False)
+PJS = json.dumps([[q['name'], purl(q), q['cat'], q['icon'], q['id'], q['draw'], q['koruk'], q['std'], q['ust'], q.get('halitab'), re.split(r'(?<=[.!?])\s', q['desc'], 1)[0], {'d': q['desc'], 'f': q.get('feats', []), 'x': q.get('facts', []), 'z': [[r[1], r[2], (r[4] if len(r) > 4 else 'std')] for r in q.get('sizes', []) if '[' not in r[1]], 'n': q.get('sizenote', ''), 'q': [list(x) for x in q.get('faq', [])][:5], 'img': 'assets/urun/hali-baskisiz.webp' if q['id'] == 'hali-poseti' else '', 'k': q.get('kargo'), 'm': q.get('minq'), 'np': q.get('noprint'), 'kp': q.get('kpk')}] for q in PRODS], ensure_ascii=False)
 
 def nbsp_fix(html):
   """Ölçü ve birimler satır sonunda bölünmesin: '5 cm', '+ 5', '45 × 55' bitişik kalır (yalnız görünen metinde; script/style hariç)."""

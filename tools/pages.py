@@ -405,3 +405,20 @@ def urunler_html(CATS, PRODS, purl, esc):
     out += f'<section class="wrap" id="g-{k}" style="padding-bottom:40px;scroll-margin-top:150px"><div class="ugh"><h2>{esc(c["name"])}</h2><a href="{{{{R}}}}urunler/{k}/">Gruba git →</a></div><div class="pgrid">{cards}</div></section>'
   out += f'''<section class="wrap" style="padding-bottom:72px"><div class="eldora"><div><span class="eyebrow">HEMEN SATIN AL</span><b>Hazır kargo poşeti mi lazım?</b><p>Standart ölçülerdeki baskısız kargo poşetlerini sitemizden kredi kartıyla hemen sipariş edin.</p></div><a class="btn" href="{ELDORA}" target="_blank" rel="noopener">Hemen satın al ↗</a></div></section>'''
   return out
+
+
+# Kg – adet hesaplayıcı (fiyat yok; teklif formuna doğru miktar gelsin diye)
+HESAP = '''<section class="wrap kc" id="kgcalc">
+  <div class="kchead"><span class="eyebrow">HESAPLAMA ARACI</span>
+    <h1>Kaç kilo kaç adet eder?</h1>
+    <p class="muted">Poşetleri adetle de kiloyla da alabilirsiniz. Elinizdeki miktarı girin, karşılığını görün; teklif isterken doğru miktarı yazın.</p></div>
+  <div class="kctabs" role="tablist" aria-label="Hesaplama türü">
+    <button type="button" role="tab" data-km="tablo" aria-selected="true" class="on">Ürün tablomuzdan</button>
+    <button type="button" role="tab" data-km="olcu" aria-selected="false">Ölçüye göre hesapla</button>
+  </div>
+  <div class="kcgrid">
+    <div class="kcform" id="kcform"></div>
+    <aside class="kcres" id="kcres" aria-live="polite"></aside>
+  </div>
+  <p class="muted kcnote" id="kcnote"></p>
+</section>'''

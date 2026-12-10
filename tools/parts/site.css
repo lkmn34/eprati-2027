@@ -1208,3 +1208,21 @@ tr.on .hbar i{background:var(--green)}.hm{display:inline-block;width:56px;text-a
 /* tasarım ekranı: seçilen ölçü çubuğu */
 .szbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;background:#F4F6FB;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:-4px 0 18px;font-size:15px;color:var(--ink)}
 .szbar b{font-size:17px;color:var(--navy)}.szbar a{margin-left:auto;font-weight:700;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+/* Kg – adet hesaplayıcı */
+.kc{padding:36px 0 56px}.kchead h1{font-size:clamp(30px,4vw,44px);margin:6px 0 10px}.kchead p{max-width:60ch;margin:0 0 22px}
+.kctabs{display:inline-flex;gap:4px;background:#EEF1F6;border-radius:14px;padding:4px;margin:0 0 20px}
+.kctabs button{border:0;background:none;padding:10px 16px;border-radius:10px;font:600 15px Inter,sans-serif;color:var(--mut);cursor:pointer}.kctabs button.on{background:#fff;color:var(--navy);box-shadow:0 2px 6px rgba(25,27,69,.08)}
+.kcgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+.kcform,.kcres{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.kcform .ulab{margin:14px 0 8px}.kcform .ulab:first-child{margin-top:0}
+.kcsel{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font:500 15px Inter,sans-serif;background:#fff}
+.kcqty{display:flex;gap:10px;align-items:center}.kcqty input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:12px;padding:12px;font:500 16px Inter,sans-serif}
+.kcform .fld small{font-weight:400;color:var(--mut)}
+.kcex{margin-top:16px;border:1px dashed var(--line);background:#F7F8FB;border-radius:10px;padding:8px 12px;font:500 13.5px Inter,sans-serif;color:var(--navy);cursor:pointer}
+.kcres{position:sticky;top:96px}.kcres h3{margin:4px 0 14px;font-size:19px}
+.kcbig{background:#F4F6FB;border-radius:14px;padding:14px 16px;margin:0 0 10px}.kcbig b{display:block;font-size:24px;color:var(--navy)}.kcbig span{font-size:13px;color:var(--mut)}
+.kcout{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;background:#F5FBF6;border:1px solid #BFE0C6;border-radius:14px;padding:14px 16px;margin:4px 0 12px}.kcout b{font-size:24px;color:var(--green)}
+.kcbtn{margin:6px 8px 0 0}.kcnote{font-size:13px;margin:16px 0 0;max-width:90ch}
+@media (max-width:820px){.kcgrid{grid-template-columns:1fr}.kcres{position:static}}
+.kcgrid>*{min-width:0}.kcsel{max-width:100%;text-overflow:ellipsis}.kctabs{max-width:100%;flex-wrap:wrap}
+.kclink{display:inline-block;margin:0 0 14px;font-weight:700;color:var(--navy);text-decoration:underline;text-underline-offset:3px}

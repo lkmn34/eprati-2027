@@ -363,6 +363,56 @@ if('IntersectionObserver' in window&&!calm){
 })();
 
 var EP=window.EPR_P||[];var EMRE=/^\S+@\S+\.\S+$/;var NOTICE='<div class="pnote" role="note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span><b>Bu bir önizlemedir.</b> Görseller temsilidir; nihai tasarım, renk tonları ve baskı yerleşimi sipariş aşamasında tasarım ekibimizle birlikte netleştirilir.</span></div>';function purlOf(name){for(var i=0;i<EP.length;i++)if(EP[i][0]===name)return R+EP[i][1];return R+'urunler/'}
+/* ---- Kg – adet hesaplayıcı (fiyat yok). Tablo modu: Eprati'nin ölçtüğü değerler; ölçü modu: film alanı × kalınlık × yoğunluk ---- */
+if($('#kgcalc'))(function(){
+  function P(id){for(var i=0;i<EP.length;i++)if(EP[i][4]===id)return EP[i];return null}
+  var KU=P('kuru-temizleme-poseti'),HA=P('hali-poseti');
+  var TB=[];if(KU&&KU[11]&&KU[11].kp)TB.push({id:'kuru',name:'Kuru temizleme poşeti',url:KU[1],unit:'adet',rows:Object.keys(KU[11].kp).map(function(k){return [k,parseFloat(KU[11].kp[k])]})});
+  if(HA&&HA[9])TB.push({id:'hali',name:'Halı poşeti (rulo)',url:HA[1],unit:'metre',rows:HA[9].map(function(r){return [r[0]+' cm en · '+r[2],r[1]]})});
+  var DENS={'LDPE (şeffaf)':0.92,'HDPE (hışır)':0.95},S={m:'tablo',t:0,r:0,q:'',qu:'kg',en:'',boy:'',kor:'',mik:'',mat:'LDPE (şeffaf)'};
+  function n(v){v=parseFloat(String(v).replace(',','.'));return isFinite(v)&&v>0?v:0}
+  function f(v,d){return v.toLocaleString('tr-TR',{maximumFractionDigits:d==null?0:d,minimumFractionDigits:0})}
+  function chips(k,arr,cur){return '<div class="szchips kcchips">'+arr.map(function(a,i){var on=i===cur;return '<button type="button" data-'+k+'="'+i+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+esc(a)+'</button>'}).join('')+'</div>'}
+  function seg(k,arr,cur){return '<div class="seg" role="group">'+arr.map(function(a){return '<button type="button" data-'+k+'="'+a+'" class="'+(a===cur?'on':'')+'">'+a+'</button>'}).join('')+'</div>'}
+  function form(){var h='';
+    if(S.m==='tablo'){var T=TB[S.t];h+='<p class="ulab">Ürün</p>'+chips('kt',TB.map(function(x){return x.name}),S.t)+
+      '<p class="ulab">Ölçü</p><select class="kcsel" data-kr>'+T.rows.map(function(r,i){return '<option value="'+i+'"'+(i===S.r?' selected':'')+'>'+esc(r[0])+'</option>'}).join('')+'</select>';
+      var us=['kg',T.unit];if(us.indexOf(S.qu)<0)S.qu='kg';
+      h+='<p class="ulab">Miktar</p><div class="kcqty"><input type="number" inputmode="decimal" min="0" data-kq value="'+esc(S.q)+'" placeholder="ör. '+(S.qu==='kg'?(T.id==='hali'?'30':'25'):(T.id==='hali'?'1000':'1000'))+'" aria-label="Miktar">'+seg('ku',us,S.qu)+'</div>'}
+    else{h+='<div class="f3 two"><label class="fld">En (cm)<input type="number" inputmode="decimal" data-kf="en" value="'+esc(S.en)+'" placeholder="ör. 60"></label><label class="fld">Boy (cm)<input type="number" inputmode="decimal" data-kf="boy" value="'+esc(S.boy)+'" placeholder="ör. 90"></label></div>'+
+      '<div class="f3 two"><label class="fld">Yan körük (cm) <small>varsa</small><input type="number" inputmode="decimal" data-kf="kor" value="'+esc(S.kor)+'" placeholder="ör. 14"></label><label class="fld">Kalınlık (mikron)<input type="number" inputmode="decimal" data-kf="mik" value="'+esc(S.mik)+'" placeholder="ör. 20"></label></div>'+
+      '<p class="ulab">Hammadde</p>'+seg('kd',Object.keys(DENS),S.mat)+
+      '<p class="ulab">Miktar <small class="muted">isteğe bağlı</small></p><div class="kcqty"><input type="number" inputmode="decimal" min="0" data-kq value="'+esc(S.q)+'" placeholder="ör. 10000" aria-label="Miktar">'+seg('ku',['adet','kg'],S.qu==='metre'?'adet':S.qu)+'</div>'+
+      '<button type="button" class="kcex" data-kex>Örnek: 60 × 90 cm, 20 mikron şeffaf</button>'}
+    $('#kcform').innerHTML=h;res()}
+  function card(big,lab){return '<div class="kcbig"><b>'+big+'</b><span>'+lab+'</span></div>'}
+  function res(){var h='',note='';
+    if(S.m==='tablo'){var T=TB[S.t],r=T.rows[S.r],per=r[1],q=n(S.q),u=T.unit;
+      h+='<span class="eyebrow">'+esc(T.name)+'</span><h3>'+esc(r[0])+'</h3>'+card('1 kg ≈ '+f(per,1)+' '+u,'Eprati üretim tablosu')+
+        (u==='adet'?card(f(1000/per,1)+' g','bir poşetin yaklaşık ağırlığı'):'');
+      if(q){var out=S.qu==='kg'?f(q*per)+' '+u:f(q/per,1)+' kg';h+='<div class="kcout"><span>'+f(q,S.qu==='kg'?1:0)+' '+S.qu+' ≈</span><b>'+out+'</b></div>'}
+      note=T.id==='hali'?'Halı poşeti ortalama 30 kg\'lık sonsuz rulolar halinde, bobin darası düşülerek net kilo ile satılır. Metre değeri ortalamadır; kalınlığa göre değişir.':'Değerler Eprati üretim tablosundaki ortalamalardır; kalınlık ve hammaddeye göre değişebilir.';
+      h+='<a class="btn kcbtn" href="'+R+T.url+'">'+esc(T.name)+' sayfası →</a>'}
+    else{var en=n(S.en),bo=n(S.boy),ko=n(S.kor),mi=n(S.mik),d=DENS[S.mat];
+      if(en&&bo&&mi){var cev=2*(en+2*ko),g=cev*bo*mi*1e-4*d,per=1000/g,q=n(S.q);
+        h+='<span class="eyebrow">Yaklaşık sonuç</span><h3>'+f(en,1)+(ko?'+'+f(ko,1)+'+'+f(ko,1):'')+' × '+f(bo,1)+' cm · '+f(mi,1)+' mikron</h3>'+card(f(g,1)+' g','bir poşetin yaklaşık ağırlığı')+card('1 kg ≈ '+f(per,0)+' adet',S.mat);
+        if(q){var out2=S.qu==='kg'?f(q*per)+' adet':f(q*g/1000,1)+' kg';h+='<div class="kcout"><span>'+f(q,S.qu==='kg'?1:0)+' '+S.qu+' ≈</span><b>'+out2+'</b></div>'}}
+      else h+='<span class="eyebrow">Sonuç</span><p class="muted" style="margin:8px 0 0">En, boy ve kalınlığı girin; bir poşetin ağırlığı ve 1 kilodaki adet burada görünür.</p>';
+      note='Hesap: poşetin açılmış film alanı (2 × (en + 2 × körük) × boy) × kalınlık × hammadde yoğunluğu (LDPE 0,92, HDPE 0,95 g/cm³). Sap kesimi, dikiş ve baskı payı hesaba katılmaz; gerçek değer birkaç yüzde farklı olabilir. Kesin miktarı teklifte netleştiririz.'}
+    h+='<a class="btn ghost kcbtn" href="'+R+'poset-asistani/">Teklif al →</a>';
+    $('#kcres').innerHTML=h;$('#kcnote').textContent=note}
+  $('#kgcalc').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    if(b.hasAttribute('data-km')){S.m=b.getAttribute('data-km');document.querySelectorAll('[data-km]').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});S.q='';S.qu=S.m==='tablo'?'kg':'adet';form();return}
+    if(b.hasAttribute('data-kt')){S.t=+b.getAttribute('data-kt');S.r=0;S.q='';form();return}
+    if(b.hasAttribute('data-ku')){S.qu=b.getAttribute('data-ku');form();return}
+    if(b.hasAttribute('data-kd')){S.mat=b.getAttribute('data-kd');form();return}
+    if(b.hasAttribute('data-kex')){S.en='60';S.boy='90';S.kor='';S.mik='20';S.mat='LDPE (şeffaf)';form();return}});
+  $('#kgcalc').addEventListener('input',function(e){var t=e.target;
+    if(t.hasAttribute('data-kq'))S.q=t.value;else if(t.hasAttribute('data-kf'))S[t.getAttribute('data-kf')]=t.value;else return;res()});
+  $('#kgcalc').addEventListener('change',function(e){if(e.target.hasAttribute('data-kr')){S.r=+e.target.value;res()}});
+  var qp=new URLSearchParams(location.search);if(qp.get('urun')==='hali')S.t=Math.max(0,TB.map(function(x){return x.id}).indexOf('hali'));
+  form();
+})();
 /* dil seçici */
 Array.prototype.forEach.call(document.querySelectorAll('.langsw'),function(w){var b=w.querySelector('.langbtn'),m=w.querySelector('.langmenu');
   b.addEventListener('click',function(e){e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden)});
