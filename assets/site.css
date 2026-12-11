@@ -1226,3 +1226,24 @@ tr.on .hbar i{background:var(--green)}.hm{display:inline-block;width:56px;text-a
 @media (max-width:820px){.kcgrid{grid-template-columns:1fr}.kcres{position:static}}
 .kcgrid>*{min-width:0}.kcsel{max-width:100%;text-overflow:ellipsis}.kctabs{max-width:100%;flex-wrap:wrap}
 .kclink{display:inline-block;margin:0 0 14px;font-weight:700;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+
+/* Mağazanızda görün (atlet, deneme) */
+.scnbtn{position:absolute;left:10px;bottom:10px;min-height:36px;padding:0 14px;border-radius:999px;border:0;background:var(--green);color:#fff;font:600 13px Inter,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(25,27,69,.18)}
+.scnbtn:hover{background:#1d6a30}
+.scn{position:fixed;inset:0;z-index:1000;background:rgba(17,19,48,.62);display:flex;align-items:center;justify-content:center;padding:16px}
+.scnbox{background:#fff;border-radius:18px;max-width:980px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.scnhd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.scnhd h2{margin:0;font-size:22px}
+.scnx{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:24px;line-height:1;cursor:pointer;color:var(--ink)}
+.scntabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.scntabs button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 14px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.scntabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+#scncv{display:block;max-width:100%;max-height:60vh;margin:0 auto;border-radius:12px;touch-action:none;background:#F2F4F1}
+.scnctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:12px 0 4px;min-height:40px}
+.scnup{cursor:pointer}
+.scnsz{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
+.scnsz input{width:160px}
+.scnhint{font-size:14px}
+.scnft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:12px;margin-top:8px}
+.scnft p{margin:0;font-size:13px;flex:1 1 320px}
+@media(max-width:640px){.scnbox{padding:14px}.scnhd h2{font-size:18px}.scnsz input{width:120px}}
