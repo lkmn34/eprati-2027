@@ -138,7 +138,7 @@ def sertifika_html(PRODS, purl, esc):
       Fırın, manav, şarküteri ve gıda üreticileri bu numarayı denetimlerde ve tedarikçi dosyalarında kullanabilir.</p>
       <p class="cfl">Bu belgeyle üretilen ürünler</p>
       <div class="cfood">{food}</div>
-      <div class="cfbtn"><button type="button" class="btn" {data(0, CERTS[0])}>Belgeyi görüntüle</button><a class="btn ghost" href="mailto:satis@eprati.com?subject=G%C4%B1da%20tescil%20belgesi%20talebi">Kopyasını iste</a></div>
+      <div class="cfbtn"><button type="button" class="btn" {data(0, CERTS[0])}>Belgeyi görüntüle</button></div>
     </div></article>'''
   items = ''
   for i, c in enumerate(CERTS[1:], 1):
