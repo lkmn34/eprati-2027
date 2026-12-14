@@ -1256,4 +1256,61 @@ if($('#kgfig')){
   kgDraw();
 }
 }
+/* ---- Ana sayfa: sıvı geçişle baskısız → baskılı poşet (deneme) ----
+   İki doku tarayıcıda çizilir (drawAtletPhoto). WebGL ile imleci izleyen bir maske (ping-pong),
+   gürültüyle bozularak sıvı gibi yayılır ve söner; maskenin olduğu yerde baskılı poşet görünür. */
+(function(){var cv=document.getElementById('rvlcv');if(!cv)return;
+  var BG='#E9EDF5',TS=900,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tex(printed){var c=document.createElement('canvas');var r=drawAtletPhoto(c,{tip:'atlet',w:30,g:10,h:60,body:printed?'#24803A':'#FFFFFF',dims:false,big:true,size:[TS,TS],
+      print:printed?function(ar,CW,CH){var p=document.createElement('canvas');p.width=CW;p.height=CH;var x=p.getContext('2d'),cx=(ar.x0+ar.x1)/2,aw=ar.x1-ar.x0,ah=ar.y1-ar.y0;
+        x.fillStyle='#FFFFFF';x.textAlign='center';x.textBaseline='middle';
+        x.font='800 '+Math.round(aw*.16)+'px "Plus Jakarta Sans",Inter,Arial,sans-serif';x.fillText('MARKANIZ',cx,ar.y0+ah*.34);
+        x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=Math.max(2,aw*.008);x.beginPath();x.moveTo(cx-aw*.22,ar.y0+ah*.47);x.lineTo(cx+aw*.22,ar.y0+ah*.47);x.stroke();
+        x.font='600 '+Math.round(aw*.062)+'px Inter,Arial,sans-serif';x.fillText('Logonuz · Adresiniz',cx,ar.y0+ah*.57);x.fillText('0 212 000 00 00',cx,ar.y0+ah*.66);return {c:p}}:null});
+    var o=document.createElement('canvas');o.width=o.height=TS;var q=o.getContext('2d'),g=q.createRadialGradient(TS/2,TS*.45,TS*.1,TS/2,TS/2,TS*.75);g.addColorStop(0,'#F4F6FB');g.addColorStop(1,BG);q.fillStyle=g;q.fillRect(0,0,TS,TS);q.drawImage(c,0,0);return o}
+  function still(){var c2=tex(true),x=cv.getContext('2d');cv.width=cv.height=TS;x.drawImage(c2,0,0);cv.parentNode.classList.add('still')}
+  function start(){var A0=tex(false),B0=tex(true);if(reduce){still();return}
+    var gl=cv.getContext('webgl',{premultipliedAlpha:false,antialias:false});if(!gl){still();return}
+    var VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+    var NOISE='float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p*=2.03;a*=.5;}return s;}';
+    var FS_SIM='precision highp float;varying vec2 v;uniform sampler2D m;uniform vec2 a,b,px;uniform float r,t,on;'+NOISE+
+      'float seg(vec2 p,vec2 a,vec2 b){vec2 pa=p-a,ba=b-a;float k=clamp(dot(pa,ba)/max(dot(ba,ba),1e-6),0.,1.);return length(pa-ba*k);}'+
+      'void main(){vec2 o=(vec2(fbm(v*5.+t*.3),fbm(v*5.+7.3-t*.3))-.5)*.012;vec2 u=v+o;'+
+      'float c=texture2D(m,u).r*.6+(texture2D(m,u+vec2(px.x,0.)).r+texture2D(m,u-vec2(px.x,0.)).r+texture2D(m,u+vec2(0.,px.y)).r+texture2D(m,u-vec2(0.,px.y)).r)*.1;'+
+      'c=c*.993-.0022;float d=seg(v,a,b);c=max(c,on*smoothstep(r,r*.25,d));gl_FragColor=vec4(clamp(c,0.,1.),0.,0.,1.);}';
+    var FS_OUT='precision highp float;varying vec2 v;uniform sampler2D m,ta,tb;uniform float t;'+NOISE+
+      'void main(){float k=texture2D(m,v).r;float nn=fbm(v*6.+t*.2);float s=smoothstep(.30,.40,k+(nn-.5)*.3);float e=s*(1.-s)*4.;'+
+      'vec2 d=(vec2(fbm(v*9.+t*.5),fbm(v*9.-t*.5))-.5)*e*.05;vec2 u=vec2(v.x,1.-v.y)+d;'+
+      'vec3 A=texture2D(ta,u).rgb,B=texture2D(tb,u).rgb;vec3 c=mix(A,B,s);c+=e*clamp(length(B-A)*3.,0.,1.)*vec3(.03,.10,.05);gl_FragColor=vec4(c,1.);}';
+    function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s}
+    function prog(fs){var p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw gl.getProgramInfoLog(p);return p}
+    function mkTex(src,w,h){var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      if(src)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);return t}
+    try{var PS=prog(FS_SIM),PO=prog(FS_OUT)}catch(err){still();return}
+    var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+    var TA=mkTex(A0),TB=mkTex(B0),MS=256,M=[0,1].map(function(){var t=mkTex(null,MS,MS),f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);return {t:t,f:f}}),cur=0;
+    function U(p,n){return gl.getUniformLocation(p,n)}
+    var mouse=null,last=null,lastMove=0,vis=true,t0=performance.now(),raf=0;
+    function size(){var r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1),w=Math.max(1,Math.round(r.width*d));if(cv.width!==w){cv.width=cv.height=w}}
+    function pos(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width,1-(e.clientY-r.top)/r.height]}
+    cv.addEventListener('pointermove',function(e){mouse=pos(e);lastMove=performance.now();cv.parentNode.classList.add('used')});
+    cv.addEventListener('pointerdown',function(e){mouse=pos(e);last=mouse;lastMove=performance.now();cv.parentNode.classList.add('used')});
+    cv.addEventListener('pointerleave',function(){mouse=null;last=null});
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(frame)}).observe(cv);
+    function frame(now){raf=0;if(!vis)return;size();var t=(now-t0)/1000,on=1,p=mouse;
+      /* kullanıcı oynamıyorsa kendiliğinden gezinen bir fırça */
+      if(!p||now-lastMove>2500){if(now-lastMove>2500){mouse=null}var k=t*.55;p=[.5+.28*Math.sin(k*1.3),.5+.32*Math.sin(k*.9+1.1)]}
+      var a=last||p;last=p;
+      gl.useProgram(PS);gl.bindFramebuffer(gl.FRAMEBUFFER,M[1-cur].f);gl.viewport(0,0,MS,MS);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,M[cur].t);
+      gl.uniform1i(U(PS,'m'),0);gl.uniform2f(U(PS,'a'),a[0],a[1]);gl.uniform2f(U(PS,'b'),p[0],p[1]);gl.uniform2f(U(PS,'px'),1/MS,1/MS);gl.uniform1f(U(PS,'r'),.12);gl.uniform1f(U(PS,'t'),t);gl.uniform1f(U(PS,'on'),on);
+      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);cur=1-cur;
+      gl.useProgram(PO);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);
+      gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,M[cur].t);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,TA);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,TB);
+      gl.uniform1i(U(PO,'m'),0);gl.uniform1i(U(PO,'ta'),1);gl.uniform1i(U(PO,'tb'),2);gl.uniform1f(U(PO,'t'),t);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+      raf=requestAnimationFrame(frame)}
+    raf=requestAnimationFrame(frame)}
+  try{if(matchMedia('(hover: none)').matches){var hn=cv.parentNode.querySelector('.rvl-hint');if(hn)hn.textContent='Parmağınızla poşetin üzerinde gezinin'}}catch(e){}
+  function wait(){if(ATP.ready){if(document.fonts&&document.fonts.ready)document.fonts.ready.then(start);else start()}else setTimeout(wait,120)}wait();
+})();
 })();
