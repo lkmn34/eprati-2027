@@ -166,8 +166,8 @@ var ATP={ready:false,wait:[]};
   function cvOf(id){var k=document.createElement('canvas');k.width=W;k.height=H;k.getContext('2d').putImageData(id,0,0);return k}
   ATP.shade=cvOf(sh);ATP.gloss=cvOf(gl);ATP.mask=cvOf(mk);ATP.W=W;ATP.H=H;ATP.ready=true;
   ATP.wait.forEach(function(cv){if(cv._atpOpt)drawTaslak(cv,cv._atpOpt)});ATP.wait=[]}catch(e){}};im.src=R+'assets/urun/atlet-foto.webp'})();
-/* fotoğraftaki oranlar (ölçüldü): sap kesiminin dibi boyun %28,3'ü */
-var ATP_MOUTH=.283;
+/* fotoğraftaki oranlar (ölçüldü): sap kesiminin dibi boyun %32,2'si (ŞOK fotoğrafından baskısız taban, 14 Aralık) */
+var ATP_MOUTH=.322;
 function drawAtletPhoto(cv,opt){
   var CW=(opt.size||[900,900])[0],CH=(opt.size||[900,900])[1];if(cv.width!==CW||cv.height!==CH){cv.width=CW;cv.height=CH}
   var x=cv.getContext('2d'),w=Math.max(1,opt.w),h=Math.max(1,opt.h),g=Math.max(0,opt.g||0),r=clampN(w/h,.45,.72),pad=opt.big?Math.max(14,CW*.02):Math.max(24,CW*.04),FS=Math.max(16,CW/27);
