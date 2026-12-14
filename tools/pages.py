@@ -125,7 +125,7 @@ def _thumb(img, big=False):
 
 def sertifika_html(PRODS, purl, esc):
   n, by, no, cat, img = CERTS[0]
-  food = ''.join(f'<a href="{{{{R}}}}{purl(q)}">{esc(q["name"])}</a>' for q in PRODS if q.get('food'))
+  food = ''.join(f'<span>{esc(q["name"])}</span>' for q in PRODS if q.get('food'))
   data = lambda i, c: f'data-lb="{i}" data-t="{esc(c[0] or "Sertifika")}" data-s="{esc(c[1] or "")}" data-img="{c[4] or ""}"'
   feat = f'''<article class="cfeat">
     <button type="button" class="cthumb big" {data(0, CERTS[0])} aria-label="{n} belgesini büyüt">{_thumb(img, True)}<span class="zoomi" aria-hidden="true">⤢</span></button>
@@ -133,7 +133,7 @@ def sertifika_html(PRODS, purl, esc):
       <span class="eyebrow">ÖNE ÇIKAN BELGE · GIDA</span>
       <h2>{n}</h2>
       <p class="cby">{by}</p>
-      <div class="cno"><span>Kayıt no</span><b id="cnoval">TR-34-K-282635</b><button type="button" class="copyb" data-copy="TR-34-K-282635">Kopyala</button></div>
+      <div class="cno"><span>Kayıt no</span><b id="cnoval">TR-34-K-282635</b></div>
       <p class="muted">Tesisimizin 5996 sayılı Kanun kapsamında Tarım ve Orman Bakanlığı'na kayıtlı bir işletme olduğunu gösterir. Faaliyet konusu: plastik esaslı madde ve malzeme üretimi; ilk veriliş tarihi 18.11.2024.
       Fırın, manav, şarküteri ve gıda üreticileri bu numarayı denetimlerde ve tedarikçi dosyalarında kullanabilir.</p>
       <p class="cfl">Bu belgeyle üretilen ürünler</p>

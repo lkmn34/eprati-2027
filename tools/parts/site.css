@@ -906,8 +906,7 @@ footer .flegal a:hover{color:#fff;text-decoration:underline}
 .cfbody>p.muted{line-height:1.65;max-width:640px;margin:0 0 18px}
 .cfl{font-weight:600;font-size:14px;margin:0 0 8px}
 .cfood{display:flex;flex-wrap:wrap;margin:0 -4px 18px}
-.cfood a{margin:0 4px 8px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;background:var(--bg)}
-.cfood a:hover{border-color:var(--leaf);color:var(--green)}
+.cfood span{margin:0 4px 8px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;background:var(--bg)}
 .cfbtn{display:flex;flex-wrap:wrap}.cfbtn .btn{margin:0 10px 10px 0}
 .clist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:12px}
 .citem{display:flex;align-items:center;text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,box-shadow .2s,transform .2s;min-width:0}
