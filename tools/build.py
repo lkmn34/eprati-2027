@@ -251,6 +251,9 @@ def prod_fill(html, p, R):
                    ('<div id="ucolors">', '<div id="ucolors" hidden>'), ('<a class="btn pcta" data-as', '<a hidden class="btn pcta" data-as')]:
       html = html.replace(a_, b_, 1)
     html = html.replace('<div class="facts">', '<div id="kargo"></div><div class="facts">', 1)
+    if p.get('works'):
+      kw = ''.join(f'<figure><img src="../../../assets/isler/{w[0]}" alt="{esc(w[1])} için üretilen {esc(p["name"])}" loading="lazy"><figcaption><b>{esc(w[1])}</b> · {esc(w[2])}</figcaption></figure>' for w in p['works'])
+      html = html.replace('<div class="viewer" id="viewer" hidden>', f'<div class="kworks"><p class="ulab">İş örnekleri</p>{kw}</div><div class="viewer" id="viewer" hidden>', 1)
   return html.replace('<main id="pg-urun">', '<main id="pg-urun" data-product="' + esc(json.dumps(data, ensure_ascii=False)) + '">', 1)
 
 LANGS = '<div class="langsw"><button type="button" class="langbtn" aria-haspopup="true" aria-expanded="false" aria-label="Dil seçimi"><span class="flag f-tr"></span>TR<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="langmenu" hidden><a href="#" aria-current="true"><span class="flag f-tr"></span>Türkçe</a><a href="#" class="soon" aria-disabled="true"><span class="flag f-en"></span>English <em>yakında</em></a><a href="#" class="soon" aria-disabled="true"><span class="flag f-de"></span>Deutsch <em>yakında</em></a></div></div>'

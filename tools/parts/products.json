@@ -376,7 +376,38 @@
     ]
    ],
    "sizenote": "Ölçüler en + yan körükler × boy olarak verilmiştir. Fırın ölçülerinde ekmek sayısı 230 gramlık ekmeğe göredir. Standart dışı ölçüler de üretilebilir.",
-   "works": [],
+   "works": [
+    [
+     "sok-atlet.webp",
+     "ŞOK Market",
+     "sarı, 2 renk baskı"
+    ],
+    [
+     "zirhli-gross-atlet.webp",
+     "Zırhlı Gross",
+     "beyaz, 2 renk baskı"
+    ],
+    [
+     "keban-et-atlet.webp",
+     "Keban Et",
+     "beyaz, 1 renk baskı"
+    ],
+    [
+     "yemeksepeti-atlet.webp",
+     "Yemeksepeti",
+     "kırmızı, 1 renk baskı"
+    ],
+    [
+     "et-ve-sut-kurumu-atlet.webp",
+     "Et ve Süt Kurumu",
+     "beyaz, 3 renk baskı"
+    ],
+    [
+     "green-salads-atlet.webp",
+     "Green Salads",
+     "beyaz, 2 renk baskı"
+    ]
+   ],
    "feats": [],
    "faq": [
     [
@@ -645,7 +676,13 @@
      ]
     ]
    ],
-   "works": [],
+   "works": [
+    [
+     "turkish-support-services-elgecme.webp",
+     "Turkish Support Services",
+     "beyaz, 2 renk baskı"
+    ]
+   ],
    "feats": [
     "Takviyeli veya takviyesiz üretim",
     "Dikey ve yatay form",
@@ -979,7 +1016,23 @@
      ""
     ]
    ],
-   "works": [],
+   "works": [
+    [
+     "ipek-pismaniye-kulplu.webp",
+     "İpek Pişmaniye",
+     "kırmızı kulp, çizgili baskı"
+    ],
+    [
+     "seyidoglu-kulplu.webp",
+     "Seyidoğlu · Sultan Bacı",
+     "vizon, aynı renk kulp"
+    ],
+    [
+     "ekmekci-gurme-kulplu.webp",
+     "Ekmekçi Gurme",
+     "beyaz, altın kulp"
+    ]
+   ],
    "feats": [
     "Poşet, kulp ve baskı renkleri ayrı seçilebilir",
     "Yaş pasta, baklava ve kuru pasta kutularına uygun ölçüler",
@@ -1159,6 +1212,13 @@
     [
      "Nasıl teklif alırım?",
      "Ölçüyü seçip \"Teklif al\" butonuna tıklayın ya da satis@eprati.com adresine yazın. Satış ekibimiz en kısa sürede size döner."
+    ]
+   ],
+   "works": [
+    [
+     "kargo-matt-notebook.webp",
+     "Matt Notebook",
+     "yılbaşı tasarımı (maket)"
     ]
    ]
   },
