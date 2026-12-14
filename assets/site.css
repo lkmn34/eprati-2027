@@ -1248,3 +1248,19 @@ tr.on .hbar i{background:var(--green)}.hm{display:inline-block;width:56px;text-a
 /* Hero başlığı: satırlar ayrık, ikinci satır kalın ve biraz aşağıda */
 .hero h1{line-height:1.14;letter-spacing:-.01em}
 .hero h1 span{display:block;margin-top:.18em;font-weight:800;letter-spacing:.01em}
+
+/* Ana sayfa: kg – adet tahmin */
+.kgq-in{display:flex;flex-wrap:wrap;align-items:center;gap:32px 56px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:40px}
+.kgq-tx{flex:1 1 360px;min-width:0}.kgq-tx .h2{margin:10px 0 12px}.kgq-tx p{margin:0 0 20px;max-width:52ch}
+.kgq-card{flex:1 1 340px;min-width:0;background:var(--lg);border-radius:20px;padding:24px}
+.kgq-q{margin:0 0 16px;font-size:16px;line-height:1.5}
+.kgq-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kgq-opts button{min-height:56px;border-radius:14px;border:2px solid var(--line);background:#fff;font:700 16px 'Plus Jakarta Sans',Inter,sans-serif;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
+.kgq-opts button:hover:not(:disabled){border-color:var(--green)}
+.kgq-opts button:disabled{cursor:default}
+.kgq-opts button.ok{border-color:var(--green);background:var(--green);color:#fff}
+.kgq-opts button.no{border-color:#C0392B;color:#C0392B;text-decoration:line-through}
+.kgq-ans{margin-top:16px;font-size:15px;line-height:1.55;color:var(--ink)}
+.kgq-ans b{display:block;font-size:17px;color:var(--green);margin-bottom:4px}
+.kgq-ans a{display:inline-block;margin-top:10px;font-weight:700;color:var(--navy)}
+@media(max-width:640px){.kgq-in{padding:22px}.kgq-opts{grid-template-columns:1fr}}

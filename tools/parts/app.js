@@ -1319,4 +1319,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     else if(typeof A!=='undefined'&&A.prod&&A.prod!=='oneri'){nm=recommend();sz=A.size?sizeLabel():'';cl=A.noprint||A.kargo?'':(A.color||'')}}catch(err){}
   var msg='Merhaba, '+(nm?nm+' için ':'')+'teklif almak istiyorum.'+(sz&&sz!=='—'?' Ölçü: '+sz+'.':'')+(cl?' Renk: '+cl+'.':'');
   a.href='https://wa.me/905357183598?text='+encodeURIComponent(msg)});
+/* ---- Ana sayfa: kg – adet tahmin kutusu (değerler products.json kpk / halitab ile aynı, Eprati ölçümü) ---- */
+(function(){var q=document.getElementById('kgq');if(!q)return;q.addEventListener('click',function(e){var b=e.target.closest('[data-kgq]');if(!b)return;var v=b.getAttribute('data-kgq'),ok=v==='50';
+  Array.prototype.forEach.call(q.querySelectorAll('[data-kgq]'),function(x){var c=x.getAttribute('data-kgq')==='50';x.classList.toggle('ok',c);x.classList.toggle('no',x===b&&!c);x.disabled=true});
+  var a=document.getElementById('kgqans');a.hidden=false;a.innerHTML='<b>'+(ok?'Doğru tahmin!':'Cevap: yaklaşık 50 adet.')+'</b> 1 kg 60 × 90 cm kuru temizleme poşetinde yaklaşık 50 adet var; 60 × 180 cm abiye boyunda bu sayı 25\'e iner. Halı poşetinde de 40 cm\'lik rulonun 1 kilosu yaklaşık 90 metre eder.<a href="'+R+'kg-adet-hesaplama/">Kendi poşetinizi hesaplayın →</a>'})})();
 })();
