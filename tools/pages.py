@@ -98,7 +98,7 @@ HAKKIMIZDA = f'''<section class="wrap shero"><div>
 </section>
 <section class="wrap sec2" style="padding-top:0">
   <div class="links3">
-    <a class="card" href="{{{{R}}}}sertifikalarimiz/"><b>Sertifikalarımız →</b><span class="muted">Gıda tescil ve kalite belgelerimiz</span></a>
+    <a class="card" href="{{{{R}}}}sertifikalarimiz/"><b>Sertifikalarımız →</b><span class="muted">Gıda kayıt, ISO ve çevre belgelerimiz</span></a>
     <a class="card" href="{{{{R}}}}referanslar/"><b>Referanslarımız →</b><span class="muted">Bize güvenen markalar ve örnek işler</span></a>
     <a class="card" href="https://www.youtube.com/watch?v=Y5AYxRgwYEs" target="_blank" rel="noopener"><b>Fabrikamızı izleyin ↗</b><span class="muted">Üretimden kısa bir video</span></a>
   </div>
@@ -107,13 +107,13 @@ HAKKIMIZDA = f'''<section class="wrap shero"><div>
 # ---------------------------------------------------------------- SERTİFİKALAR
 # (ad, veren kurum / kapsam, no·tarih, kategori, görsel dosyası [assets/sertifikalar/...] ya da None)
 CERTS = [
-  ('Gıda Tescil Belgesi', 'T.C. Tarım ve Orman Bakanlığı', 'TR-34-K-282635 · 2025', 'Gıda', None),
-  ('ISO 45001', 'İş Sağlığı ve Güvenliği Yönetim Sistemi', None, 'İş güvenliği', None),
-  (None, None, None, 'Kalite', None),
-  (None, None, None, 'Kalite', None),
-  (None, None, None, 'Diğer', None),
-  (None, None, None, 'Diğer', None),
-  (None, None, None, 'Diğer', None),
+  ('İşletme Kayıt Belgesi (gıda)', 'Beylikdüzü İlçe Tarım ve Orman Müdürlüğü', 'Kayıt no TR-34-K-282635 · İlk veriliş 18.11.2024', 'Gıda', 'isletme-kayit-belgesi.webp'),
+  ('ISO 9001:2015', 'Kalite Yönetim Sistemi · Invicta Assurance International', 'No MTS-32719 · Geçerlilik 07.09.2027', 'Kalite', 'iso-9001.webp'),
+  ('ISO 22000', 'Gıda Güvenliği Yönetim Sistemi · IDCERT', 'No HACCP-100473 · Geçerlilik 07.09.2027', 'Gıda güvenliği', 'iso-22000.webp'),
+  ('ISO 14001:2015', 'Çevre Yönetim Sistemi · Invicta Assurance International', 'No MTS-32720 · Geçerlilik 07.09.2027', 'Çevre', 'iso-14001.webp'),
+  ('ISO 45001', 'İş Sağlığı ve Güvenliği Yönetim Sistemi · IDCERT', 'No OHSAS-100474 · Geçerlilik 07.09.2027', 'İş güvenliği', 'iso-45001.webp'),
+  ('ISO 10002', 'Müşteri Memnuniyeti Yönetim Sistemi · IDCERT', 'No MM-100472 · Geçerlilik 07.09.2027', 'Müşteri memnuniyeti', 'iso-10002.webp'),
+  ('Geçici Faaliyet Belgesi (hava emisyon)', 'İstanbul Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü', 'No 265034820.1.1 · Geçerlilik 02.03.2027', 'Çevre izni', 'gecici-faaliyet-belgesi.webp'),
 ]
 DOC_ICON = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>'
 SEAL = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M9 14.2 7.5 22 12 19.5 16.5 22 15 14.2"/><path d="m9.5 9 1.8 1.8L14.8 7.3"/></svg>'
@@ -134,7 +134,7 @@ def sertifika_html(PRODS, purl, esc):
       <h2>{n}</h2>
       <p class="cby">{by}</p>
       <div class="cno"><span>Kayıt no</span><b id="cnoval">TR-34-K-282635</b><button type="button" class="copyb" data-copy="TR-34-K-282635">Kopyala</button></div>
-      <p class="muted">Gıda ile doğrudan temas eden poşetlerimizin, gıdaya uygun hammaddeden ve kayıtlı bir işletmede üretildiğini gösterir.
+      <p class="muted">Tesisimizin 5996 sayılı Kanun kapsamında Tarım ve Orman Bakanlığı'na kayıtlı bir işletme olduğunu gösterir. Faaliyet konusu: plastik esaslı madde ve malzeme üretimi; ilk veriliş tarihi 18.11.2024.
       Fırın, manav, şarküteri ve gıda üreticileri bu numarayı denetimlerde ve tedarikçi dosyalarında kullanabilir.</p>
       <p class="cfl">Bu belgeyle üretilen ürünler</p>
       <div class="cfood">{food}</div>
@@ -150,9 +150,9 @@ def sertifika_html(PRODS, purl, esc):
               f'<span class="ciarr" aria-hidden="true">→</span></button>')
   return f'''<section class="wrap shero chero"><div>
   <span class="eyebrow">SERTİFİKALARIMIZ</span><h1>Belgeli üretim, içiniz rahat.</h1>
-  <p>Gıdaya temas eden ambalajlardan iş güvenliğine kadar üretimimizi belgelendiriyoruz.
+  <p>Gıdaya temas eden ambalajlardan kaliteye, çevreye ve iş güvenliğine kadar üretimimizi belgelendiriyoruz.
   Tedarikçi dosyanız için tüm belgelerin güncel kopyasını tek e-postayla gönderiyoruz.</p>
-  <div class="ctrust"><span>{SEAL}<b>Gıdaya uygun</b>TR-34-K-282635</span><span>{SEAL}<b>ISO 45001</b>İş sağlığı ve güvenliği</span><span>{SEAL}<b>{len(CERTS)} belge</b>Kopyası talep üzerine</span></div></div>
+  <div class="ctrust"><span>{SEAL}<b>Gıdaya uygun</b>TR-34-K-282635</span><span>{SEAL}<b>ISO 9001 · 22000</b>Kalite ve gıda güvenliği</span><span>{SEAL}<b>{len(CERTS)} belge</b>Görüntüleyin, kopyasını isteyin</span></div></div>
   <div class="docfan" aria-hidden="true"><i></i><i></i><i><span class="dseal">{SEAL}</span><span class="dl1"></span><span class="dl2"></span><span class="dl3"></span><span class="dl4"></span><span class="dl5"></span></i></div>
 </section>
 <section class="wrap" style="padding-bottom:20px">{feat}</section>
