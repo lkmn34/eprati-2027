@@ -1245,3 +1245,6 @@ tr.on .hbar i{background:var(--green)}.hm{display:inline-block;width:56px;text-a
 .nofrm-b{display:flex;flex-wrap:wrap;gap:8px}.nofrm-b .btn{min-height:42px;padding:0 16px;font-size:14px}
 .nofrm.dark{background:transparent;border-color:#363A8E;margin-top:14px}.nofrm.dark b{color:#fff}.nofrm.dark span{color:var(--onDark)}
 .nofrm.dark .btn.ghost{background:transparent;color:#fff;border-color:#4A4FA0}
+/* Hero başlığı: satırlar ayrık, ikinci satır kalın ve biraz aşağıda */
+.hero h1{line-height:1.14;letter-spacing:-.01em}
+.hero h1 span{display:block;margin-top:.18em;font-weight:800;letter-spacing:.01em}
