@@ -1263,3 +1263,4 @@ tr.on .hbar i{background:var(--green)}.hm{display:inline-block;width:56px;text-a
 .kgq-ans b{display:block;font-size:17px;color:var(--green);margin-bottom:4px}
 .kgq-ans a{display:inline-block;margin-top:10px;font-weight:700;color:var(--navy)}
 @media(max-width:640px){.kgq-in{padding:22px}.kgq-opts{grid-template-columns:1fr}}
+.wbody .wcl{display:block;font-size:13px;color:var(--mut);margin-top:2px}
