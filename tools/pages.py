@@ -387,9 +387,9 @@ def clients_html(key, title):
 def refs_html():
   tiles = ''.join((f'<div class="rtile"><img src="{{{{R}}}}assets/refs/{r["f"]}" alt="{r["ad"]}" loading="lazy"></div>' if r.get('f') else f'<div class="rtile txt"><span>{r["ad"]}</span></div>') for r in REFG['genel'])
   # Gerçek iş fotoğrafları (14 Aralık'ta geri geldi): ŞOK ve Turkish Support Services. Diğerleri yer tutucu.
-  works = [('Atlet poşet','ŞOK Market','sok-atlet.webp'),('El geçmeli poşet','Turkish Support Services','turkish-support-services-elgecme.webp')]
-  w = ''.join(f'<figure class="rwork"><img src="{{{{R}}}}assets/isler/{f}" alt="{d} için üretilen {t.lower()}" loading="lazy"><figcaption><b>{t}</b><span>{d}</span></figcaption></figure>' for t, d, f in works)
-  w += ''.join(f'<figure class="rwork">{photo("İş örneği eklenecek", "4/5")}<figcaption><b>{ph("Ürün adı")}</b><span>{ph("Müşteri / sektör")}</span></figcaption></figure>' for _ in range(4))
+  works = [('Atlet poşet','ŞOK Market','sok-atlet.webp'),('El geçmeli poşet','Turkish Support Services','turkish-support-services-elgecme.webp'),('Kargo poşeti','Matt Notebook · yılbaşı tasarımı (maket)','kargo-matt-notebook.webp')]
+  w = ''.join(f'<figure class="rwork"><img src="{{{{R}}}}assets/isler/{f}" alt="{d.split(" · ")[0]} için {t.lower()}" loading="lazy"><figcaption><b>{t}</b><span>{d}</span></figcaption></figure>' for t, d, f in works)
+  w += ''.join(f'<figure class="rwork">{photo("İş örneği eklenecek", "4/5")}<figcaption><b>{ph("Ürün adı")}</b><span>{ph("Müşteri / sektör")}</span></figcaption></figure>' for _ in range(3))
   return f'''<section class="wrap shero sm"><div><span class="eyebrow">REFERANSLAR</span><h1>Bize güvenen markalar</h1>
   <p>Mahalle fırınından ulusal zincirlere, bankalardan ihracatçı üreticilere; farklı sektörlerden binlerce kurum poşetlerini bize emanet ediyor.</p></div></section>
 <section class="wrap" style="padding-bottom:40px"><div class="rgrid2">{tiles}</div></section>

@@ -565,7 +565,7 @@ var cc=$('#countries');
 cc.addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(!b)return;Array.prototype.forEach.call(document.querySelectorAll('.pin.on'),function(x){x.classList.remove('on')});hl(b.getAttribute('data-p'),true)});
 
 /* yaptığımız işler: gerçek fotoğraflar şimdilik kaldırıldı; müşteri adı + ürün ikonu gösterilir */
-var WORKS=[['atlet','Atlet Poşet','sok-atlet.webp','ŞOK Market'],['elgecme','El Geçmeli Poşet','turkish-support-services-elgecme.webp','Turkish Support Services'],['kulplu','Kulplu Poşet'],['kargo','Kargo Poşeti'],['ekmek','Ekmek Poşeti'],['aski','Kuru Temizleme Poşeti']];
+var WORKS=[['atlet','Atlet Poşet','sok-atlet.webp','ŞOK Market'],['elgecme','El Geçmeli Poşet','turkish-support-services-elgecme.webp','Turkish Support Services'],['kulplu','Kulplu Poşet'],['kargo','Kargo Poşeti','kargo-matt-notebook.webp','Matt Notebook'],['ekmek','Ekmek Poşeti'],['aski','Kuru Temizleme Poşeti']];
 $('#works').innerHTML=WORKS.map(function(w){return '<article class="work sitem"><div class="wimg">'+(w[2]?'<img src="'+R+'assets/isler/'+w[2]+'" alt="'+esc(w[3])+' için üretilen '+esc(w[1].toLowerCase())+'" loading="lazy">':icon(w[0],72,'#2B3787'))+'</div><div class="wbody"><span class="wtag">'+esc(w[1])+'</span>'+(w[3]?'<small class="wcl">'+esc(w[3])+'</small>':'')+'</div></article>'}).join('');
 slider($('#workslider'));
 
