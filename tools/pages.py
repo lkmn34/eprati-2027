@@ -351,7 +351,7 @@ SSS_GROUPS = [
   ('Poşetin iki yüzüne farklı baskı yapılabilir mi?', 'Evet. Tek yüz, iki yüz aynı ya da ön ve arka yüze farklı baskı yapılabilir.')]),
  ('Sipariş ve teslimat', [
   ('Sipariş süreci nasıl işliyor?', 'İhtiyaç ve ölçüyü belirliyor, tasarım ve baskı talebinizi alıyor, onayınızın ardından üretim ve teslimatı planlıyoruz.'),
-  ('Teklif almak için üye olmam gerekiyor mu?', 'Hayır. Teklif formunu doldurmanız yeterli; e-posta adresinizi doğrulamak için tek kullanımlık bir kod göndeririz.'),
+  ('Teklif almak için üye olmam gerekiyor mu?', 'Hayır. Teklif formunu doldurup göndermeniz yeterli; isterseniz WhatsApp’tan da yazabilirsiniz.'),
   ('Az adette hazır kargo poşeti alabilir miyim?', f'Evet. Standart ölçülerdeki baskısız kargo poşetlerini <a href="{ELDORA}" target="_blank" rel="noopener">sitemizden</a> kredi kartıyla hemen satın alabilirsiniz. Baskılı üretim ölçüye göre en az 40.000–90.000 adettir.'),
   ('Minimum sipariş miktarı ve teslim süresi nedir?', 'Ürüne, ölçüye ve baskıya göre değişir; teklifinizde açıkça belirtiriz. ' + ph('Genel bilgi eklenecek'))]),
  ('Gıda ve belgeler', [
