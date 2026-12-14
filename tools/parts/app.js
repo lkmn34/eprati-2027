@@ -1310,25 +1310,8 @@ if($('#kgfig')){
       gl.uniform1i(U(PO,'m'),0);gl.uniform1i(U(PO,'ta'),1);gl.uniform1i(U(PO,'tb'),2);gl.uniform1f(U(PO,'t'),t);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
       raf=requestAnimationFrame(frame)}
     raf=requestAnimationFrame(frame)}
-  try{if(matchMedia('(hover: none)').matches){var hn=cv.parentNode.querySelector('.rvl-hint');if(hn)hn.textContent='Parmağınızla gezinin, noktalara dokunun'}}catch(e){}
-  /* poşetin anatomisi: tıklanabilir noktalar (konumlar poşet geometrisinden, % olarak) */
-  function hots(){var g=tex.g;if(!g||!g.bw)return;var box=cv.parentNode,P=function(fx,fy){return [(g.ox+g.bw*fx)/TS*100,(g.oy+g.bh*fy)/TS*100]};
-    var H=[['sap',P(.11,.07),'Sap','Atlet poşette sap ayrıca dikilmez; poşetin kendisinden kesilir. Taşıma gücünü kalınlık ve hammadde belirler.'],
-      ['dil',P(.5,.229),'Askı dili ve deliği','Poşet destesi kasadaki askı aparatına bu delikten takılır; poşetler tek tek koparılarak kullanılır.'],
-      ['bas',P(.5,.47),'Baskı alanı','Kenarlardan yaklaşık 5 cm pay bırakılır. 1–3 renk logo ya da tam renkli (CMYK) baskı yapılır.'],
-      ['kor',P(.965,.62),'Yan körük','Poşetin yanları içe katlanır; açılınca hacim artar. "30+10+10" ölçüsünde 10\'lar körüklerdir.'],
-      ['kal',P(.2,.8),'Kalınlık','Mikron cinsinden ölçülür ve taşınacak yüke göre seçilir. Kalınlık arttıkça 1 kg\'daki poşet sayısı azalır.',R+'kg-adet-hesaplama/','Kg – adet hesaplayın →'],
-      ['dip',P(.62,.985),'Dip kaynağı','Poşetin altı ısıyla kaynatılarak kapatılır.']];
-    var w=document.createElement('div');w.className='hots';w.innerHTML=H.map(function(h){return '<button type="button" class="hot" data-hot="'+h[0]+'" style="left:'+h[1][0].toFixed(1)+'%;top:'+h[1][1].toFixed(1)+'%" aria-label="'+h[2]+'" aria-expanded="false"><span></span></button>'}).join('')+'<div class="hotcard" id="hotcard" role="dialog" aria-live="polite" hidden></div>';box.appendChild(w);
-    var card=w.querySelector('#hotcard'),open=null;
-    function close(){card.hidden=true;if(open)open.setAttribute('aria-expanded','false');open=null}
-    w.addEventListener('click',function(e){var b=e.target.closest('[data-hot]');if(!b){if(!e.target.closest('.hotcard'))close();return}
-      if(open===b){close();return}close();var h=H.filter(function(x){return x[0]===b.getAttribute('data-hot')})[0];open=b;b.setAttribute('aria-expanded','true');box.classList.add('used');
-      card.innerHTML='<b>'+h[2]+'</b><p>'+h[3]+'</p>'+(h[4]?'<a href="'+h[4]+'">'+h[5]+'</a>':'')+'<button type="button" class="hotx" aria-label="Kapat">×</button>';
-      var x=h[1][0],y=h[1][1],BW=box.clientWidth,CWd=Math.min(280,BW*.86);card.style.width=CWd+'px';card.style.left=Math.min(Math.max(x/100*BW-CWd/2,8),BW-CWd-8)+'px';card.style.top=(y>55?'auto':(y+5)+'%');card.style.bottom=(y>55?(100-y+5)+'%':'auto');card.hidden=false;
-      card.querySelector('.hotx').onclick=close});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape')close()})}
-  function wait(){if(ATP.ready){if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){start();hots()});else{start();hots()}}else setTimeout(wait,120)}wait();
+  try{if(matchMedia('(hover: none)').matches){var hn=cv.parentNode.querySelector('.rvl-hint');if(hn)hn.textContent='Parmağınızla poşetin üzerinde gezinin'}}catch(e){}
+  function wait(){if(ATP.ready){if(document.fonts&&document.fonts.ready)document.fonts.ready.then(start);else start()}else setTimeout(wait,120)}wait();
 })();
 /* ---- Form doldurmak istemeyenler: WhatsApp mesajı seçimlerle hazır gelir ---- */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-wa]');if(!a)return;var parts=[],nm='',sz='',cl='';

@@ -1264,16 +1264,3 @@ tr.on .hbar i{background:var(--green)}.hm{display:inline-block;width:56px;text-a
 .kgq-ans b{display:block;font-size:17px;color:var(--green);margin-bottom:4px}
 .kgq-ans a{display:inline-block;margin-top:10px;font-weight:700;color:var(--navy)}
 @media(max-width:640px){.kgq-in{padding:22px}.kgq-opts{grid-template-columns:1fr}}
-
-/* Poşetin anatomisi: noktalar */
-.hots{position:absolute;inset:0;pointer-events:none}
-.hot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border:0;background:none;padding:0;cursor:pointer;pointer-events:auto}
-.hot span{position:absolute;inset:9px;border-radius:50%;background:#fff;border:3px solid var(--green);box-shadow:0 2px 8px rgba(25,27,69,.25)}
-.hot:before{content:'';position:absolute;inset:4px;border-radius:50%;background:rgba(36,128,58,.35);animation:hotp 2s ease-out infinite}
-.hot[aria-expanded=true] span{background:var(--green)}
-@keyframes hotp{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}
-@media(prefers-reduced-motion:reduce){.hot:before{animation:none}}
-.hotcard{position:absolute;background:#fff;border-radius:14px;padding:14px 38px 14px 16px;box-shadow:0 10px 30px rgba(25,27,69,.2);pointer-events:auto;font-size:14px;line-height:1.5;z-index:2}
-.hotcard b{display:block;font-size:15px;margin-bottom:4px;color:var(--ink)}.hotcard p{margin:0;color:var(--mut)}
-.hotcard a{display:inline-block;margin-top:8px;font-weight:700;color:var(--navy)}
-.hotx{position:absolute;top:6px;right:6px;width:28px;height:28px;border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:var(--mut)}
