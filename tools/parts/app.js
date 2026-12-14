@@ -1313,4 +1313,10 @@ if($('#kgfig')){
   try{if(matchMedia('(hover: none)').matches){var hn=cv.parentNode.querySelector('.rvl-hint');if(hn)hn.textContent='Parmağınızla poşetin üzerinde gezinin'}}catch(e){}
   function wait(){if(ATP.ready){if(document.fonts&&document.fonts.ready)document.fonts.ready.then(start);else start()}else setTimeout(wait,120)}wait();
 })();
+/* ---- Form doldurmak istemeyenler: WhatsApp mesajı seçimlerle hazır gelir ---- */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-wa]');if(!a)return;var parts=[],nm='',sz='',cl='';
+  try{if(document.getElementById('pg-urun')){var h=document.querySelector('.pinfo h1');nm=h?h.textContent.trim():'';var sl=document.getElementById('usizelab');sz=sl?sl.textContent.trim():'';var cn=document.getElementById('cname');cl=cn&&cn.offsetParent?cn.textContent.trim():'';var kg=document.getElementById('kargo');if(kg&&kg.offsetParent){var kt=kg.querySelector('[data-kt].on'),kb=kg.querySelector('[data-kw].on b');sz=kb?kb.textContent.trim():'';if(kt)nm+=' ('+kt.textContent.trim()+')';cl=''}}
+    else if(typeof A!=='undefined'&&A.prod&&A.prod!=='oneri'){nm=recommend();sz=A.size?sizeLabel():'';cl=A.noprint||A.kargo?'':(A.color||'')}}catch(err){}
+  var msg='Merhaba, '+(nm?nm+' için ':'')+'teklif almak istiyorum.'+(sz&&sz!=='—'?' Ölçü: '+sz+'.':'')+(cl?' Renk: '+cl+'.':'');
+  a.href='https://wa.me/905357183598?text='+encodeURIComponent(msg)});
 })();
