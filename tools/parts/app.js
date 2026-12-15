@@ -577,43 +577,49 @@ slider($('#workslider'));
   if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){load();o.disconnect()}},{rootMargin:'300px'});o.observe(bg)}else load()})();
 $('#cvicons')&&($('#cvicons').innerHTML=['atlet','kulplu','elgecme','rulo','kilitli','bobin'].map(function(k){return '<span>'+icon(k,30,'#fff')+'</span>'}).join(''));
 /* nasıl teklif alınır: tek, sabit beyaz atlet önizlemesi */
-/* Ana sayfa: "Poşetinizi tasarlayın" — canlı mini tasarım: yazılan her bilgi poşette kendi alanına yerleşir, alanlar numaralı gösterilir */
-(function(){var cv=$('#tkcv');if(!cv)return;
-  var C={Beyaz:'#FFFFFF',Sarı:'#F2CF1D',Kırmızı:'#D42A2A',Lacivert:'#2B3787',Yeşil:'#3E9B50',Siyah:'#242424'},S={c:'Beyaz',logo:null,logoSrc:null},Z={};
-  var f=$('#tkf'),t=$('#tkt'),ad=$('#tka'),pal=$('#tkpal'),lb=$('#tklogob'),li=$('#tklogo'),ln=$('#tklogon'),go=$('#tkgo');
+/* Ana sayfa: "Poşetinizi tasarlayın" penceresi — kısa, döngülü tasarım animasyonu (vektör atlet poşet) */
+(function(){var cv=$('#tkcv'),vis=cv&&cv.parentNode;if(!cv)return;
+  var chip=$('#tkchip'),pal=$('#tkpal'),cur=$('#tkcur'),CS=[['Beyaz','#FFFFFF'],['Sarı','#F2CF1D'],['Kırmızı','#D42A2A'],['Lacivert','#2B3787'],['Yeşil','#3E9B50']];
+  var NAME='YILDIZ MARKET',TEL='0212 000 00 00',LOOP=11.5,S={col:'#FFFFFF',n:0,tel:0,logo:0,caret:false};
   function hex2(h){return [1,3,5].map(function(i){return parseInt(h.substr(i,2),16)})}
-  function ink(){var m=hex2(C[S.c]),l=(.299*m[0]+.587*m[1]+.114*m[2])/255;return l<.5?'#FFFFFF':'#191B45'}
-  function fit(x,txt,wt,fam,max,w){x.font=wt+' 100px '+fam;var s=Math.min(max,100*w/Math.max(1,x.measureText(txt).width));x.font=wt+' '+s+'px '+fam;return s}
-  function print(ar,CW,CH){var c=document.createElement('canvas');c.width=CW;c.height=CH;var x=c.getContext('2d'),aw=ar.x1-ar.x0,ah=ar.y1-ar.y0,cx=(ar.x0+ar.x1)/2,k=ink();
-    x.fillStyle=k;x.textAlign='center';x.textBaseline='middle';
-    var ly=ar.y0+ah*.15,lh=ah*.2;Z.logo=ly;
-    if(S.logo){var im=S.logo,r=Math.min(aw*.55/im.width,lh/im.height);x.drawImage(im,cx-im.width*r/2,ly-im.height*r/2,im.width*r,im.height*r)}
-    else{x.save();x.globalAlpha=.55;x.strokeStyle=k;x.setLineDash([6,5]);x.lineWidth=2;x.beginPath();x.arc(cx,ly,lh*.42,0,Math.PI*2);x.stroke();x.setLineDash([]);x.font='700 '+(lh*.24)+'px Inter,Arial,sans-serif';x.fillText('LOGO',cx,ly);x.restore()}
-    var fy=ar.y0+ah*.44;Z.firma=fy;var fv=(f.value||'').trim()||'FİRMA ADI';fit(x,fv,'800','"Plus Jakarta Sans",Inter,Arial,sans-serif',ar.ppc*4.2,aw*.94);x.globalAlpha=f.value.trim()?1:.45;x.fillText(fv,cx,fy);x.globalAlpha=1;
-    var ty=ar.y0+ah*.66;Z.tel=ty;var tv=(t.value||'').trim()||'0212 000 00 00';fit(x,tv,'700','Inter,Arial,sans-serif',ar.ppc*1.6,aw*.9);x.globalAlpha=t.value.trim()?1:.45;x.fillText(tv,cx,ty);x.globalAlpha=1;
-    var ay=ar.y0+ah*.83;Z.adres=ay;var av=(ad.value||'').trim()||'Adresiniz, İlçe / İl',ls=[av];if(av.length>26){var mid=av.length/2,best=-1;for(var q=0;q<av.length;q++)if(av.charAt(q)===' '&&(best<0||Math.abs(q-mid)<Math.abs(best-mid)))best=q;if(best>0)ls=[av.slice(0,best),av.slice(best+1)]}
-    var asz=Math.min.apply(null,ls.map(function(s2){return fit(x,s2,'500','Inter,Arial,sans-serif',ar.ppc*1.5,aw*.92)}));x.font='500 '+asz+'px Inter,Arial,sans-serif';x.globalAlpha=ad.value.trim()?1:.45;ls.forEach(function(s2,n){x.fillText(s2,cx,ay+(n-(ls.length-1)/2)*asz*1.2)});x.globalAlpha=1;
-    Z.x1=ar.x1;return {c:c}}
-  var off=document.createElement('canvas'),SH=-70;
-  function draw(){var r=drawTaslak(off,{tip:'atlet',w:30,g:10,h:60,body:C[S.c],size:[720,760],big:true,print:print});if(!r)return;
-    var x=cv.getContext('2d');x.clearRect(0,0,cv.width,cv.height);x.drawImage(off,SH,0);
-    /* alan etiketleri: poşetin sağında, çizgiyle bağlı */
-    var lx=r.ox+r.bw+SH+26,items=[['1','Logo',Z.logo],['2','Firma adı',Z.firma],['3','Telefon / web',Z.tel],['4','Adres',Z.adres]];
-    x.font='700 21px Inter,Arial,sans-serif';x.textBaseline='middle';
-    items.forEach(function(it){var y=it[2],sx=Z.x1+SH+6;x.strokeStyle='rgba(43,55,135,.55)';x.lineWidth=2;x.setLineDash([4,4]);x.beginPath();x.moveTo(sx,y);x.lineTo(lx-4,y);x.stroke();x.setLineDash([]);
-      x.fillStyle='#2B3787';x.beginPath();x.arc(sx,y,5,0,Math.PI*2);x.fill();
-      var tw=x.measureText(it[1]).width,R=15;x.fillStyle='#FFFFFF';x.beginPath();rrect(x,lx,y-R-2,tw+R*2+30,R*2+4,R+2);x.fill();x.strokeStyle='rgba(43,55,135,.18)';x.lineWidth=1;x.stroke();
-      x.fillStyle='#2B3787';x.beginPath();x.arc(lx+R+3,y,R-2,0,Math.PI*2);x.fill();x.fillStyle='#fff';x.textAlign='center';x.font='700 16px Inter,Arial,sans-serif';x.fillText(it[0],lx+R+3,y+1);
-      x.fillStyle='#191B45';x.textAlign='left';x.font='700 21px Inter,Arial,sans-serif';x.fillText(it[1],lx+R*2+12,y+1)});
-    updGo()}
-  function updGo(){var u=R+'poset-asistani/?urun=atlet-poset&olcu=s5&renk='+encodeURIComponent(S.c);go.href=u}
-  var raf=0;function later(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;draw()})}
-  [f,t,ad].forEach(function(el){el.addEventListener('input',later)});
-  pal.addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;S.c=b.getAttribute('data-c');Array.prototype.forEach.call(pal.children,function(q){q.classList.toggle('on',q===b);q.setAttribute('aria-checked',q===b)});draw()});
-  lb.addEventListener('click',function(){li.click()});
-  li.addEventListener('change',function(){var fl=li.files&&li.files[0];if(!fl)return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){S.logo=im;S.logoSrc=rd.result;ln.textContent=fl.name.length>22?fl.name.slice(0,20)+'…':fl.name;lb.textContent='Logoyu değiştir';draw()};im.src=rd.result};rd.readAsDataURL(fl)});
-  go.addEventListener('click',function(){try{sessionStorage.setItem('eprTx',JSON.stringify({firma:f.value.trim(),iletisim:t.value.trim(),adres:ad.value.trim()}));if(S.logoSrc)sessionStorage.setItem('eprLogo',S.logoSrc);else sessionStorage.removeItem('eprLogo')}catch(e){}});
-  function wait(){if(ATP.ready){if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);else draw()}else setTimeout(wait,120)}wait();
+  function mix(a,b,t){var A2=hex2(a),B2=hex2(b);return '#'+A2.map(function(v,k){var n=Math.round(v+(B2[k]-v)*t).toString(16);return n.length<2?'0'+n:n}).join('')}
+  function eo(t){t=Math.max(0,Math.min(1,t));return 1-Math.pow(1-t,3)}
+  function print(ar){var c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;var x=c.getContext('2d'),aw=ar.x1-ar.x0,ah=ar.y1-ar.y0,cx=(ar.x0+ar.x1)/2,
+      m=hex2(S.col),lum=m?(.299*m[0]+.587*m[1]+.114*m[2])/255:1,ink=lum<.5?'#FFFFFF':'#191B45';
+    x.fillStyle=ink;x.strokeStyle=ink;x.textAlign='center';x.textBaseline='alphabetic';
+    if(S.logo>0){var k=eo(S.logo),lw=Math.min(aw*.4,ar.ppc*12)*(.6+.4*k),ly=ar.y0+ah*.24;x.globalAlpha=k;x.save();x.translate(cx,ly);var u=lw/78;x.scale(u,u);
+      x.beginPath();x.moveTo(-34,40);x.bezierCurveTo(-34,-10,0,-44,44,-46);x.bezierCurveTo(44,4,10,40,-34,40);x.fill();x.restore();x.globalAlpha=1}
+    x.font='800 100px "Plus Jakarta Sans",Inter,Arial,sans-serif';var fs=Math.min(100*aw*.92/x.measureText(NAME).width,ar.ppc*4);x.font='800 '+fs+'px "Plus Jakarta Sans",Inter,Arial,sans-serif'
+    var t=NAME.slice(0,S.n),ty=ar.y0+ah*.58;
+    if(t){x.textAlign='left';var w0=x.measureText(NAME).width;x.fillText(t,cx-w0/2,ty);
+      if(S.caret){var tw=x.measureText(t).width;x.fillRect(cx-w0/2+tw+fs*.05,ty-fs*.82,Math.max(2,fs*.07),fs*.95)}}
+    if(S.tel>0){x.textAlign='center';x.globalAlpha=eo(S.tel);var f2=fs*.5;x.font='600 '+f2+'px Inter,Arial,sans-serif';x.fillText(TEL,cx,ty+fs*1.2+(1-eo(S.tel))*f2*.6);x.globalAlpha=1}
+    return {c:c}}
+  function draw(){drawTaslak(cv,{tip:'atlet',w:30,g:10,h:60,body:S.col,size:[720,720],print:print})}
+  function pt(sw){var vr=vis.getBoundingClientRect(),r=sw.getBoundingClientRect();return [r.left-vr.left+r.width/2-4,r.top-vr.top+r.height/2-3]}
+  function setChip(t){if(chip&&chip.textContent!==t)chip.textContent=t}
+  function sw(name){return pal.querySelector('[data-c="'+name+'"]')}
+  function pick(name){var cs=pal.querySelectorAll('i');for(var q=0;q<cs.length;q++)cs[q].classList.toggle('on',cs[q].getAttribute('data-c')===name)}
+  /* sahne: zaman çizelgesi (saniye) */
+  function frame(t){
+    S.n=Math.max(0,Math.min(NAME.length,Math.floor((t-1.1)/.11)));S.caret=t>=1.0&&t<4.2&&(Math.floor(t*2.2)%2===0||S.n<NAME.length);
+    S.tel=(t-3.7)/.6;S.logo=(t-4.5)/.6;
+    var step=[[0,'Beyaz','#FFFFFF'],[6.2,'Sarı','#F2CF1D'],[7.4,'Kırmızı','#D42A2A'],[8.6,'Lacivert','#2B3787']],cn=step[0],i2;for(i2=0;i2<step.length;i2++)if(t>=step[i2][0])cn=step[i2];
+    var prev=step[Math.max(0,step.indexOf(cn)-1)],k=Math.min(1,(t-cn[0])/.45);S.col=cn===step[0]?cn[2]:mix(prev[2],cn[2],eo(k));
+    var ct=t<1?'Poşetinizi seçin':t<3.6?'Firma adınızı yazın':t<4.4?'İletişim bilginizi ekleyin':t<6.0?'Logonuzu yerleştirin':t<9.8?'Rengini seçin':'Hazır: teklifinizi isteyin';setChip(ct);
+    /* imleç: renk düğmelerine gider ve tıklar */
+    if(cur){var tg=t>=5.7&&t<9.9?(t<6.9?'Sarı':t<8.1?'Kırmızı':'Lacivert'):null;
+      if(tg){var p=pt(sw(tg));cur.classList.add('show');cur.style.transform='translate('+p[0]+'px,'+p[1]+'px)';var at=tg==='Sarı'?6.2:tg==='Kırmızı'?7.4:8.6;cur.classList.toggle('press',t>=at&&t<at+.18);pick(t>=at?tg:(tg==='Sarı'?'Beyaz':(tg==='Kırmızı'?'Sarı':'Kırmızı')))}
+      else{cur.classList.remove('show');pick(t<5.7?'Beyaz':'Lacivert')}}
+    draw()}
+  if(calm||!('requestAnimationFrame' in window)){S.col='#F2CF1D';S.n=NAME.length;S.tel=1;S.logo=1;S.caret=false;setChip('Tasarımınız poşet üzerinde');pick('Sarı');draw();if(cur)cur.style.display='none';return}
+  var t0=0,on=false,raf=0;
+  function tick(ts){if(!on)return;if(!t0)t0=ts;var t=((ts-t0)/1000)%LOOP;frame(t);raf=requestAnimationFrame(tick)}
+  function start(){if(on)return;on=true;t0=0;raf=requestAnimationFrame(tick)}
+  function stop(){on=false;cancelAnimationFrame(raf)}
+  frame(0);
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting&&!document.hidden?start():stop()})},{threshold:.25}).observe(vis)}else start();
+  document.addEventListener('visibilitychange',function(){if(document.hidden)stop()});
 })();
 }
 if($('#pg-asistan')){
@@ -905,8 +911,7 @@ var qs=location.search.match(/[?&]sektor=([a-z]+)/);if(qs){var sk=qs[1]==='kt'?'
     if(!A.sector)for(var k in SECP)if(SECP[k].indexOf(pp.id)>=0){A.sector=k;break}
     if(q('mat')&&find(MATS,q('mat')))A.mat=q('mat');if(q('aski')==='omuz')A.aski='omuz';
     if(q('olcu')&&(/^s\d+$/.test(q('olcu'))&&pp.std[+q('olcu').slice(1)]||q('olcu')==='makine')){A.size=q('olcu');applySize();if(A.size==='makine'&&w>=20&&w<=200)A.w=w}else if(pp.ht&&w){A.size='bilmiyorum'}
-    A.print=q('pr')&&find(pri(),q('pr'))?q('pr'):(pp.ht?'yok':'logo');A.step=4;A.studio=true;if(q('tak')==='1')A.tak=true;if(q('icerik'))A.content=q('icerik');A.backq=(/^s\d+$/.test(A.size||'')?'?olcu='+A.size+'&':'?')+'renk='+encodeURIComponent(A.color);if(pp.info.np){A.noprint=true;A.step=5;A.print='yok'}if(q('kargo')&&pp.info.k){A.kargo={t:kType(pp.info.k,q('kargo'))[0],K:pp.info.k};KF=pp.info.k.flap!==false;A.step=5;A.print='yok';A.kpr=pp.info.k.print?'baskili':'baskisiz';A.kq=''}else try{var ls=sessionStorage.getItem('eprLogo');if(ls){prepLogo(ls,function(im,info){A.logoImg=im;A.logoInfo=info;A.LG.on=im;A.file='Ürün sayfasında yüklediğiniz logo';A.sel='logo';logoColor(ls,function(c){A.logoCol=c;drawQ()})})}}catch(e){}
-    try{var tx=JSON.parse(sessionStorage.getItem('eprTx')||'null');if(tx){['firma','iletisim','adres'].forEach(function(k){if(tx[k])A.els[k].text=tx[k]});sessionStorage.removeItem('eprTx')}}catch(e){}}})();
+    A.print=q('pr')&&find(pri(),q('pr'))?q('pr'):(pp.ht?'yok':'logo');A.step=4;A.studio=true;if(q('tak')==='1')A.tak=true;if(q('icerik'))A.content=q('icerik');A.backq=(/^s\d+$/.test(A.size||'')?'?olcu='+A.size+'&':'?')+'renk='+encodeURIComponent(A.color);if(pp.info.np){A.noprint=true;A.step=5;A.print='yok'}if(q('kargo')&&pp.info.k){A.kargo={t:kType(pp.info.k,q('kargo'))[0],K:pp.info.k};KF=pp.info.k.flap!==false;A.step=5;A.print='yok';A.kpr=pp.info.k.print?'baskili':'baskisiz';A.kq=''}else try{var ls=sessionStorage.getItem('eprLogo');if(ls){prepLogo(ls,function(im,info){A.logoImg=im;A.logoInfo=info;A.LG.on=im;A.file='Ürün sayfasında yüklediğiniz logo';A.sel='logo';logoColor(ls,function(c){A.logoCol=c;drawQ()})})}}catch(e){}}})();
 function s3top(){var top=$('#steptxt');var el=(top&&top.offsetParent?top:$('#steps'));if(!el)return;var y=el.getBoundingClientRect().top+window.pageYOffset-90;if(window.pageYOffset>y)window.scrollTo(0,y)}
 var qp=$('#qpanel');
 qp.addEventListener('input',function(e){var t=e.target;if(t.hasAttribute&&t.hasAttribute('data-gq')){A.qty=t.value;return}if(!t.hasAttribute||!t.hasAttribute('data-kq'))return;A.kq=t.value;var w=$('#kwarn');if(w)w.innerHTML=kWarn();drawSide()});
