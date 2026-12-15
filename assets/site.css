@@ -1292,3 +1292,5 @@ tr.on .hbar i{background:var(--green)}.hm{display:inline-block;width:56px;text-a
 .rwork img{aspect-ratio:1/1;padding:14px;filter:drop-shadow(0 6px 10px rgba(25,27,69,.12))}
 .rwork figcaption{padding:9px 12px;font-size:14px}
 @media(max-width:900px){.rworks>.rwork{flex:0 0 44%}}
+.fcopy{padding-top:16px;padding-bottom:4px;font-size:12px;line-height:1.6;opacity:.75}
+.work img,.rwork img,.cslide img,.mqt img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}

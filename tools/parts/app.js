@@ -594,8 +594,8 @@ var cc=$('#countries');
 cc.addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(!b)return;Array.prototype.forEach.call(document.querySelectorAll('.pin.on'),function(x){x.classList.remove('on')});hl(b.getAttribute('data-p'),true)});
 
 /* yaptığımız işler: gerçek fotoğraflar şimdilik kaldırıldı; müşteri adı + ürün ikonu gösterilir */
-var WORKS=[['atlet','Atlet Poşet','sok-atlet.webp','ŞOK Market'],['elgecme','El Geçmeli Poşet','turkish-support-services-elgecme.webp','Turkish Support Services'],['kulplu','Kulplu Poşet','ipek-pismaniye-kulplu.webp','İpek Pişmaniye'],['kargo','Kargo Poşeti','kargo-matt-notebook.webp','Matt Notebook'],['ekmek','Ekmek Poşeti'],['aski','Kuru Temizleme Poşeti']];
-$('#works').innerHTML=WORKS.map(function(w){return '<article class="work sitem"><div class="wimg">'+(w[2]?'<img src="'+R+'assets/isler/'+w[2]+'" alt="'+esc(w[3])+' için üretilen '+esc(w[1].toLowerCase())+'" loading="lazy">':icon(w[0],72,'#2B3787'))+'</div><div class="wbody"><span class="wtag">'+esc(w[1])+'</span>'+(w[3]?'<small class="wcl">'+esc(w[3])+'</small>':'')+'</div></article>'}).join('');
+var WORKS=[['atlet','Atlet Poşet','sok-atlet.webp','ŞOK Market'],['elgecme','El Geçmeli Poşet','turkish-support-services-elgecme.webp','Turkish Support Services'],['kulplu','Kulplu Poşet','ipek-pismaniye-kulplu.webp','İpek Pişmaniye'],['kargo','Kargo Poşeti','kargo-matt-notebook.webp','Matt Notebook'],['atlet','Atlet Poşet','keban-et-atlet.webp','Keban Et'],['kulplu','Kulplu Poşet','seyidoglu-kulplu.webp','Seyidoğlu'],['atlet','Atlet Poşet','yemeksepeti-atlet.webp','Yemeksepeti'],['kulplu','Kulplu Poşet','ekmekci-gurme-kulplu.webp','Ekmekçi Gurme'],['atlet','Atlet Poşet','zirhli-gross-atlet.webp','Zırhlı Gross'],['atlet','Atlet Poşet','et-ve-sut-kurumu-atlet.webp','Et ve Süt Kurumu'],['atlet','Atlet Poşet','green-salads-atlet.webp','Green Salads'],['metalize','Metalize ve Lamineli Torba','metalize-lamineli-torba.webp','Metalize ve lamineli torba'],['ekmek','Ekmek Poşeti'],['aski','Kuru Temizleme Poşeti']];
+$('#works').innerHTML=WORKS.map(function(w){return '<article class="work sitem"><div class="wimg">'+(w[2]?'<img src="'+R+'assets/isler/'+w[2]+'" alt="'+esc(w[3])+' için üretilen '+esc(w[1].toLowerCase())+'" loading="lazy">':icon(w[0],72,'#2B3787'))+'</div><div class="wbody"><span class="wtag">'+esc(w[1])+'</span>'+'</div></article>'}).join('');
 slider($('#workslider'));
 
 /* fabrika videosu: yakına gelince yükle, masaüstünde, hareket azaltılmamışsa */
@@ -1388,4 +1388,6 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   draw(2.5);if('IntersectionObserver' in window)new IntersectionObserver(function(es){es[0].isIntersecting&&!document.hidden?start():stop()},{threshold:.3}).observe(cv);else start();
   document.addEventListener('visibilitychange',function(){if(document.hidden)stop()});
 })();
+/* Ürün fotoğrafları: sağ tık / sürükleyerek kaydırmayı zorlaştır (tam koruma değildir; asıl koruma filigran) */
+document.addEventListener('contextmenu',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.closest('.work,.rwork,.cslide,.mqt'))e.preventDefault()});
 })();
