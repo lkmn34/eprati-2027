@@ -252,7 +252,7 @@ def prod_fill(html, p, R):
       html = html.replace(a_, b_, 1)
     html = html.replace('<div class="facts">', '<div id="kargo"></div><div class="facts">', 1)
     if p.get('works'):
-      kw = ''.join(f'<figure><img src="../../../assets/isler/{w[0]}" alt="{esc(w[1])} için üretilen {esc(p["name"])}" loading="lazy"><figcaption><b>{esc(w[1])}</b></figcaption></figure>' for w in p['works'])
+      kw = ''.join(f'<figure><img src="../../../assets/isler/{w[0]}" alt="{esc(w[1])} için üretilen {esc(p["name"])}" loading="lazy"></figure>' for w in p['works'])
       html = html.replace('<div class="viewer" id="viewer" hidden>', f'<div class="kworks"><p class="ulab">İş örnekleri</p>{kw}</div><div class="viewer" id="viewer" hidden>', 1)
   return html.replace('<main id="pg-urun">', '<main id="pg-urun" data-product="' + esc(json.dumps(data, ensure_ascii=False)) + '">', 1)
 
