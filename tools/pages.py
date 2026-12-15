@@ -384,6 +384,31 @@ def clients_html(key, title):
     <div class="clh"><span class="eyebrow">BU POŞETİ KULLANANLAR</span><h2>{title} bizi tercih ediyor</h2><p class="muted">{sub}</p></div>
     <div class="rgrid2 cgrid2">{tiles}</div></div></section>'''
 
+# Ürün grubuna göre referans logoları (15 Aralık; sektör ayrımı marka adından yapıldı, kullanıcı düzeltebilir)
+SEKTOR = {
+  'magaza': ['ŞOK', 'Zırhlı', 'Koçtaş', 'Mevlana Market', 'Köylü', 'Turkish Support Services', 'İpek Pişmaniye', 'Seyidoğlu', 'Sultanbacı', 'Kuveyt Türk', 'Garanti Bankası', 'The Ritz-Carlton', 'THY', 'Volvo', 'Brisa', 'Niltex', 'Blanca', 'Tergan', 'Mert-er Elektronik', 'Gönenli Peynircim', 'İyilikder', 'Rabve Vakfı'],
+  'gida': ['Keban Et', 'Sütiş', 'Tarihi Beykızı', 'Ayvazoğlu Unlu Mamulleri', 'İnci Pastanesi', 'Tatlıses Çiğ Köfte', 'Ünver Pasta Cafe', 'Onur Fırın', 'Anteplioğlu Örnek', 'Kamil Şan Pide Lahmacun', 'Çaşnigir', 'Nefise', 'Beykızı Restoran', 'Elif Fırın', 'Bafra Pidesi', 'Otantik Fırın', 'Şahkonak Restaurant', 'Bereket Fırın 1969', 'Çiğköftem', "Carl's Jr.", 'Hot Bakery', 'Özdemirler Unmek', 'Karef Ekmek Pasta', 'Bizim Fırın', 'Ekin Fırın', 'Mevlana Pide', 'Öztürk Bey Baklava', 'Gönenli Peynircim', 'Lubberink Asperges', 'ŞOK', 'Mevlana Market', 'Köylü'],
+  'endustriyel': ['Brisa', 'Volvo', 'Tergan', 'Fibril', 'Niltex', 'Mert-er Elektronik', '3Gen Taban', 'BRY Net İnşaat', 'Koçtaş', 'Blanca'],
+  'tekstil': ['Niltex', 'Blanca', 'Tergan', 'Fibril'],
+}
+CATSEK = {'magaza-ambalajlari': 'magaza', 'gida-ambalajlari': 'gida', 'endustriyel-ambalajlar': 'endustriyel', 'tekstil-ve-temizlik-ambalajlari': 'tekstil'}
+
+def marquee_html(pid, cat):
+  by = {r['ad']: r for r in REFG['genel']}
+  if pid == 'kuru-temizleme-poseti': L, t = REFG['kuru'], 'Kuru temizlemeciler ve oteller bizi tercih ediyor'
+  elif pid == 'hali-poseti': L, t = REFG['hali'], 'Halı yıkama firmaları bizi tercih ediyor'
+  else:
+    k = CATSEK.get(cat)
+    L = [by[n] for n in SEKTOR.get(k, []) if n in by]
+    if k == 'tekstil': L = REFG['kuru'] + REFG['hali'][:8] + L
+    t = 'Bu ürün grubunda bizi tercih eden markalar'
+  L = [r for r in L if r.get('f')]
+  if len(L) < 4: return ''
+  tiles = ''.join(f'<div class="mqt"><img src="{{{{R}}}}assets/refs/{r["f"]}" alt="{r["ad"]}" loading="lazy"></div>' for r in L)
+  dur = max(30, len(L) * 3)
+  return f'''<section class="wrap mqs"><span class="eyebrow">REFERANSLAR</span><h2>{t}</h2>
+  <div class="mq" aria-label="Referans logoları"><div class="mqtr" style="animation-duration:{dur}s">{tiles}<span class="mqdup" aria-hidden="true">{tiles}</span></div></div></section>'''
+
 def refs_html():
   tiles = ''.join((f'<div class="rtile"><img src="{{{{R}}}}assets/refs/{r["f"]}" alt="{r["ad"]}" loading="lazy"></div>' if r.get('f') else f'<div class="rtile txt"><span>{r["ad"]}</span></div>') for r in REFG['genel'])
   # Gerçek iş fotoğrafları (14 Aralık'ta geri geldi): ŞOK ve Turkish Support Services. Diğerleri yer tutucu.
@@ -393,11 +418,15 @@ def refs_html():
     ('Atlet poşet','Et ve Süt Kurumu','et-ve-sut-kurumu-atlet.webp'),('Kulplu poşet','Ekmekçi Gurme','ekmekci-gurme-kulplu.webp'),
     ('Atlet poşet','Zırhlı Gross','zirhli-gross-atlet.webp'),('Atlet poşet','Green Salads','green-salads-atlet.webp'),
     ('Kargo poşeti','Matt Notebook · yılbaşı tasarımı','kargo-matt-notebook.webp'),('Metalize ve lamineli torba','Altın · gümüş · siyah · gri · beyaz','metalize-lamineli-torba.webp')]
-  w = ''.join(f'<figure class="rwork"><img src="{{{{R}}}}assets/isler/{f}" alt="{d.split(" · ")[0]} {t.lower()}" loading="lazy"><figcaption><b>{t}</b><span>{d}</span></figcaption></figure>' for t, d, f in works)
+  grp = []
+  for t, d, f in works:
+    if t not in grp: grp.append(t)
+  fig = lambda t, d, f: f'<figure class="rwork"><img src="{{{{R}}}}assets/isler/{f}" alt="{d.split(" · ")[0]} {t.lower()}" loading="lazy"><figcaption><b>{d}</b></figcaption></figure>'
+  w = ''.join(f'<div class="rwgrp"><h3>{g[:1].upper()+g[1:]}</h3><div class="rworks">' + ''.join(fig(t, d, f) for t, d, f in works if t == g) + '</div></div>' for g in grp)
   return f'''<section class="wrap shero sm"><div><span class="eyebrow">REFERANSLAR</span><h1>Bize güvenen markalar</h1>
   <p>Mahalle fırınından ulusal zincirlere, bankalardan ihracatçı üreticilere; farklı sektörlerden binlerce kurum poşetlerini bize emanet ediyor.</p></div></section>
 <section class="wrap" style="padding-bottom:40px"><div class="rgrid2">{tiles}</div></section>
-<section class="band"><div class="wrap sec2"><span class="eyebrow">ÖRNEK İŞLER</span><h2 class="h2">Ürettiklerimizden bazıları</h2><p class="muted" style="margin:-6px 0 22px;font-size:14px">Görseller, müşterilerimiz için ürettiğimiz baskıların ürün üzerindeki temsili görünümüdür.</p><div class="rworks">{w}</div></div></section>
+<section class="band"><div class="wrap sec2"><span class="eyebrow">ÖRNEK İŞLER</span><h2 class="h2">Ürettiklerimizden bazıları</h2><p class="muted" style="margin:-6px 0 22px;font-size:14px">Görseller, müşterilerimiz için ürettiğimiz baskıların ürün üzerindeki temsili görünümüdür.</p>{w}</div></section>
 <section class="wrap sec2"><div class="cta2"><div><h2>Sıradaki marka sizinki olsun.</h2><p>Poşetinizi seçin, logonuzu ekleyin, nasıl duracağını görün.</p></div><a class="btn green" href="{{{{R}}}}poset-asistani/">Poşetimi tasarla →</a></div></section>'''
 
 def urunler_html(CATS, PRODS, purl, esc):
