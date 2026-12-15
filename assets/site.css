@@ -1286,3 +1286,9 @@ tr.on .hbar i{background:var(--green)}.hm{display:inline-block;width:56px;text-a
 @media(max-width:640px){.mqt{width:130px;height:76px}.mqs h2{font-size:21px}}
 .viewer:has([data-gp="is"]:not([hidden])){padding:0!important}
 .rwgrp{margin-top:26px}.rwgrp:first-of-type{margin-top:6px}.rwgrp h3{font-size:19px;margin:0 0 12px}
+/* Örnek işler: küçük kartlar, satırda 5–6 (15 Aralık) */
+.rworks{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));grid-gap:12px}
+.rwork{border-radius:16px}
+.rwork img{aspect-ratio:1/1;padding:14px;filter:drop-shadow(0 6px 10px rgba(25,27,69,.12))}
+.rwork figcaption{padding:9px 12px;font-size:14px}
+@media(max-width:900px){.rworks>.rwork{flex:0 0 44%}}
