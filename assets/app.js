@@ -1314,4 +1314,44 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     else if(typeof A!=='undefined'&&A.prod&&A.prod!=='oneri'){nm=recommend();sz=A.size?sizeLabel():'';cl=A.noprint||A.kargo?'':(A.color||'')}}catch(err){}
   var msg='Merhaba, '+(nm?nm+' için ':'')+'teklif almak istiyorum.'+(sz&&sz!=='—'?' Ölçü: '+sz+'.':'')+(cl?' Renk: '+cl+'.':'');
   a.href='https://wa.me/905357183598?text='+encodeURIComponent(msg)});
+/* ---- Ana sayfa: hareketli terazi (kg – adet). Değerler products.json kpk / halitab ile aynı (Eprati ölçümü) ---- */
+(function(){var cv=document.getElementById('kgscale');if(!cv)return;var x=cv.getContext('2d'),W=cv.width,H=cv.height;
+  var IT=[['Kuru temizleme poşeti','60 × 90 cm','50','adet','#FFFFFF'],['Kuru temizleme poşeti','60 × 180 cm','25','adet','#F4F6FA'],['Halı poşeti','40 cm rulo','90','metre','#EAF3EC']];
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,CYC=4.2;
+  function eo(t){t=Math.max(0,Math.min(1,t));return 1-Math.pow(1-t,3)}
+  function bounce(t){if(t<0)return 0;if(t>1)return 0;return Math.sin(t*Math.PI*2.2)*Math.exp(-t*4)}
+  function rr(X,Y,w,h,r){x.beginPath();rrect(x,X,Y,w,h,r)}
+  function stack(cx,by,col,n,isRoll){if(isRoll){var R=46,L=150;var g=x.createLinearGradient(0,by-R*2,0,by);g.addColorStop(0,'#FFFFFF');g.addColorStop(.5,col);g.addColorStop(1,'#C9D2DE');x.fillStyle=g;rr(cx-L/2,by-R*2,L,R*2,R);x.fill();
+      x.strokeStyle='rgba(43,55,135,.25)';x.lineWidth=2;x.stroke();x.fillStyle='#DDE3EC';x.beginPath();x.ellipse(cx+L/2-R*.2,by-R,R*.35,R*.95,0,0,Math.PI*2);x.fill();x.fillStyle='#9AA6B8';x.beginPath();x.ellipse(cx+L/2-R*.2,by-R,R*.12,R*.3,0,0,Math.PI*2);x.fill();return}
+    for(var i=0;i<n;i++){var y=by-(i+1)*9,w=190-(i%2)*6;x.fillStyle=i%2?col:'#FFFFFF';x.strokeStyle='rgba(43,55,135,.22)';x.lineWidth=1.5;rr(cx-w/2+(i%3-1)*3,y,w,10,4);x.fill();x.stroke()}
+    x.fillStyle='rgba(43,55,135,.55)';x.font='700 15px Inter,Arial,sans-serif';x.textAlign='center';x.fillText('EPRATİ',cx,by-n*9-8)}
+  function draw(t){x.clearRect(0,0,W,H);var k=Math.floor(t/CYC)%IT.length,lt=t%CYC,it=IT[k],cx=W*.5;
+    /* düşüş (0–.55 sn), oturma sekmesi, sayaç (.55–1.4), kalkış (3.6–4.2) */
+    var drop=eo(lt/.55),out=Math.max(0,(lt-3.6)/.6),dip=lt>=.55?bounce((lt-.55)/.9)*7:0,plateY=268+dip+(out>0?0:0);
+    /* gölge ve gövde */
+    x.fillStyle='rgba(25,27,69,.10)';x.beginPath();x.ellipse(cx,402,210,14,0,0,Math.PI*2);x.fill();
+    var g=x.createLinearGradient(0,290,0,395);g.addColorStop(0,'#FFFFFF');g.addColorStop(1,'#E3E8F1');x.fillStyle=g;rr(cx-200,290,400,106,26);x.fill();x.strokeStyle='#D5DCE8';x.lineWidth=2;x.stroke();
+    /* ekran */
+    x.fillStyle='#191B45';rr(cx-110,312,220,62,14);x.fill();
+    var val=lt<.55?0:Math.min(1,eo((lt-.55)/.85));if(out>0)val=1-eo(out);
+    x.fillStyle='#7CF0A0';x.font='700 38px "Plus Jakarta Sans",Inter,Arial,sans-serif';x.textAlign='right';x.textBaseline='middle';x.fillText(val.toFixed(2).replace('.',','),cx+48,344);
+    x.font='700 20px Inter,Arial,sans-serif';x.textAlign='left';x.fillText('kg',cx+58,346);
+    /* kefe */
+    x.fillStyle='#2B3787';rr(cx-14,plateY+6,28,22,4);x.fill();
+    var pg=x.createLinearGradient(0,plateY-10,0,plateY+8);pg.addColorStop(0,'#F7F9FC');pg.addColorStop(1,'#C7CFDC');x.fillStyle=pg;rr(cx-170,plateY-8,340,16,8);x.fill();x.strokeStyle='#B9C3D3';x.lineWidth=1.5;x.stroke();
+    /* poşet destesi */
+    var sy=plateY-8,ty=sy-(1-drop)*260-out*30;x.globalAlpha=Math.min(1,drop*1.4)*(1-out);
+    stack(cx,ty,it[4],it[3]==='metre'?0:(it[2]==='50'?9:6),it[3]==='metre');x.globalAlpha=1;
+    /* sonuç etiketi */
+    var lab=Math.max(0,Math.min(1,(lt-1.25)/.35))*(1-out);if(lab>0){x.globalAlpha=lab;var bx=cx-115,by=78-(1-lab)*10;
+      x.fillStyle='#FFFFFF';x.shadowColor='rgba(25,27,69,.15)';x.shadowBlur=18;x.shadowOffsetY=6;rr(bx-10,by-48,230,104,18);x.fill();x.shadowColor='transparent';
+      x.fillStyle='#2E7D3A';x.font='800 34px "Plus Jakarta Sans",Inter,Arial,sans-serif';x.textAlign='left';x.textBaseline='alphabetic';x.fillText('≈ '+it[2]+' '+it[3],bx+8,by-4);
+      x.fillStyle='#191B45';x.font='600 15px Inter,Arial,sans-serif';x.fillText(it[0],bx+8,by+22);x.fillStyle='#5B6179';x.font='500 14px Inter,Arial,sans-serif';x.fillText(it[1]+' · 1 kg',bx+8,by+42);x.globalAlpha=1}
+    cv.setAttribute('aria-label','Terazi: 1 kg '+it[0].toLowerCase()+' ('+it[1]+') yaklaşık '+it[2]+' '+it[3])}
+  if(calm||!('requestAnimationFrame' in window)){draw(2.5);return}
+  var on=false,t0=0,raf=0;function tick(ts){if(!on)return;if(!t0)t0=ts;draw((ts-t0)/1000);raf=requestAnimationFrame(tick)}
+  function start(){if(on)return;on=true;t0=0;raf=requestAnimationFrame(tick)}function stop(){on=false;cancelAnimationFrame(raf)}
+  draw(2.5);if('IntersectionObserver' in window)new IntersectionObserver(function(es){es[0].isIntersecting&&!document.hidden?start():stop()},{threshold:.3}).observe(cv);else start();
+  document.addEventListener('visibilitychange',function(){if(document.hidden)stop()});
+})();
 })();
