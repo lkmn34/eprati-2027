@@ -194,9 +194,38 @@ function drawAtletPhoto(cv,opt){
     if(g>0){var kg=Math.min(g,w*.45)*pw,by2=by+FS*2.6;arw(ox,by2,ox+kg,by2);arw(ox+bw-kg,by2,ox+bw,by2);x.font='600 '+(FS*.85)+'px Inter,Arial,sans-serif';x.fillText('Körük '+g,ox+kg/2,by2+FS*1.1);x.fillText('Körük '+g,ox+bw-kg/2,by2+FS*1.1)}
     var rx=ox+bw+FS*1.6;x.font='700 '+FS+'px Inter,Arial,sans-serif';arw(rx,oy,rx,oy+bh);x.translate(rx+FS*1.2,oy+bh/2);x.rotate(-Math.PI/2);x.fillText('Boy '+h+' cm',0,0);x.restore()}
   return {s:ph,ar:ar,pr:pr2,o:{T:w,Ht:h,pa:[mx,ATP_MOUTH*h+2.5,w-mx,h-mb]},ox:ox,oy:oy,bw:bw,bh:bh}}
+/* Fotoğraf tabanlı el geçmeli ve kulplu poşet (15 Aralık): baskısız gerçek poşet fotoğrafından gölge haritası; renk ve baskı üstüne */
+var PHB={elgecme:{src:'elgecme-foto.webp',hole:.157,r:[.6,1.1]},kulplu:{src:'kulplu-foto.webp',bt:.232,r:[1.3,2.4]}};
+(function(){Object.keys(PHB).forEach(function(k){var P=PHB[k],im=new Image();im.onload=function(){try{
+  var W=im.naturalWidth,H=im.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.drawImage(im,0,0);var d=x.getImageData(0,0,W,H),p=d.data;
+  var sh=x.createImageData(W,H),gl=x.createImageData(W,H),mk=x.createImageData(W,H),s=sh.data,g=gl.data,m=mk.data;
+  for(var i=0;i<p.length;i+=4){var L=p[i],a=p[i+3],v=Math.min(255,Math.round(L/246*255));s[i]=s[i+1]=s[i+2]=v;s[i+3]=255;var gg=Math.max(0,Math.min(1,(L-234)/18));g[i]=g[i+1]=g[i+2]=255;g[i+3]=Math.round(gg*170);m[i]=m[i+1]=m[i+2]=0;m[i+3]=a}
+  function cvOf(id){var q=document.createElement('canvas');q.width=W;q.height=H;q.getContext('2d').putImageData(id,0,0);return q}
+  P.shade=cvOf(sh);P.gloss=cvOf(gl);P.mask=cvOf(mk);P.ready=true;(P.wait||[]).forEach(function(cv){if(cv._phOpt)drawTaslak(cv,cv._phOpt)});P.wait=[]}catch(e){}};im.src=R+'assets/urun/'+P.src})})();
+function phbOk(opt){var P=PHB[opt.tip];if(!P||opt.vector||opt.dims)return false;var r=opt.w/Math.max(1,opt.h);return r>=P.r[0]-.15&&r<=P.r[1]+.2}
+function drawPhotoBag(cv,opt){var P=PHB[opt.tip];
+  var CW=(opt.size||[900,900])[0],CH=(opt.size||[900,900])[1];if(cv.width!==CW||cv.height!==CH){cv.width=CW;cv.height=CH}
+  var x=cv.getContext('2d'),w=Math.max(1,opt.w),h=Math.max(1,opt.h),r=clampN(w/h,P.r[0],P.r[1]),bt=P.bt||0,pad=opt.big?Math.max(14,CW*.02):Math.max(24,CW*.04);
+  var pl=pad,prr=pad,pt=pad,pb=pad+CH*.04,bodyH=Math.min((CH-pt-pb)*(1-bt),(CW-pl-prr)/r),bw=bodyH*r,th=bodyH/(1-bt),ox=pl+(CW-pl-prr-bw)/2,oy=pt+(CH-pt-pb-th)/2,by=oy+th*bt;
+  x.clearRect(0,0,CW,CH);
+  if(!opt.nosh){x.save();var sg=x.createRadialGradient(CW/2,oy+th+CH*.012,1,CW/2,oy+th+CH*.012,bw*.55);sg.addColorStop(0,'rgba(25,27,69,.22)');sg.addColorStop(1,'rgba(25,27,69,0)');x.fillStyle=sg;x.beginPath();x.ellipse(CW/2,oy+th+CH*.012,bw*.55,CH*.022,0,0,Math.PI*2);x.fill();x.restore()}
+  var pw=bw/w,ph=bodyH/h,mx=Math.min(5,w*.15),mb=Math.min(5,h*.12),top=opt.tip==='elgecme'?P.hole*h+2.2:Math.min(3,h*.12);
+  var ar={x0:ox+mx*pw,x1:ox+(w-mx)*pw,y0:by+top*ph,y1:by+(h-mb)*ph,ppc:ph};ar.wcm=(ar.x1-ar.x0)/pw;ar.hcm=(ar.y1-ar.y0)/ph;
+  var pr2=opt.print?opt.print(ar,CW,CH):null;
+  var t=document.createElement('canvas');t.width=Math.max(1,Math.round(bw));t.height=Math.max(1,Math.round(th));var q=t.getContext('2d');
+  q.fillStyle=opt.body||'#FFFFFF';q.fillRect(0,0,t.width,t.height);if(bt&&opt.handle){q.fillStyle=opt.handle;q.fillRect(t.width*.28,0,t.width*.44,t.height*(bt-.012))}
+  q.globalCompositeOperation='multiply';q.drawImage(P.shade,0,0,t.width,t.height);
+  q.globalCompositeOperation='source-over';if(pr2&&pr2.c){q.drawImage(pr2.c,-ox,-oy)}
+  q.globalCompositeOperation='multiply';q.globalAlpha=.6;q.drawImage(P.shade,0,0,t.width,t.height);q.globalAlpha=1;
+  q.globalCompositeOperation='source-over';q.globalAlpha=hexL(opt.body||'#FFFFFF')>.6?.25:.7;q.drawImage(P.gloss,0,0,t.width,t.height);q.globalAlpha=1;
+  q.globalCompositeOperation='destination-in';q.drawImage(P.mask,0,0,t.width,t.height);
+  if(opt.nosh)x.drawImage(t,ox,oy);else{x.save();x.shadowColor='rgba(25,27,69,.16)';x.shadowBlur=Math.max(8,CW/60);x.shadowOffsetY=CW/180;x.drawImage(t,ox,oy);x.restore()}
+  var Ht=th/ph,off=th*bt/ph;
+  return {s:ph,ar:ar,pr:pr2,o:{T:w,Ht:Ht,top:off,pa:[mx,off+top,w-mx,off+h-mb]},ox:ox,oy:oy,bw:bw,bh:th}}
 /* opt: {tip,w,g,h,ust,body,handle,dims:bool,area:bool,print:fn(ar,s,cw,ch)->canvas|null, size:[px,px]} */
 function drawTaslak(cv,opt){
   if(opt.tip==='atlet'&&!opt.vector){if(ATP.ready)return drawAtletPhoto(cv,opt);cv._atpOpt=opt;if(ATP.wait.indexOf(cv)<0)ATP.wait.push(cv)}
+  if(phbOk(opt)){var P_=PHB[opt.tip];if(P_.ready)return drawPhotoBag(cv,opt);cv._phOpt=opt;P_.wait=P_.wait||[];if(P_.wait.indexOf(cv)<0)P_.wait.push(cv)}
   var CW=(opt.size||[900,900])[0],CH=(opt.size||[900,900])[1];if(cv.width!==CW||cv.height!==CH){cv.width=CW;cv.height=CH}
   var x=cv.getContext('2d'),w=Math.max(1,opt.w),h=Math.max(1,opt.h),g=Math.max(0,opt.g||0),o=tGeom(opt.tip,w,g,opt.ust==='bant5'?h+5:h,opt.ust);
   var FS=Math.max(16,CW/27),pl=opt.dims?FS*1.5:30,pr=opt.dims?FS*3.6:30,pt=30,pb=opt.dims?FS*(o.KG>0?6.1:(o.G>0||((opt.tip==='kulplu'||opt.tip==='duz')&&g>0))?4.9:3.4):30;
