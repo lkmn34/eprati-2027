@@ -238,6 +238,14 @@ def prod_fill(html, p, R):
     q_ = '?urun=hali' if p['id'] == 'hali-poseti' else ''
     lab = 'Kaç kilo kaç metre eder? Hesaplayın →' if q_ else 'Kaç kilo kaç adet eder? Hesaplayın →'
     html = html.replace('<div class="facts">', f'<a class="kclink" href="{R}kg-adet-hesaplama/{q_}">{lab}</a><div class="facts">', 1)
+  # 'Önizleme' sekmesi kaldırıldı (15 Aralık): ölçü görseli varsayılan; yalnız halı poşetinde (ölçü çizimi yok) bu panel 'Ürün görseli' olarak kalır
+  if p['id'] == 'hali-poseti':
+    html = html.replace('data-gt="pv" aria-selected="true" class="on">Önizleme<', 'data-gt="pv" aria-selected="true" class="on">Ürün görseli<', 1)
+  else:
+    html = html.replace('<button type="button" role="tab" data-gt="pv" aria-selected="true" class="on">Önizleme</button>', '', 1)
+    html = html.replace('data-gt="olcu" aria-selected="false">', 'data-gt="olcu" aria-selected="true" class="on">', 1)
+    html = html.replace('<div class="gp" data-gp="pv">', '<div class="gp" data-gp="pv" hidden>', 1)
+    html = html.replace('<div class="gp" data-gp="olcu" hidden>', '<div class="gp" data-gp="olcu">', 1)
   if p.get('noprint'):
     # Baskısız, tek renk (şeffaf) ürün: renk/baskı seçimi ve renk skalası yok; doğrudan teklif
     for a_, b_ in [('<div id="ucolors">', '<div id="ucolors" hidden>'), ('data-gt="renk"', 'data-gt="renk" hidden'),

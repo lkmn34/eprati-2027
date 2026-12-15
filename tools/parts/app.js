@@ -1027,7 +1027,7 @@ function drawGrid(){var g=$('#rgrid');if(!g._b){g._b=1;g.innerHTML=BODY.map(func
 function drawCar(){var c=$('#ucar');if(c._b)return;c._b=1;var w=(PR.works||[]).map(function(x){return '<figure class="cslide sitem"><img src="'+R+'assets/isler/'+x[0]+'" alt="'+esc(x[1]+' için üretilen '+PNAME)+'" draggable="false"></figure>'});
   w.push('<figure class="cslide sitem soon">'+(IC[PR.icon]?icon(PR.icon,96,'#9AA3C4'):'')+'<figcaption><b>Yeni iş örnekleri</b> · yakında eklenecek</figcaption></figure>');
   c.innerHTML='<div class="strack">'+w.join('')+'</div><button type="button" class="carbtn sprev2" aria-label="Önceki">‹</button><button type="button" class="carbtn snext" aria-label="Sonraki">›</button>';slider(c)}
-function setTab(t){U.tab=t;if(t==='is')drawCar();Array.prototype.forEach.call(document.querySelectorAll('[data-gt]'),function(b){var on=b.getAttribute('data-gt')===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+function setTab(t){if(t==='pv'&&!HT&&document.querySelector('[data-gt="olcu"]'))t='olcu';U.tab=t;if(t==='is')drawCar();Array.prototype.forEach.call(document.querySelectorAll('[data-gt]'),function(b){var on=b.getAttribute('data-gt')===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   Array.prototype.forEach.call(document.querySelectorAll('[data-gp]'),function(p){p.hidden=p.getAttribute('data-gp')!==t});if(t==='renk')drawGrid();if(t==='is'){var c=$('#ucar');c._upd&&c._upd()}}
 function readLogo(file){
   if(!file||!/^image\//.test(file.type))return;
