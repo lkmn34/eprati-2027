@@ -1294,3 +1294,20 @@ tr.on .hbar i{background:var(--green)}.hm{display:inline-block;width:56px;text-a
 @media(max-width:900px){.rworks>.rwork{flex:0 0 44%}}
 .fcopy{padding-top:16px;padding-bottom:4px;font-size:12px;line-height:1.6;opacity:.75}
 .work img,.rwork img,.cslide img,.mqt img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+
+/* Ana sayfa SSS arama (16 Aralık) */
+.fqs{margin:8px 0 26px}
+.fqbox{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:0 16px;min-height:58px;color:var(--mut);transition:border-color .2s}
+.fqbox:focus-within{border-color:var(--navy)}
+.fqbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:500 17px Inter,sans-serif;color:var(--ink);min-height:54px}
+.fqchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fqchips button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#F6F7FB;font:600 13px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.fqchips button:hover{border-color:var(--navy)}
+.fqres{margin-top:14px;display:grid;gap:10px}
+.fqi{border:1px solid var(--line);border-radius:14px;background:#fff;padding:0 16px}
+.fqi summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:600;color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.fqi summary::-webkit-details-marker{display:none}
+.fqt{font-size:12px;font-weight:700;color:var(--green);background:#EAF3EC;border-radius:999px;padding:3px 10px}
+.fqi>div{padding:0 0 14px;color:var(--mut);line-height:1.6}.fqi>div a{display:block;margin-top:8px;font-weight:700;color:var(--navy)}
+.fqnote{border:1px solid var(--line);border-radius:14px;background:#F6F8FC;padding:16px}.fqnote b{display:block;color:var(--ink)}.fqnote p{margin:4px 0 12px;color:var(--mut)}
+.fqmore{margin:2px 0 0;font-size:14px;color:var(--mut)}.fqmore a{font-weight:700;color:var(--navy)}

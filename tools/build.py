@@ -424,6 +424,17 @@ open(os.path.join(ROOT, 'assets', 'app.js'), 'w', encoding='utf-8').write(part('
 for p in PAGES:
   out = os.path.join(ROOT, p['path']); os.makedirs(os.path.dirname(out) or ROOT, exist_ok=True)
   open(out, 'w', encoding='utf-8').write(nbsp_fix(page(p)))
+# SSS arama dizini (ana sayfa "Sorunuzu yazın" kutusu): genel + SSS sayfası + her ürünün SSS'leri
+_ix = [dict(q=q, a=a, t='Genel', u='sss/') for q, a in FAQ]
+for _n, _qs in PG.SSS_GROUPS: _ix += [dict(q=q, a=a, t=_n, u='sss/') for q, a in _qs]
+for _p in PRODS: _ix += [dict(q=q, a=a, t=_p['name'], u=purl(_p)) for q, a in _p.get('faq', [])]
+_seen = set(); _ix2 = []
+for _e in _ix:
+  _k = re.sub(r'\W+', '', _e['q'].lower())
+  if _k in _seen: continue
+  _seen.add(_k); _ix2.append(_e)
+os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
+open(os.path.join(ROOT, 'assets', 'sss.json'), 'w', encoding='utf-8').write(json.dumps(_ix2, ensure_ascii=False))
 today = datetime.date.today().isoformat()
 SMAP = os.path.join(ROOT, 'sitemap.xml')
 if PROTOTIP:

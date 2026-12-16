@@ -147,6 +147,11 @@
 <section id="sss" style="background:#fff;border-top:1px solid var(--line)">
   <div class="wrap sec" style="max-width:900px">
     <h2 class="h2" style="text-align:center">Sıkça sorulan sorular</h2>
+    <div class="fqs">
+      <label class="fqbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="fqin" placeholder="Sorunuzu yazın, ör. kaç günde teslim edilir?" aria-label="Sorunuzu yazın" autocomplete="off" aria-controls="fqres"></label>
+      <div class="fqchips" id="fqchips"><button type="button">En az kaç adet?</button><button type="button">Teslim süresi</button><button type="button">Gıdaya uygun mu?</button><button type="button">Özel ölçü</button><button type="button">Baskı rengi</button><button type="button">1 kg kaç adet?</button></div>
+      <div class="fqres" id="fqres" aria-live="polite"></div>
+    </div>
     <div id="faqs"></div>
   </div>
 </section>

@@ -1390,4 +1390,27 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 })();
 /* Ürün fotoğrafları: sağ tık / sürükleyerek kaydırmayı zorlaştır (tam koruma değildir; asıl koruma filigran) */
 document.addEventListener('contextmenu',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.closest('.work,.rwork,.cslide,.mqt'))e.preventDefault()});
+/* ---- Ana sayfa SSS arama: tüm sitedeki SSS'lerde anında arama (assets/sss.json, build.py üretir) ---- */
+(function(){var inp=document.getElementById('fqin');if(!inp)return;var out=document.getElementById('fqres'),IX=null,loading=false;
+  function nz(s){return (s||'').replace(/<[^>]+>/g,' ').replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase().replace(/ı/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c').replace(/[^a-z0-9× ]+/g,' ').replace(/\s+/g,' ').trim()}
+  var STOP=' kac ne kadar hangi ve ile mi mu mı mü bir bu su o ne nedir nasil icin de da ki var yok olur oluyor mudur midir musunuz misiniz yapiyor yapar musunuz ben biz siz '.split(' ');
+  var SYN=[['poset','torba','canta'],['teslim','termin','sure','gun','zaman','kargo'],['baski','logo','yazi','tasarim','basmak','basiliyor'],['fiyat','ucret','teklif','kac para','tl'],['en az','minimum','min','asgari','adet'],['gida','yiyecek','gidaya'],['olcu','ebat','boyut','boy','en'],['renk','renkli','pantone','cmyk'],['kg','kilo','kilogram'],['ozel','farkli','istedigim'],['geri','donusum','cevre']];
+  function expand(t){var r=[t];SYN.forEach(function(g){if(g.some(function(w){return w===t||(t.length>3&&w.indexOf(t)===0)||(w.length>2&&t.indexOf(w)===0)}))g.forEach(function(w){if(r.indexOf(w)<0)r.push(w)})});return r}
+  function load(cb){if(IX)return cb();if(loading)return;loading=true;fetch(R+'assets/sss.json').then(function(r){return r.json()}).then(function(d){IX=d.map(function(e){e.nq=' '+nz(e.q)+' ';e.na=' '+nz(e.a)+' ';e.nt=nz(e.t);return e});cb()}).catch(function(){loading=false})}
+  function search(q){var n=nz(q),toks=n.split(' ').filter(function(t){return t.length>1&&STOP.indexOf(t)<0});if(!toks.length)return [];
+    return IX.map(function(e){var sc=0,hit=0;toks.forEach(function(t){var best=0;expand(t).forEach(function(w){var k=w.length>3?w.slice(0,Math.max(4,w.length-2)):w;
+        if(e.nq.indexOf(' '+k)>=0)best=Math.max(best,w===t?4:3);else if(e.nt.indexOf(k)>=0)best=Math.max(best,2);else if(e.na.indexOf(' '+k)>=0)best=Math.max(best,w===t?1.5:1)});if(best)hit++;sc+=best});
+      if(e.t==='Genel'||e.u==='sss/')sc+=.3;return {e:e,s:sc*(hit/toks.length)}}).filter(function(r){return r.s>=2}).sort(function(a,b){return b.s-a.s}).slice(0,6)}
+  function wa(q){return 'https://wa.me/905357183598?text='+encodeURIComponent('Merhaba, sitenizde cevabını bulamadığım bir sorum var: '+q)}
+  function render(){var q=inp.value.trim();if(q.length<2){out.innerHTML='';return}
+    var n=nz(q),price=/(fiyat|ucret|kac para|kac tl|\btl\b|pahali|ucuz)/.test(n),res=search(q),h='';if(price)res=res.filter(function(x){return /fiyat|teklif|ucret/.test(x.e.nq)});
+    if(price)h+='<div class="fqnote"><b>Fiyatlar</b><p>Fiyatlarımız ölçü, kalınlık, baskı ve adede göre değişir; bu yüzden sitede fiyat göstermiyoruz. Poşetinizi seçip teklif isteyin, satış ekibimiz size özel fiyat iletsin.</p><a class="btn" href="'+R+'poset-asistani/">Teklif al →</a></div>';
+    if(res.length)h+=res.map(function(r,i){var e=r.e;return '<details class="fqi"'+(i===0&&!price?' open':'')+'><summary><span class="fqt">'+e.t+'</span>'+e.q+'</summary><div>'+e.a+(e.u!=='sss/'?'<a href="'+R+e.u+'">'+e.t+' sayfasına git →</a>':'')+'</div></details>'}).join('');
+    else if(!price)h+='<div class="fqnote"><b>Bu sorunun cevabı sitede yok.</b><p>Sorunuzu bize iletin, satış ekibimiz kısa sürede yanıtlasın.</p><div class="nofrm-b"><a class="btn green" target="_blank" rel="noopener" href="'+wa(q)+'">WhatsApp\'tan sorun</a><a class="btn ghost" href="'+R+'poset-asistani/">Teklif formuna geçin</a></div></div>';
+    if(res.length)h+='<p class="fqmore">Aradığınızı bulamadınız mı? <a target="_blank" rel="noopener" href="'+wa(q)+'">Sorunuzu WhatsApp\'tan iletin</a></p>';
+    out.innerHTML=h}
+  var tm=0;inp.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(function(){load(render)},120)});
+  inp.addEventListener('focus',function(){load(function(){})},{once:true});
+  document.getElementById('fqchips').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;inp.value=b.textContent;load(render);inp.focus()});
+})();
 })();
