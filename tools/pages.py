@@ -353,7 +353,8 @@ SSS_GROUPS = [
   ('Sipariş süreci nasıl işliyor?', 'İhtiyaç ve ölçüyü belirliyor, tasarım ve baskı talebinizi alıyor, onayınızın ardından üretim ve teslimatı planlıyoruz.'),
   ('Teklif almak için üye olmam gerekiyor mu?', 'Hayır. Teklif formunu doldurup göndermeniz yeterli; isterseniz WhatsApp’tan da yazabilirsiniz.'),
   ('Az adette hazır kargo poşeti alabilir miyim?', f'Evet. Standart ölçülerdeki baskısız kargo poşetlerini <a href="{ELDORA}" target="_blank" rel="noopener">sitemizden</a> kredi kartıyla hemen satın alabilirsiniz. Baskılı üretim ölçüye göre en az 40.000–90.000 adettir.'),
-  ('Minimum sipariş miktarı ve teslim süresi nedir?', 'Ürüne, ölçüye ve baskıya göre değişir; teklifinizde açıkça belirtiriz. ' + ph('Genel bilgi eklenecek'))]),
+  ('Minimum sipariş miktarı ve teslim süresi nedir?', 'En az sipariş adedi ürüne ve ölçüye göre değişir; ürün sayfalarında ve teklifinizde belirtilir. Baskılı işlerde teslim süresi klişe onayından sonra 15 gündür.'),
+  ('Numune gönderiyor musunuz?', 'Evet, isteyen müşterilerimize numune gönderiyoruz. Talebinizi WhatsApp hattımızdan ya da teklif formundan iletebilirsiniz.')]),
  ('Gıda ve belgeler', [
   ('Ürünleriniz gıdaya uygun mu?', 'Evet. Gıda ambalajlarımız TR-34-K-282635 kayıt numaralı belgeyle, gıdaya uygun hammaddeden üretilir.'),
   ('Tedarikçi dosyamız için belge gönderir misiniz?', 'Evet. <a href="{{R}}sertifikalarimiz/">Sertifikalarımızın</a> güncel kopyalarını e-posta ile gönderiyoruz.')]),

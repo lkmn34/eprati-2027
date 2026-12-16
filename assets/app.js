@@ -1394,7 +1394,7 @@ document.addEventListener('contextmenu',function(e){var t=e.target;if(t&&t.tagNa
 (function(){var inp=document.getElementById('fqin');if(!inp)return;var out=document.getElementById('fqres'),IX=null,loading=false;
   function nz(s){return (s||'').replace(/<[^>]+>/g,' ').replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase().replace(/ı/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c').replace(/[^a-z0-9× ]+/g,' ').replace(/\s+/g,' ').trim()}
   var STOP=' kac ne kadar hangi ve ile mi mu mı mü bir bu su o ne nedir nasil icin de da ki var yok olur oluyor mudur midir musunuz misiniz yapiyor yapar musunuz ben biz siz '.split(' ');
-  var SYN=[['poset','torba','canta'],['teslim','termin','sure','gun','zaman','kargo'],['baski','logo','yazi','tasarim','basmak','basiliyor'],['fiyat','ucret','teklif','kac para','tl'],['en az','minimum','min','asgari','adet'],['gida','yiyecek','gidaya'],['olcu','ebat','boyut','boy','en'],['renk','renkli','pantone','cmyk'],['kg','kilo','kilogram'],['ozel','farkli','istedigim'],['geri','donusum','cevre']];
+  var SYN=[['poset','torba','canta'],['teslim','termin','sure','gun','zaman','kargo'],['baski','logo','yazi','tasarim','basmak','basiliyor'],['fiyat','ucret','teklif','kac para','tl'],['en az','minimum','min','asgari','adet'],['gida','yiyecek','gidaya'],['olcu','ebat','boyut','boy','en'],['renk','renkli','pantone','cmyk'],['kg','kilo','kilogram'],['ozel','farkli','istedigim'],['geri','donusum','cevre'],['numune','ornek']];
   function expand(t){var r=[t];SYN.forEach(function(g){if(g.some(function(w){return w===t||(t.length>3&&w.indexOf(t)===0)||(w.length>2&&t.indexOf(w)===0)}))g.forEach(function(w){if(r.indexOf(w)<0)r.push(w)})});return r}
   function load(cb){if(IX)return cb();if(loading)return;loading=true;fetch(R+'assets/sss.json').then(function(r){return r.json()}).then(function(d){IX=d.map(function(e){e.nq=' '+nz(e.q)+' ';e.na=' '+nz(e.a)+' ';e.nt=nz(e.t);return e});cb()}).catch(function(){loading=false})}
   function search(q){var n=nz(q),toks=n.split(' ').filter(function(t){return t.length>1&&STOP.indexOf(t)<0});if(!toks.length)return [];
@@ -1405,10 +1405,13 @@ document.addEventListener('contextmenu',function(e){var t=e.target;if(t&&t.tagNa
   function render(){var q=inp.value.trim();if(q.length<2){out.innerHTML='';return}
     var n=nz(q),price=/(fiyat|ucret|kac para|kac tl|\btl\b|pahali|ucuz)/.test(n),res=search(q),h='';if(price)res=res.filter(function(x){return /fiyat|teklif|ucret/.test(x.e.nq)});
     if(price)h+='<div class="fqnote"><b>Fiyatlar</b><p>Fiyatlarımız ölçü, kalınlık, baskı ve adede göre değişir; bu yüzden sitede fiyat göstermiyoruz. Poşetinizi seçip teklif isteyin, satış ekibimiz size özel fiyat iletsin.</p><a class="btn" href="'+R+'poset-asistani/">Teklif al →</a></div>';
+    if(/(\bkg\b|kilo|gram)/.test(n))h+='<div class="fqnote"><b>Kilogram – adet hesabı</b><p>Poşetin 1 kilogramından kaç adet çıktığını ya da ihtiyacınız olan adet için kaç kilo gerektiğini hesaplama aracımızla bulabilirsiniz.</p><a class="btn" href="'+R+'kg-adet-hesaplama/">Hesaplama aracını açın →</a></div>';
     if(res.length)h+=res.map(function(r,i){var e=r.e;return '<details class="fqi"'+(i===0&&!price?' open':'')+'><summary><span class="fqt">'+e.t+'</span>'+e.q+'</summary><div>'+e.a+(e.u!=='sss/'?'<a href="'+R+e.u+'">'+e.t+' sayfasına git →</a>':'')+'</div></details>'}).join('');
     else if(!price)h+='<div class="fqnote"><b>Bu sorunun cevabı sitede yok.</b><p>Sorunuzu bize iletin, satış ekibimiz kısa sürede yanıtlasın.</p><div class="nofrm-b"><a class="btn green" target="_blank" rel="noopener" href="'+wa(q)+'">WhatsApp\'tan sorun</a><a class="btn ghost" href="'+R+'poset-asistani/">Teklif formuna geçin</a></div></div>';
     if(res.length)h+='<p class="fqmore">Aradığınızı bulamadınız mı? <a target="_blank" rel="noopener" href="'+wa(q)+'">Sorunuzu WhatsApp\'tan iletin</a></p>';
-    out.innerHTML=h}
+    out.innerHTML=h;logq(q,res.length)}
+  /* Arama terimi havuzu: GA4 önerilen 'search' olayı. Analitik (çerez onayıyla) kurulunca toplanır; yoksa hiçbir şey göndermez. */
+  var lt=0,last='';function logq(q,c){clearTimeout(lt);lt=setTimeout(function(){if(q.length<3||q===last)return;last=q;window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'search',search_term:q,sonuc_sayisi:c,kaynak:'ana-sayfa-sss'})},1500)}
   var tm=0;inp.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(function(){load(render)},120)});
   inp.addEventListener('focus',function(){load(function(){})},{once:true});
   document.getElementById('fqchips').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;inp.value=b.textContent;load(render);inp.focus()});
