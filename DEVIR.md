@@ -271,7 +271,7 @@ Sitede sarı, kesik çizgili `.ph` kutularıyla işaretliler.
 - [ ] **Fabrika ve üretim fotoğrafları** (Hakkımızda; ana sayfa #kurumsal bölümü). Canlı sitede fabrika fotoğrafı bulunamadı; Elementor arka planı olabilir, tarayıcıyla bakılması lazım.
 - [ ] **Sertifikalar:** belge görselleri, adları, numaraları, tarihleri ve kuruluşları. 2.–7. belgeler bilinmiyor. "ISO 45001" yalnızca canlı sitedeki dosya adından tahmin edildi; **doğrulanmalı**. Gıda tescilini verenin "T.C. Tarım ve Orman Bakanlığı" olduğu da varsayım.
 - [ ] Atlet poşetin **2–5 numara ölçüleri**.
-- [ ] **Çalışma saatleri**, **MERSİS no**, minimum sipariş ve teslim süresi için genel bir cümle, çerez süreleri.
+- [ ] **Çalışma saatleri**, **MERSİS no**, çerez süreleri. (Teslim süresi geldi: baskılı işlerde klişe onayından sonra 15 gün.)
 - [ ] Canlı sitedeki sayaçlar (m², müşteri sayısı vb.).
 - [ ] Eksik referans logoları: THY, Volvo, ŞOK, Garanti Bankası, Seyidoğlu, Sultanbacı, Çiğköftem, Zırhlı. Şu an yazı kartı olarak duruyorlar.
 - [ ] Google Haritalar işletme profili linki (varsa).
@@ -283,6 +283,7 @@ Sitede sarı, kesik çizgili `.ph` kutularıyla işaretliler.
 - [ ] **EN/DE sayfaları.**
 - [ ] **WordPress'e geçiş** (aşağıda).
 - [ ] **SEO ve KVKK:** çerez onay paneli (YouTube, Google Fonts, Maps, Analytics, Clarity, Meta Pixel), meta ve şema kontrolü, 301 yönlendirmeleri.
+- [ ] **Arama terimi havuzu (Google Ads için):** ana sayfa SSS arama kutusuna yazılan ifadeler `window.dataLayer`'a GA4 `search` olayı olarak gidiyor (`search_term`, `sonuc_sayisi`, `kaynak`). Canlıda GA4/GTM çerez onayıyla kurulunca toplanır. Yapılacaklar: GA4'te `search_term` özel boyutu ve rapor; **sonuç bulamayan aramalar** ayrı liste (yeni SSS ve anahtar kelime adayı); dönemsel olarak dışa aktarılıp Google Ads anahtar kelime ve negatif kelime çalışmasında kullanılacak. WordPress eklentisinde ayrıca kendi veritabanına kayıt düşünülebilir.
 
 ---
 
