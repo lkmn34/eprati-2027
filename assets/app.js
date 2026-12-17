@@ -1416,4 +1416,43 @@ document.addEventListener('contextmenu',function(e){var t=e.target;if(t&&t.tagNa
   inp.addEventListener('focus',function(){load(function(){})},{once:true});
   document.getElementById('fqchips').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;inp.value=b.textContent;load(render);inp.focus()});
 })();
+/* ---- İlk ziyaret rehberi (ana sayfa): adım adım ipuçları, "Bir daha gösterme". Menü > "Site rehberi" (?rehber=1) ile yeniden açılır. ---- */
+(function(){if(!document.getElementById('pg-home'))return;var K='eprTur',force=/[?&]rehber=1/.test(location.search);
+  if(!force){try{if(localStorage.getItem(K)||sessionStorage.getItem(K))return}catch(e){}}
+  var STEPS=[
+    {s:['.hero .sbox'],t:'Poşetinizi arayın',d:'Aradığınız poşeti yazın: market poşeti, ekmek poşeti, kilitli torba… Sonuçlar siz yazarken çıkar.'},
+    {s:['.hero .asist'],t:'Poşet Asistanı',d:'Ne iş yaptığınızı seçin; ölçü, adet ve baskıyı birlikte netleştirip teklifinizi 1–2 dakikada hazırlayalım. Üyelik gerekmez.'},
+    {s:['.hdr .hquote','.mbar .pri'],t:'Teklif Al',d:'Hangi sayfada olursanız olun, buradan teklif isteyebilirsiniz. Fiyatı ölçü ve adedinize göre size özel hazırlarız.'},
+    {s:['.hdr .hprod'],t:'Tüm ürünler',d:'Atlet, kulplu, kargo, kuru temizleme, halı poşeti ve diğer tüm ürünlerimiz burada.'},
+    {s:['.top .ico[href*="wa.me"]','.mbar .wa'],t:'Form doldurmak istemiyor musunuz?',d:'WhatsApp\'tan bir fotoğraf ya da kısa bir mesaj gönderin, satış ekibimiz size dönsün.'},
+    {s:['#xbtn'],t:'Menü',d:'Kg – adet hesaplama, referanslar, sertifikalar, sıkça sorulan sorular ve iletişim bilgileri menüde. Bu rehberi de menüden yeniden açabilirsiniz.'}];
+  function vis(sel){for(var i=0;i<sel.length;i++){var e=document.querySelector(sel[i]);if(e){var r=e.getBoundingClientRect();if(r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden')return e}}return null}
+  var list,i=0,root,spot,card,tgt,keep=true;
+  function build(){list=STEPS.map(function(x){return {el:vis(x.s),t:x.t,d:x.d}}).filter(function(x){return x.el});if(!list.length)return false;
+    root=document.createElement('div');root.className='tur';
+    root.innerHTML='<div class="tur-sp"></div><div class="tur-c" role="dialog" aria-modal="false" aria-labelledby="turt" tabindex="-1"><button type="button" class="tur-x" aria-label="Rehberi kapat">×</button><span class="tur-n"></span><b id="turt"></b><p></p><div class="tur-f"><label class="tur-k"><input type="checkbox" checked> Bir daha gösterme</label><div class="tur-b"><button type="button" class="tur-p" aria-label="Önceki ipucu">‹</button><button type="button" class="tur-nx btn">İleri</button></div></div></div>';
+    document.body.appendChild(root);spot=root.querySelector('.tur-sp');card=root.querySelector('.tur-c');
+    root.addEventListener('click',function(e){if(e.target.closest('.tur-x'))end();else if(e.target.closest('.tur-p'))go(i-1);else if(e.target.closest('.tur-nx'))i<list.length-1?go(i+1):end();else if(e.target===root||e.target===spot)end()});
+    root.querySelector('.tur-k input').addEventListener('change',function(){keep=this.checked});
+    document.addEventListener('keydown',key);window.addEventListener('resize',place);window.addEventListener('scroll',place,{passive:true});return true}
+  function key(e){if(!root)return;if(e.key==='Escape')end();else if(e.key==='ArrowRight'&&i<list.length-1)go(i+1);else if(e.key==='ArrowLeft'&&i>0)go(i-1)}
+  function place(){if(!tgt)return;var r=tgt.getBoundingClientRect(),p=8,W=innerWidth,H=innerHeight;
+    spot.style.cssText='left:'+(r.left-p)+'px;top:'+(r.top-p)+'px;width:'+(r.width+2*p)+'px;height:'+(r.height+2*p)+'px';
+    var cw=Math.min(360,W-24),ch=card.offsetHeight,below=r.bottom+p+14+ch<H-8||r.top-p-14-ch<8,top=below?r.bottom+p+14:r.top-p-14-ch;
+    top=Math.max(8,Math.min(H-ch-8,top));var left=Math.max(12,Math.min(W-cw-12,r.left+r.width/2-cw/2));
+    card.style.width=cw+'px';card.style.left=left+'px';card.style.top=top+'px';
+    card.style.setProperty('--ax',Math.max(18,Math.min(cw-18,r.left+r.width/2-left))+'px');card.classList.toggle('up',!below)}
+  function go(n){i=n;var s=list[i];tgt=s.el;card.querySelector('#turt').textContent=s.t;card.querySelector('p').textContent=s.d;
+    card.querySelector('.tur-n').textContent=(i+1)+' / '+list.length;card.querySelector('.tur-p').disabled=i===0;card.querySelector('.tur-nx').textContent=i===list.length-1?'Tamam':'İleri';
+    var r=tgt.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-180)tgt.scrollIntoView({block:'center'});
+    place();requestAnimationFrame(place);try{card.focus({preventScroll:true})}catch(e){}}
+  function end(){try{keep?localStorage.setItem(K,'1'):sessionStorage.setItem(K,'1')}catch(e){}
+    document.removeEventListener('keydown',key);window.removeEventListener('resize',place);window.removeEventListener('scroll',place);
+    root.classList.remove('in');setTimeout(function(){root&&root.remove();root=null},250);
+    if(force)try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
+  function start(){if(document.documentElement.style.visibility==='hidden'||document.querySelector('.xmenu:not([hidden])'))return setTimeout(start,600);
+    if(!force&&(window.pageYOffset>120||location.hash))return;
+    if(force)window.scrollTo(0,0);if(!build())return;go(0);requestAnimationFrame(function(){root.classList.add('in')})}
+  setTimeout(start,force?300:1400);
+})();
 })();

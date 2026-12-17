@@ -334,7 +334,7 @@ def header(R, H, skip):
         </div></div></section>
     </div>
   </div>
-  <div class="xfoot wrap"><a href="{KAT}" target="_blank" rel="noopener">Ürün kataloğu (PDF)</a><a href="https://www.eldora.com.tr/" target="_blank" rel="noopener">Online mağaza ↗</a><a href="{R}urunler/">Tüm ürünler</a><a href="{R}kvkk/">KVKK</a><a href="{R}cerez-politikasi/">Çerez politikası</a><span class="xlang"><span class="flag f-tr"></span>TR · <span class="flag f-en"></span>EN · <span class="flag f-de"></span>DE <em class="soon">yakında</em></span></div>
+  <div class="xfoot wrap"><a href="{KAT}" target="_blank" rel="noopener">Ürün kataloğu (PDF)</a><a href="https://www.eldora.com.tr/" target="_blank" rel="noopener">Online mağaza ↗</a><a href="{R}urunler/">Tüm ürünler</a><a href="{H}?rehber=1">Site rehberi</a><a href="{R}kvkk/">KVKK</a><a href="{R}cerez-politikasi/">Çerez politikası</a><span class="xlang"><span class="flag f-tr"></span>TR · <span class="flag f-en"></span>EN · <span class="flag f-de"></span>DE <em class="soon">yakında</em></span></div>
 </div>'''
 
 def mbar(R):
