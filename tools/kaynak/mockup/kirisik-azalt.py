@@ -5,7 +5,7 @@ kd,kb=float(sys.argv[1]),float(sys.argv[2])
 SRC=sys.argv[3] if len(sys.argv)>3 else 'tools/kaynak/mockup/atlet-gemini-nb3.png'
 REF=sys.argv[4] if len(sys.argv)>4 else 'tools/kaynak/mockup/atlet-foto-elle-temizlenmis.webp'
 OUT=sys.argv[5] if len(sys.argv)>5 else 'assets/urun/atlet-foto.webp'
-src=Image.open(SRC).convert('RGBA');src=src.crop(src.getbbox())
+src=Image.open(SRC).convert('RGBA');src=src.crop(src.getchannel('A').point(lambda v:255 if v>40 else 0).getbbox())
 src=src.resize((900,round(900*src.height/src.width)),Image.LANCZOS);n=np.array(src).astype(np.float32)
 A=n[...,3];L=n[...,:3].mean(2)
 m=(A>200).astype(np.float32)
