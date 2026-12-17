@@ -31,3 +31,28 @@ def compose(base_path, art_path, box, xa_in, xb_in, ya_in, yb_in, out, ratio=Non
     o=Image.fromarray((np.dstack([np.clip(res,0,1),A])*255).astype(np.uint8),'RGBA')
     o=o.resize((width,round(width*H/W)),Image.LANCZOS) if W>=H else o.resize((round(width*W/H*1.0) if False else round(1000*W/H),1000),Image.LANCZOS)
     o.save(out,quality=90,method=6);return o
+
+def atlet(art_path, box_body, bag_rgb, out, fit='contain', whiten=True, base_path=None, top_pad=.06, width=760):
+    """ŞOK atlet fotoğraf tabanı kendi oranında kalır. Tüm poşet (saplar ve askı sekmesi dahil) poşet rengine boyanır;
+    baskı yalnız gövdeye (ağız çizgisinin altı) oranı korunarak yerleşir. Saplara baskı gelmez.
+    box_body: tasarımdaki gövde alanı (ağız çizgisinden alta, dış kenardan dış kenara)."""
+    base_path=base_path or '/home/claude/eprati-2027/assets/urun/atlet-foto.webp'
+    base=Image.open(base_path).convert('RGBA');W,H=base.size
+    b=np.array(base).astype(np.float32)/255;L=b[...,:3].mean(2);A=b[...,3]
+    ref=np.percentile(L[A>.8],96);S=np.clip(L/ref,0,1.12)
+    col=np.ones((H,W,3),np.float32)*np.array(bag_rgb,np.float32)/255
+    art=Image.open(art_path).convert('RGB').crop(box_body);a=np.array(art).astype(np.float32)/255
+    if whiten:
+        n=(a.max(2)-a.min(2)<.04)&(a.mean(2)>.84);a[n]=1
+    MOUTH=.322;bx0,bx1=.075*W,.925*W;by0=(MOUTH+top_pad*(1-MOUTH))*H;by1=.985*H
+    bw,bh=bx1-bx0,by1-by0;aw,ah=art.size
+    s=(max if fit=='cover' else min)(bw/aw,bh/ah);nw,nh=round(aw*s),round(ah*s)
+    a2=np.array(Image.fromarray((a*255).astype(np.uint8)).resize((nw,nh),Image.LANCZOS)).astype(np.float32)/255
+    cx=(bx0+bx1)/2;x0=round(cx-nw/2);y0=round(by0+(bh-nh)/2) if fit=='cover' else round(by1-nh) if False else round(by0+(bh-nh)/2)
+    # baskıyı gövde içine yapıştır (sap bölgesine taşmasın: ağız çizgisinin üstü kırpılır)
+    ys0=max(y0,round(MOUTH*H)+2);ye=min(y0+nh,H);xs0=max(x0,0);xe=min(x0+nw,W)
+    col[ys0:ye,xs0:xe]=a2[ys0-y0:ye-y0,xs0-x0:xe-x0]
+    res=col*np.minimum(S,1)[...,None]
+    gl=np.clip((L-ref*.97)/(1-ref*.97+1e-3),0,1)[...,None]*.3;res=res+(1-res)*gl
+    o=Image.fromarray((np.dstack([np.clip(res,0,1),A])*255).astype(np.uint8),'RGBA')
+    o=o.resize((width,round(width*H/W)),Image.LANCZOS);o.save(out,quality=90,method=6);return o
