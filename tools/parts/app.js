@@ -166,7 +166,7 @@ var ATP={ready:false,wait:[]};
   function cvOf(id){var k=document.createElement('canvas');k.width=W;k.height=H;k.getContext('2d').putImageData(id,0,0);return k}
   ATP.shade=cvOf(sh);ATP.gloss=cvOf(gl);ATP.mask=cvOf(mk);ATP.W=W;ATP.H=H;ATP.ready=true;
   ATP.wait.forEach(function(cv){if(cv._atpOpt)drawTaslak(cv,cv._atpOpt)});ATP.wait=[]}catch(e){}};im.src=R+'assets/urun/atlet-foto.webp'})();
-/* fotoğraftaki oranlar (ölçüldü): sap kesiminin dibi boyun %32,2'si (ŞOK fotoğrafından baskısız taban, 14 Aralık) */
+/* fotoğraftaki oranlar (ölçüldü): sap kesiminin dibi boyun %32,2si. Taban 17 Aralıktan beri Gemini Nano Banana 3 ile baskısı silinen ŞOK fotoğrafı (ağız oranı ölçüldü, değişmedi) */
 var ATP_MOUTH=.322;
 function drawAtletPhoto(cv,opt){
   var CW=(opt.size||[900,900])[0],CH=(opt.size||[900,900])[1];if(cv.width!==CW||cv.height!==CH){cv.width=CW;cv.height=CH}
