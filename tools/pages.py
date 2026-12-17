@@ -418,7 +418,7 @@ def refs_html():
     ('Kulplu poşet','Seyidoğlu · Sultan Bacı','seyidoglu-kulplu.webp'),('Atlet poşet','Yemeksepeti','yemeksepeti-atlet.webp'),
     ('Atlet poşet','Et ve Süt Kurumu','et-ve-sut-kurumu-atlet.webp'),('Kulplu poşet','Ekmekçi Gurme','ekmekci-gurme-kulplu.webp'),('Kulplu poşet','ŞOK Market · Yemek','sok-yemek-kulplu.webp'),('Kulplu poşet','Neva Butik','neva-butik-kulplu.webp'),('Atlet poşet','Ladin Patisserie','ladin-atlet.webp'),('Atlet poşet','Hot Bakery','hot-bakery-atlet.webp'),('Atlet poşet','Hot Bakery','hot-bakery-zeytin-atlet.webp'),('Atlet poşet','Köylü Baba','koylu-baba-atlet.webp'),('Atlet poşet','Lubberink Asperges','lubberink-atlet.webp'),('Atlet poşet','Zırhlıoğlu Şirketler Grubu','zirhlioglu-atlet.webp'),('Atlet poşet','Al-Taiba Halal Market','al-taiba-atlet.webp'),('Atlet poşet',"Raleigh's First Halal Market",'raleighs-first-atlet.webp'),('Atlet poşet','İpek Pişmaniye','ipek-pismaniye-atlet.webp'),('Atlet poşet','Baruthane Pilavcısı','baruthane-pilavcisi-atlet.webp'),('Kulplu poşet','Ladin Patisserie','ladin-kulplu.webp'),('El geçmeli poşet','Ness Mayo','ness-mayo-elgecme.webp'),
     ('Atlet poşet','Zırhlı Gross','zirhli-gross-atlet.webp'),('Atlet poşet','Green Salads','green-salads-atlet.webp'),
-    ('Kargo poşeti','Matt Notebook · yılbaşı tasarımı','kargo-matt-notebook.webp'),('Metalize ve lamineli torba','Altın · gümüş · siyah · gri · beyaz','metalize-lamineli-torba.webp')]
+    ('Kargo poşeti','Matt Notebook · yılbaşı tasarımı','kargo-matt-notebook.webp')]
   grp = []
   for t, d, f in works:
     if t not in grp: grp.append(t)
