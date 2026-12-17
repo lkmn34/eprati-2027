@@ -406,6 +406,56 @@
      "green-salads-atlet.webp",
      "Green Salads",
      "beyaz, 2 renk baskı"
+    ],
+    [
+     "ladin-atlet.webp",
+     "Ladin Patisserie",
+     "beyaz, 2 renk baskı"
+    ],
+    [
+     "hot-bakery-atlet.webp",
+     "Hot Bakery",
+     "bej poşet, 1 renk baskı"
+    ],
+    [
+     "hot-bakery-zeytin-atlet.webp",
+     "Hot Bakery",
+     "zeytin yeşili poşet, desenli baskı"
+    ],
+    [
+     "koylu-baba-atlet.webp",
+     "Köylü Baba",
+     "beyaz, 2 renk baskı"
+    ],
+    [
+     "lubberink-atlet.webp",
+     "Lubberink Asperges",
+     "sarı poşet, çok renk baskı"
+    ],
+    [
+     "zirhlioglu-atlet.webp",
+     "Zırhlıoğlu Şirketler Grubu",
+     "beyaz, 2 renk baskı"
+    ],
+    [
+     "al-taiba-atlet.webp",
+     "Al-Taiba Halal Market",
+     "beyaz, 2 renk baskı"
+    ],
+    [
+     "raleighs-first-atlet.webp",
+     "Raleigh's First Halal Market",
+     "beyaz, 1 renk baskı"
+    ],
+    [
+     "ipek-pismaniye-atlet.webp",
+     "İpek Pişmaniye",
+     "beyaz, 2 renk baskı"
+    ],
+    [
+     "baruthane-pilavcisi-atlet.webp",
+     "Baruthane Pilavcısı",
+     "beyaz, 1 renk baskı"
     ]
    ],
    "feats": [],
@@ -681,6 +731,11 @@
      "turkish-support-services-elgecme.webp",
      "Turkish Support Services",
      "beyaz, 2 renk baskı"
+    ],
+    [
+     "ness-mayo-elgecme.webp",
+     "Ness Mayo",
+     "40 × 50 cm, beyaz, 2 renk baskı"
     ]
    ],
    "feats": [
@@ -1041,6 +1096,11 @@
      "neva-butik-kulplu.webp",
      "Neva Butik",
      "35 × 45 cm, beyaz, pembe kulp"
+    ],
+    [
+     "ladin-kulplu.webp",
+     "Ladin Patisserie",
+     "krem poşet, kahverengi kulp"
     ]
    ],
    "feats": [
